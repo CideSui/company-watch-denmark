@@ -161,6 +161,8 @@ def read(
     *,
     max_detail_fetches: int | None = None,
     cached_primary: tuple[int | None, bytes] | None = None,
+    known_text_ids: set[str] | None = None,
+    priority_detail_ids: set[str] | None = None,
 ) -> ReadResult:
     """Fetch SAP CSB sitemap.xml and fetch IT/CP job pages (capped by max_detail_fetches)."""
     started = time.monotonic()
@@ -255,18 +257,38 @@ def read(
             seen_ids.add(item["source_job_id"])
             unique_candidates.append(item)
 
+    known_ids = known_text_ids or set()
+    priority_ids = priority_detail_ids or set()
     detail_eligible = 0
     detail_performed = 0
+
+    # Determine which IT/CP candidates get fetched this run (priority_ids oldest-first, then new)
+    it_candidates = [
+        item
+        for item in unique_candidates
+        if is_it_cp_title(item["title"]) and item["source_job_id"] not in known_ids
+    ]
+    detail_eligible = len(it_candidates)
+    ordered_to_fetch = sorted(
+        it_candidates,
+        key=lambda it: (0 if it["source_job_id"] in priority_ids else 1),
+    )
+    fetch_ids: set[str] = set()
+    for it in ordered_to_fetch:
+        if max_detail_fetches is None or len(fetch_ids) < max_detail_fetches:
+            fetch_ids.add(it["source_job_id"])
+
     postings: list[NormalizedPosting] = []
 
     for item in unique_candidates:
+        job_id = item["source_job_id"]
         text: str | None = None
         work_mode = "no text"
         work_mode_source: str | None = None
+        text_pending = False
 
-        if is_it_cp_title(item["title"]):
-            detail_eligible += 1
-            if max_detail_fetches is None or detail_performed < max_detail_fetches:
+        if is_it_cp_title(item["title"]) and job_id not in known_ids:
+            if job_id in fetch_ids:
                 detail_res = fetcher.get(item["url"])
                 total_requests += 1
                 total_bytes += len(detail_res.body or b"")
@@ -276,15 +298,19 @@ def read(
                         text = parse_sap_job_page(detail_res.text)
                         work_mode, work_mode_source = infer_work_mode_from_text(text)
                     except FormatChangeError as exc:
-                        warnings.append(f"{company.id}: detail {item['source_job_id']}: {exc}")
+                        warnings.append(f"{company.id}: detail {job_id}: {exc}")
+                        text_pending = True
                 else:
                     warnings.append(
-                        f"{company.id}: detail fetch failed ({detail_res.http_status}) for {item['source_job_id']}"
+                        f"{company.id}: detail fetch failed ({detail_res.http_status}) for {job_id}"
                     )
+                    text_pending = True
+            else:
+                text_pending = True
 
         postings.append(
             NormalizedPosting(
-                source_job_id=item["source_job_id"],
+                source_job_id=job_id,
                 title=item["title"],
                 url=item["url"],
                 city=item["city"],
@@ -293,6 +319,7 @@ def read(
                 work_mode=work_mode,
                 work_mode_source=work_mode_source,
                 text=text,
+                text_pending=text_pending,
             )
         )
 

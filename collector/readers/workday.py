@@ -275,6 +275,8 @@ def read(
     fetcher: PoliteFetcher,
     *,
     max_detail_fetches: int | None = None,
+    known_text_ids: set[str] | None = None,
+    priority_detail_ids: set[str] | None = None,
 ) -> ReadResult:
     """Read all Workday sites for a company, stopping at total and deduplicating by externalPath."""
     started = time.monotonic()
@@ -452,26 +454,42 @@ def read(
                 item["verify_denmark_via_detail"] = True
                 danish_items.append(item)
 
-    detail_eligible = 0
+    known_ids = known_text_ids or set()
+    priority_ids = priority_detail_ids or set()
+    it_items = [
+        it
+        for it in danish_items
+        if is_it_cp_title(it["title"]) and it["source_job_id"] not in known_ids
+    ]
+    detail_eligible = len(it_items)
+    ordered_it = sorted(
+        it_items,
+        key=lambda it: (0 if it["source_job_id"] in priority_ids else 1),
+    )
+    fetch_ids: set[str] = set()
+    for it in ordered_it:
+        if max_detail_fetches is None or len(fetch_ids) < max_detail_fetches:
+            fetch_ids.add(it["source_job_id"])
+
     detail_performed = 0
     postings: list[NormalizedPosting] = []
 
     for item in danish_items:
         site = item["site"]
+        job_id = item["source_job_id"]
         verify_dk = bool(item.get("verify_denmark_via_detail"))
-        wants_text = is_it_cp_title(item["title"])
-        if wants_text:
-            detail_eligible += 1
+        wants_text = is_it_cp_title(item["title"]) and job_id not in known_ids
 
         text: str | None = None
         work_mode = "no text"
         work_mode_source: str | None = None
         city = item["city"]
         include_posting = not verify_dk
+        text_pending = False
 
-        should_fetch_detail = (
-            wants_text and (max_detail_fetches is None or detail_performed < max_detail_fetches)
-        ) or (verify_dk and max_detail_fetches is None)
+        should_fetch_detail = (wants_text and job_id in fetch_ids) or (
+            verify_dk and max_detail_fetches is None
+        )
 
         if should_fetch_detail:
             detail_url = f"https://{host}/wday/cxs/{tenant}/{site}{item['external_path']}"
@@ -496,18 +514,24 @@ def read(
                         work_mode = detail["work_mode"]
                         work_mode_source = detail["work_mode_source"]
                 except FormatChangeError as exc:
-                    warnings.append(f"{company.id}: detail {item['source_job_id']}: {exc}")
+                    warnings.append(f"{company.id}: detail {job_id}: {exc}")
+                    if wants_text:
+                        text_pending = True
             else:
                 warnings.append(
-                    f"{company.id}: detail fetch failed ({d_res.http_status}) for {item['source_job_id']}"
+                    f"{company.id}: detail fetch failed ({d_res.http_status}) for {job_id}"
                 )
+                if wants_text:
+                    text_pending = True
+        elif wants_text:
+            text_pending = True
 
         if not include_posting:
             continue
 
         postings.append(
             NormalizedPosting(
-                source_job_id=item["source_job_id"],
+                source_job_id=job_id,
                 title=item["title"],
                 url=item["url"],
                 city=city,
@@ -517,6 +541,7 @@ def read(
                 work_mode_source=work_mode_source,
                 text=text,
                 external_path=item["external_path"],
+                text_pending=text_pending,
             )
         )
 

@@ -2,6 +2,16 @@
 
 All notable changes to `companies.yaml`, label rules, and the database schema are recorded here.
 
+## 2026-12-08 — Round 2 (Snapshots, Events, Failures)
+- **Watchlist (`companies.yaml`):** Moved `novo-nordisk` from group A to `pending:` (`"career2 feed is the US entity only (8 Dec 2026)"`). Active group-A companies: 30; pending: 2 (`kamstrup`, `novo-nordisk`).
+- **Schema additions (`collector/shared/db.py`):**
+  - Added `postings.text_pending` (`INTEGER NOT NULL DEFAULT 0`, A4) to support capping detail fetches at 40 per run and backfilling oldest-first.
+  - Added `companies.health_status` (`'ok' | 'red'`) and `companies.consecutive_failures` (`INTEGER NOT NULL DEFAULT 0`, B3).
+  - Added `snapshots.pending_postings_json` (`TEXT`) to allow confirming `sudden_zero` / `big_drop` incomplete snapshots on the next run.
+- **Contract clarification (B2.4):** Reappearing `uid` > 30 days after `closed_date` counts as a new `opened` event with a new `first_seen`, preserving the prior `closed` event.
+- **Engine & Orchestrator:** Implemented `collector/engine.py` (snapshot statuses, events, 3-failure red rule, atomic per-company transactions), `collector/run.py` (live + `--replay` mode, 40-detail-fetch cap, oldest-first `text_pending` backfill), and bot-check detection in `collector/shared/http.py`.
+- **Fixtures & CI:** Added `.gitattributes` (`-text` on `fixtures/**` and `tests/labels_sample.csv`) so GitHub Actions Linux runners receive exact raw fixture bytes, plus 7 `2026-12-08` replay fixtures in `fixtures/SHA256SUMS.txt`.
+
 ## 2026-12-08 — Round 1 (Readers & Live Verification)
 - **Contract clarifications, 8 Dec 2026:**
   - B1: `danish` value for ads with no text is `no text`; `tests/labels_sample.csv` loader maps `not stated (no text)` -> `no text`; removed `not stated (no text)` from `db.py` check constraint.

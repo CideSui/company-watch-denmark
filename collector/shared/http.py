@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import re
 import threading
 import time
 from collections.abc import Callable, Mapping
@@ -16,6 +17,34 @@ DEFAULT_REPO_URL = "https://github.com/CideSui/company-watch-denmark"
 DEFAULT_CONTACT = "<owner-email-placeholder>"
 DEFAULT_MIN_INTERVAL = 2.0
 DEFAULT_TIMEOUT = 30.0
+
+
+_BOT_CHECK_RE = re.compile(
+    r"(?:"
+    r"<title>\s*Just a moment\.\.\.\s*</title>|"
+    r"cf-browser-verification|_cf_chl_opt|"
+    r"Attention Required!\s*\|\s*Cloudflare|"
+    r"verify you are human|"
+    r"captcha-delivery\.com|"
+    r"enable JavaScript and cookies to continue"
+    r")",
+    re.IGNORECASE,
+)
+
+
+def is_bot_check_response(
+    body: bytes | None,
+    headers: Mapping[str, str] | None = None,
+) -> bool:
+    """Return True when an HTTP response body looks like an anti-bot challenge page."""
+    if not body:
+        return False
+    if headers:
+        ctype = next((v for k, v in headers.items() if k.lower() == "content-type"), "")
+        if ctype and "html" not in ctype.lower():
+            return False
+    snippet = body[:32768].decode("utf-8", errors="ignore")
+    return bool(_BOT_CHECK_RE.search(snippet))
 
 
 class MissingContactError(RuntimeError):
@@ -159,7 +188,14 @@ class PoliteFetcher:
                 self._last_request_at[host] = self._clock()
                 resp_headers = dict(resp.headers)
 
-                if resp.status_code in (403, 429):
+                if resp.status_code in (403, 429) or is_bot_check_response(
+                    resp.content, resp_headers
+                ):
+                    reason = (
+                        f"HTTP {resp.status_code}"
+                        if resp.status_code in (403, 429)
+                        else "bot_check"
+                    )
                     return FetchResult(
                         status="blocked",
                         http_status=resp.status_code,
@@ -168,7 +204,7 @@ class PoliteFetcher:
                         url=url,
                         elapsed_seconds=self._clock() - started,
                         attempts=attempt,
-                        error=f"HTTP {resp.status_code}",
+                        error=reason,
                     )
 
                 if 500 <= resp.status_code < 600:

@@ -361,6 +361,8 @@ def read(
     fetcher: PoliteFetcher,
     *,
     max_detail_fetches: int | None = None,
+    known_text_ids: set[str] | None = None,
+    priority_detail_ids: set[str] | None = None,
 ) -> ReadResult:
     """Fetch and parse a JSON API source (plus C3 detail calls for SmartRecruiters)."""
     started = time.monotonic()
@@ -423,13 +425,31 @@ def read(
             primary_raw_ext="json",
         )
 
-    detail_eligible = 0
+    known_ids = known_text_ids or set()
+    priority_ids = priority_detail_ids or set()
+    it_items = [
+        it
+        for it in items
+        if is_it_cp_title(it["title"]) and it["ref"] and it["source_job_id"] not in known_ids
+    ]
+    detail_eligible = len(it_items)
+    ordered_it = sorted(
+        it_items,
+        key=lambda it: (0 if it["source_job_id"] in priority_ids else 1),
+    )
+    fetch_ids: set[str] = set()
+    for it in ordered_it:
+        if max_detail_fetches is None or len(fetch_ids) < max_detail_fetches:
+            fetch_ids.add(it["source_job_id"])
+
     detail_performed = 0
     postings: list[NormalizedPosting] = []
 
     for it in items:
+        job_id = it["source_job_id"]
         text: str | None = None
         posting_url = it["url"]
+        text_pending = False
         if it["remote"]:
             work_mode, work_mode_source = "remote", "feed"
         elif it["hybrid"]:
@@ -437,9 +457,8 @@ def read(
         else:
             work_mode, work_mode_source = "no text", None
 
-        if is_it_cp_title(it["title"]) and it["ref"]:
-            detail_eligible += 1
-            if max_detail_fetches is None or detail_performed < max_detail_fetches:
+        if is_it_cp_title(it["title"]) and it["ref"] and job_id not in known_ids:
+            if job_id in fetch_ids:
                 d_res = fetcher.get(it["ref"], headers={"Accept": "application/json"})
                 total_requests += 1
                 total_bytes += len(d_res.body or b"")
@@ -453,15 +472,19 @@ def read(
                         if work_mode_source is None:
                             work_mode, work_mode_source = infer_work_mode_from_text(text)
                     except FormatChangeError as exc:
-                        warnings.append(f"{company.id}: detail {it['source_job_id']}: {exc}")
+                        warnings.append(f"{company.id}: detail {job_id}: {exc}")
+                        text_pending = True
                 else:
                     warnings.append(
-                        f"{company.id}: detail fetch failed ({d_res.http_status}) for {it['source_job_id']}"
+                        f"{company.id}: detail fetch failed ({d_res.http_status}) for {job_id}"
                     )
+                    text_pending = True
+            else:
+                text_pending = True
 
         postings.append(
             NormalizedPosting(
-                source_job_id=it["source_job_id"],
+                source_job_id=job_id,
                 title=it["title"],
                 url=posting_url,
                 city=it["city"],
@@ -470,6 +493,7 @@ def read(
                 work_mode=work_mode,
                 work_mode_source=work_mode_source,
                 text=text,
+                text_pending=text_pending,
             )
         )
 

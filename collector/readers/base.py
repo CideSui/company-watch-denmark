@@ -24,6 +24,7 @@ class NormalizedPosting:
     work_mode_source: str | None
     text: str | None
     external_path: str | None = None
+    text_pending: bool = False
 
 
 @dataclass

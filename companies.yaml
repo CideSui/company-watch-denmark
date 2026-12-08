@@ -8,9 +8,6 @@ companies:
   - {id: terma, name: Terma, important: true, reader: sap_xml, vendor: successfactors_classic, robots_exception: true,
      source: {host: career5.successfactors.eu, company: termaas, country_field: filter4},
      evidence_url: "https://www.terma.com/join-us/apply-for-a-job"}
-  - {id: novo-nordisk, name: Novo Nordisk, important: false, reader: sap_xml, vendor: successfactors_classic, robots_exception: true,
-     source: {host: career2.successfactors.eu, company: novonordisk, country_field: filter7},
-     evidence_url: "https://www.novonordisk.com/careers/find-a-job.html"}
   - {id: bang-olufsen, name: Bang & Olufsen, important: false, reader: sap_xml, vendor: successfactors_classic, robots_exception: true,
      source: {host: career5.successfactors.eu, company: bangolufse, country_field: filter4},
      evidence_url: "https://www.bang-olufsen.com/en/dk/story/careers"}
@@ -77,3 +74,7 @@ companies:
 pending:
   - {id: kamstrup, name: Kamstrup, vendor: hr_on, url: "https://recruit.hr-on.com/api/jobs/kamstrup?filter=Ledigestillinger-DK",
      note: "HR-ON was down for maintenance on 4 Dec 2026; add only if it answers before the dry run"}
+  - {id: novo-nordisk, name: Novo Nordisk, vendor: successfactors_classic,
+     source: {host: career2.successfactors.eu, company: novonordisk, country_field: filter7},
+     evidence_url: "https://www.novonordisk.com/careers/find-a-job.html",
+     note: "career2 feed is the US entity only (8 Dec 2026)"}

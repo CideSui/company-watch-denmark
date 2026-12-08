@@ -22,6 +22,11 @@ def test_init_db_creates_contract_tables(tmp_path: Path) -> None:
         }
         assert tables == {"companies", "postings", "snapshots", "labels", "events"}
 
+        company_cols = {
+            row["name"] for row in conn.execute("PRAGMA table_info(companies)").fetchall()
+        }
+        assert {"health_status", "consecutive_failures", "tracking_started"}.issubset(company_cols)
+
         posting_cols = {
             row["name"] for row in conn.execute("PRAGMA table_info(postings)").fetchall()
         }
@@ -43,6 +48,7 @@ def test_init_db_creates_contract_tables(tmp_path: Path) -> None:
             "is_initial",
             "repost_of",
             "text",
+            "text_pending",
             "salary_text",
             "labels_version",
         }.issubset(posting_cols)

@@ -32,14 +32,13 @@ def _valid_company(**overrides) -> dict:
     return base
 
 
-def test_real_companies_yaml_loads_31_and_skips_1_pending() -> None:
+def test_real_companies_yaml_loads_30_and_skips_2_pending() -> None:
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")
         result = load_config(REPO_ROOT / "companies.yaml")
 
-    assert len(result.companies) == 31
-    assert len(result.pending) == 1
-    assert result.pending[0]["id"] == "kamstrup"
+    assert len(result.companies) == 30
+    assert {p["id"] for p in result.pending} == {"kamstrup", "novo-nordisk"}
     assert result.warnings == []
     assert caught == []
 

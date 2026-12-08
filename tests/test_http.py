@@ -113,6 +113,29 @@ def test_403_and_429_return_blocked_and_never_retry(code: int) -> None:
     assert len(session.calls) == 1
 
 
+def test_bot_check_page_returns_blocked_and_never_retries() -> None:
+    clock = _FakeClock()
+    session = _FakeSession(
+        [
+            _FakeResponse(
+                200,
+                b"<html><head><title>Just a moment...</title></head><body>cf-browser-verification</body></html>",
+                headers={"Content-Type": "text/html; charset=utf-8"},
+            )
+        ]
+    )
+    fetcher = PoliteFetcher(
+        contact="test@example.invalid", session=session, clock=clock, sleeper=clock.sleep
+    )
+
+    result = fetcher.get("https://cf.dk/jobs")
+
+    assert result.status == "blocked"
+    assert result.error == "bot_check"
+    assert result.attempts == 1
+    assert len(session.calls) == 1
+
+
 def test_5xx_retries_once_and_can_recover() -> None:
     clock = _FakeClock()
     session = _FakeSession([_FakeResponse(503, b"busy"), _FakeResponse(200, b"ok")])

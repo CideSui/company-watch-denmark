@@ -21,6 +21,8 @@ class PriorPosting:
     status: str
     closed_date: str | None = None
     repost_of: str | None = None
+    first_seen: str | None = None
+    last_seen: str | None = None
 
 
 def make_repost_key(company_id: str, raw_title: str) -> str:
@@ -49,6 +51,7 @@ def find_repost_of(
         return None
 
     snap_day = date.fromisoformat(snapshot_date)
+    matches: list[PriorPosting] = []
 
     for cand in candidates:
         if cand.repost_of is not None:
@@ -56,9 +59,22 @@ def find_repost_of(
         if cand.company_id != company_id or cand.title_norm != norm:
             continue
         if cand.status == "open":
-            return cand.uid
-        if cand.status == "closed" and cand.closed_date:
+            matches.append(cand)
+        elif cand.status == "closed" and cand.closed_date:
             days_closed = (snap_day - date.fromisoformat(cand.closed_date)).days
             if 0 <= days_closed < REPOST_WINDOW_DAYS:
-                return cand.uid
-    return None
+                matches.append(cand)
+
+    if not matches:
+        return None
+
+    matches.sort(
+        key=lambda c: (
+            1 if c.status == "open" else 0,
+            c.last_seen or c.closed_date or "",
+            c.first_seen or "",
+            c.uid,
+        ),
+        reverse=True,
+    )
+    return matches[0].uid

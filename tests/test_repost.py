@@ -90,3 +90,30 @@ def test_repost_does_not_chain_and_respects_company_boundary() -> None:
         )
         is None
     )
+
+
+def test_most_recent_matching_posting_wins() -> None:
+    older_closed = PriorPosting(
+        uid="terma:100",
+        company_id="terma",
+        title_norm="software engineer",
+        status="closed",
+        closed_date="2027-01-10",
+        last_seen="2027-01-07",
+    )
+    newer_open = PriorPosting(
+        uid="terma:200",
+        company_id="terma",
+        title_norm="software engineer",
+        status="open",
+        last_seen="2027-01-20",
+    )
+    assert (
+        find_repost_of(
+            [older_closed, newer_open],
+            company_id="terma",
+            raw_title="Software Engineer",
+            snapshot_date="2027-01-25",
+        )
+        == "terma:200"
+    )

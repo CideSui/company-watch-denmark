@@ -19,7 +19,9 @@ CREATE TABLE IF NOT EXISTS companies (
     brand_filter TEXT,
     robots_exception INTEGER NOT NULL DEFAULT 0 CHECK (robots_exception IN (0, 1)),
     evidence_url TEXT,
-    tracking_started TEXT
+    tracking_started TEXT,
+    health_status TEXT NOT NULL DEFAULT 'ok' CHECK (health_status IN ('ok', 'red')),
+    consecutive_failures INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE TABLE IF NOT EXISTS postings (
@@ -44,6 +46,7 @@ CREATE TABLE IF NOT EXISTS postings (
     is_initial INTEGER NOT NULL DEFAULT 0 CHECK (is_initial IN (0, 1)),
     repost_of TEXT REFERENCES postings(uid),
     text TEXT,
+    text_pending INTEGER NOT NULL DEFAULT 0 CHECK (text_pending IN (0, 1)),
     salary_text TEXT,
     labels_version TEXT,
     UNIQUE (company_id, source_job_id)
@@ -70,6 +73,7 @@ CREATE TABLE IF NOT EXISTS snapshots (
     reopened_count INTEGER NOT NULL DEFAULT 0,
     repost_count INTEGER NOT NULL DEFAULT 0,
     message TEXT,
+    pending_postings_json TEXT,
     UNIQUE (run_id, company_id)
 );
 
@@ -142,6 +146,27 @@ def connect_db(db_path: str | Path) -> sqlite3.Connection:
     return conn
 
 
+def ensure_schema_migrations(conn: sqlite3.Connection) -> None:
+    """Add Round 2 columns to pre-existing databases if missing."""
+    migrations = {
+        "companies": {
+            "health_status": "TEXT NOT NULL DEFAULT 'ok' CHECK (health_status IN ('ok', 'red'))",
+            "consecutive_failures": "INTEGER NOT NULL DEFAULT 0",
+        },
+        "postings": {
+            "text_pending": "INTEGER NOT NULL DEFAULT 0 CHECK (text_pending IN (0, 1))",
+        },
+        "snapshots": {
+            "pending_postings_json": "TEXT",
+        },
+    }
+    for table, cols in migrations.items():
+        existing = {row["name"] for row in conn.execute(f"PRAGMA table_info({table})").fetchall()}
+        for col, col_def in cols.items():
+            if col not in existing:
+                conn.execute(f"ALTER TABLE {table} ADD COLUMN {col} {col_def}")
+
+
 def init_db(db_path: str | Path) -> sqlite3.Connection:
     """Create parent directories if needed, initialize all contract tables, and return connection."""
     target = str(db_path)
@@ -149,5 +174,6 @@ def init_db(db_path: str | Path) -> sqlite3.Connection:
         Path(target).parent.mkdir(parents=True, exist_ok=True)
     conn = connect_db(target)
     conn.executescript(SCHEMA_SQL)
+    ensure_schema_migrations(conn)
     conn.commit()
     return conn
