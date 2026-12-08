@@ -7,7 +7,10 @@ from collector.shared.title_norm import title_norm
 
 def test_lowercasing_punctuation_and_spaces() -> None:
     assert title_norm("  Software   Engineer (C++ / Embedded-Linux)! ") == (
-        "software engineer c embedded linux"
+        "software engineer c++ embedded linux"
+    )
+    assert title_norm("Backend Developer C# (m/f/d) - Copenhagen") == (
+        "backend developer c#"
     )
 
 

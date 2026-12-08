@@ -9,9 +9,9 @@ _EMAIL_RE = re.compile(
     re.IGNORECASE,
 )
 
-# International phone numbers starting with '+' or '00' (including tel: links).
+# International phone numbers starting with '+', '(+CC)', or '00' (including tel: links).
 _INTL_PHONE_RE = re.compile(
-    r"(?:tel:)?(?:\+\s*|(?<![A-Za-z0-9_])00)\d{1,3}"
+    r"(?:tel:)?(?:\(\+\s*\d{1,3}\)|(?:\+\s*|(?<![A-Za-z0-9_])00)\d{1,3})"
     r"(?:[\s.-]*\(\d{1,4}\))?(?:[\s.-]*\d){6,12}(?![A-Za-z0-9_/]|\.\w)",
     re.IGNORECASE,
 )

@@ -1,0 +1,489 @@
+"""JSON API reader for Recruitee, Ashby, SmartRecruiters, and Jibe."""
+
+from __future__ import annotations
+
+import html
+import json
+import re
+import time
+from datetime import datetime
+from typing import Any
+
+from collector.readers.base import FormatChangeError, NormalizedPosting, ReadResult
+from collector.readers.common import (
+    clean_ad_text,
+    infer_work_mode_from_text,
+    is_denmark_country,
+    lookup_danish_city,
+)
+from collector.shared.config import CompanyConfig
+from collector.shared.http import PoliteFetcher
+from collector.shared.title_classifier import is_it_cp_title
+
+_SR_COMPANY_RE = re.compile(r"/v1/companies/([^/]+)/postings")
+_ASHBY_DK_REGIONS = frozenset({"denmark", "danmark", "jutland", "jylland", "zealand", "sjælland", "funen", "fyn"})
+
+VENDOR_FIELD_MAPS: dict[str, dict[str, str]] = {
+    "recruitee": {
+        "list_key": "offers",
+        "id_key": "id",
+        "title_key": "title",
+        "url_key": "careers_url",
+        "date_key": "published_at",
+    },
+    "ashby": {
+        "list_key": "jobs",
+        "id_key": "id",
+        "title_key": "title",
+        "url_key": "jobUrl",
+        "date_key": "publishedAt",
+    },
+    "smartrecruiters": {
+        "list_key": "content",
+        "id_key": "id",
+        "title_key": "name",
+        "url_key": "ref",
+        "date_key": "releasedDate",
+    },
+    "jibe": {
+        "list_key": "jobs",
+        "id_key": "req_id",
+        "title_key": "title",
+        "url_key": "apply_url",
+        "date_key": "posted_date",
+    },
+}
+
+
+def _load_json_dict(raw_bytes: bytes, vendor: str) -> dict[str, Any]:
+    try:
+        data = json.loads(raw_bytes.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise FormatChangeError(f"Unreadable JSON in {vendor}: {exc}") from exc
+    if not isinstance(data, dict):
+        raise FormatChangeError(f"Expected JSON object in {vendor}")
+    return data
+
+
+def _parse_iso_date(raw: Any) -> str | None:
+    if not raw or not isinstance(raw, str):
+        return None
+    s = raw.strip()
+    if len(s) >= 10 and re.match(r"^\d{4}-\d{2}-\d{2}", s):
+        return s[:10]
+    for fmt in ("%B %d, %Y", "%b %d, %Y"):
+        try:
+            return datetime.strptime(s, fmt).date().isoformat()
+        except ValueError:
+            continue
+    return None
+
+
+def _require_keys(obj: dict[str, Any], keys: tuple[str, ...], vendor: str) -> None:
+    for key in keys:
+        if key not in obj or obj[key] is None or (isinstance(obj[key], str) and not obj[key].strip()):
+            raise FormatChangeError(f"Missing required field '{key}' in {vendor}")
+
+
+def _parse_recruitee(data: dict[str, Any]) -> tuple[int, list[NormalizedPosting]]:
+    offers = data.get("offers")
+    if not isinstance(offers, list):
+        raise FormatChangeError("Missing 'offers' list in recruitee")
+
+    postings: list[NormalizedPosting] = []
+    for offer in offers:
+        if not isinstance(offer, dict):
+            raise FormatChangeError("Non-object item in recruitee 'offers'")
+        _require_keys(offer, ("id", "title", "careers_url"), "recruitee")
+        if "description" not in offer:
+            raise FormatChangeError("Missing required field 'description' in recruitee")
+
+        if not (
+            is_denmark_country(offer.get("country_code"))
+            or is_denmark_country(offer.get("country"))
+        ):
+            continue
+
+        text = clean_ad_text(
+            "\n".join(filter(None, [offer.get("description"), offer.get("requirements")]))
+        )
+
+        if offer.get("hybrid") is True:
+            work_mode, work_mode_source = "hybrid", "feed"
+        elif offer.get("remote") is True:
+            work_mode, work_mode_source = "remote", "feed"
+        elif offer.get("on_site") is True:
+            work_mode, work_mode_source = "on-site", "feed"
+        else:
+            work_mode, work_mode_source = infer_work_mode_from_text(text)
+
+        postings.append(
+            NormalizedPosting(
+                source_job_id=str(offer["id"]),
+                title=html.unescape(str(offer["title"]).strip()),
+                url=str(offer["careers_url"]).strip(),
+                city=str(offer.get("city") or "").strip(),
+                country="Denmark",
+                published_date=_parse_iso_date(offer.get("published_at")),
+                work_mode=work_mode,
+                work_mode_source=work_mode_source,
+                text=text,
+            )
+        )
+    return len(offers), postings
+
+
+def _ashby_is_denmark(job: dict[str, Any]) -> tuple[bool, str]:
+    postal = ((job.get("address") or {}).get("postalAddress") or {})
+    country = str(postal.get("addressCountry") or "").strip()
+    locality = str(postal.get("addressLocality") or "").strip()
+    loc_str = str(job.get("location") or "").strip()
+
+    if is_denmark_country(country):
+        city = locality or ("" if is_denmark_country(loc_str) else loc_str)
+        return True, city
+
+    loc_lower = loc_str.lower()
+    if loc_lower in _ASHBY_DK_REGIONS or lookup_danish_city(loc_lower):
+        city = "" if loc_lower in _ASHBY_DK_REGIONS else (lookup_danish_city(loc_lower) or loc_str)
+        return True, city
+
+    for sec in job.get("secondaryLocations") or []:
+        if not isinstance(sec, dict):
+            continue
+        sec_postal = ((sec.get("address") or {}).get("postalAddress") or {})
+        sec_loc = str(sec.get("location") or "").strip()
+        if is_denmark_country(sec_postal.get("addressCountry")) or is_denmark_country(sec_loc):
+            city = str(sec_postal.get("addressLocality") or "") or (
+                "" if loc_lower in _ASHBY_DK_REGIONS else loc_str
+            )
+            return True, city
+
+    return False, ""
+
+
+def _parse_ashby(data: dict[str, Any]) -> tuple[int, list[NormalizedPosting]]:
+    jobs = data.get("jobs")
+    if not isinstance(jobs, list):
+        raise FormatChangeError("Missing 'jobs' list in ashby")
+
+    postings: list[NormalizedPosting] = []
+    for job in jobs:
+        if not isinstance(job, dict):
+            raise FormatChangeError("Non-object item in ashby 'jobs'")
+        _require_keys(job, ("id", "title", "jobUrl"), "ashby")
+        if "descriptionPlain" not in job and "descriptionHtml" not in job:
+            raise FormatChangeError("Missing 'descriptionPlain'/'descriptionHtml' in ashby")
+
+        is_dk, city = _ashby_is_denmark(job)
+        if not is_dk:
+            continue
+
+        text = clean_ad_text(job.get("descriptionPlain") or job.get("descriptionHtml"))
+        wp = str(job.get("workplaceType") or "").strip()
+        if wp == "Remote":
+            work_mode, work_mode_source = "remote", "feed"
+        elif wp == "Hybrid":
+            work_mode, work_mode_source = "hybrid", "feed"
+        elif wp == "OnSite":
+            work_mode, work_mode_source = "on-site", "feed"
+        else:
+            work_mode, work_mode_source = infer_work_mode_from_text(text)
+
+        postings.append(
+            NormalizedPosting(
+                source_job_id=str(job["id"]),
+                title=html.unescape(str(job["title"]).strip()),
+                url=str(job["jobUrl"]).strip(),
+                city=city,
+                country="Denmark",
+                published_date=_parse_iso_date(job.get("publishedAt")),
+                work_mode=work_mode,
+                work_mode_source=work_mode_source,
+                text=text,
+            )
+        )
+    return len(jobs), postings
+
+
+def _extract_sr_text(detail_bytes: bytes) -> tuple[str | None, str | None]:
+    data = _load_json_dict(detail_bytes, "smartrecruiters_detail")
+    posting_url = str(data.get("postingUrl") or "").strip() or None
+    sections = ((data.get("jobAd") or {}).get("sections") or {})
+    if not isinstance(sections, dict):
+        return None, posting_url
+    parts: list[str] = []
+    for key in ("companyDescription", "jobDescription", "qualifications", "additionalInformation"):
+        sec = sections.get(key)
+        if isinstance(sec, dict) and sec.get("text"):
+            parts.append(str(sec["text"]))
+    return clean_ad_text("\n".join(parts)), posting_url
+
+
+def _parse_smartrecruiters_list(
+    data: dict[str, Any], source_url: str
+) -> tuple[int, list[dict[str, Any]]]:
+    content = data.get("content")
+    if not isinstance(content, list):
+        raise FormatChangeError("Missing 'content' list in smartrecruiters")
+
+    total_found = int(data.get("totalFound") or len(content))
+    comp_match = _SR_COMPANY_RE.search(source_url)
+    default_comp = comp_match.group(1) if comp_match else ""
+
+    items: list[dict[str, Any]] = []
+    for item in content:
+        if not isinstance(item, dict):
+            raise FormatChangeError("Non-object item in smartrecruiters 'content'")
+        _require_keys(item, ("id", "name"), "smartrecruiters")
+        loc = item.get("location")
+        if not isinstance(loc, dict):
+            raise FormatChangeError("Missing 'location' object in smartrecruiters")
+
+        if not is_denmark_country(loc.get("country")):
+            continue
+
+        job_id = str(item["id"])
+        ref = str(item.get("ref") or "").strip()
+        if not ref and default_comp:
+            ref = f"https://api.smartrecruiters.com/v1/companies/{default_comp}/postings/{job_id}"
+        comp_slug = default_comp
+        if ref:
+            m = _SR_COMPANY_RE.search(ref)
+            if m:
+                comp_slug = m.group(1)
+
+        items.append(
+            {
+                "source_job_id": job_id,
+                "title": html.unescape(str(item["name"]).strip()),
+                "url": (
+                    f"https://jobs.smartrecruiters.com/{comp_slug}/{job_id}"
+                    if comp_slug
+                    else ref
+                ),
+                "ref": ref,
+                "city": str(loc.get("city") or "").strip(),
+                "published_date": _parse_iso_date(item.get("releasedDate")),
+                "remote": loc.get("remote") is True,
+                "hybrid": loc.get("hybrid") is True,
+            }
+        )
+
+    return total_found, items
+
+
+def _parse_jibe(data: dict[str, Any]) -> tuple[int, list[NormalizedPosting]]:
+    jobs = data.get("jobs")
+    if not isinstance(jobs, list):
+        raise FormatChangeError("Missing 'jobs' list in jibe")
+
+    postings: list[NormalizedPosting] = []
+    for item in jobs:
+        if not isinstance(item, dict) or not isinstance(item.get("data"), dict):
+            raise FormatChangeError("Missing 'data' object in jibe job entry")
+        payload = item["data"]
+        _require_keys(payload, ("req_id", "title"), "jibe")
+        if "description" not in payload:
+            raise FormatChangeError("Missing required field 'description' in jibe")
+
+        if not (
+            is_denmark_country(payload.get("country"))
+            or is_denmark_country(payload.get("country_code"))
+        ):
+            continue
+
+        req_id = str(payload["req_id"]).strip()
+        text = clean_ad_text(
+            "\n".join(
+                filter(
+                    None,
+                    [
+                        payload.get("description"),
+                        payload.get("responsibilities"),
+                        payload.get("qualifications"),
+                    ],
+                )
+            )
+        )
+        work_mode, work_mode_source = infer_work_mode_from_text(text)
+
+        postings.append(
+            NormalizedPosting(
+                source_job_id=req_id,
+                title=html.unescape(str(payload["title"]).strip()),
+                url=f"https://careers.se.com/jobs/{req_id}",
+                city=str(payload.get("city") or "").strip(),
+                country="Denmark",
+                published_date=_parse_iso_date(payload.get("posted_date")),
+                work_mode=work_mode,
+                work_mode_source=work_mode_source,
+                text=text,
+                external_path=str(payload.get("apply_url") or "") or None,
+            )
+        )
+    return len(jobs), postings
+
+
+def parse_json_api(
+    json_bytes: bytes, company: CompanyConfig
+) -> tuple[int, list[NormalizedPosting]]:
+    """Parse a single JSON API fixture/response for non-detail-fetching vendors."""
+    data = _load_json_dict(json_bytes, company.vendor)
+    if company.vendor == "recruitee":
+        return _parse_recruitee(data)
+    if company.vendor == "ashby":
+        return _parse_ashby(data)
+    if company.vendor == "jibe":
+        return _parse_jibe(data)
+    if company.vendor == "smartrecruiters":
+        total, items = _parse_smartrecruiters_list(data, company.source["url"])
+        postings = [
+            NormalizedPosting(
+                source_job_id=it["source_job_id"],
+                title=it["title"],
+                url=it["url"],
+                city=it["city"],
+                country="Denmark",
+                published_date=it["published_date"],
+                work_mode="remote" if it["remote"] else ("hybrid" if it["hybrid"] else "no text"),
+                work_mode_source="feed" if (it["remote"] or it["hybrid"]) else None,
+                text=None,
+            )
+            for it in items
+        ]
+        return total, postings
+    raise FormatChangeError(f"Unsupported json_api vendor: {company.vendor}")
+
+
+def read(
+    company: CompanyConfig,
+    fetcher: PoliteFetcher,
+    *,
+    max_detail_fetches: int | None = None,
+) -> ReadResult:
+    """Fetch and parse a JSON API source (plus C3 detail calls for SmartRecruiters)."""
+    started = time.monotonic()
+    url = company.source["url"]
+    res = fetcher.get(url, headers={"Accept": "application/json"})
+    total_requests = 1
+    total_bytes = len(res.body or b"")
+    warnings: list[str] = []
+
+    if res.status in ("blocked", "error") or res.body is None:
+        return ReadResult(
+            status="blocked" if res.status == "blocked" else "error",
+            requests=total_requests,
+            bytes=total_bytes,
+            seconds=time.monotonic() - started,
+            http_status=res.http_status,
+            error=res.error,
+        )
+
+    if company.vendor != "smartrecruiters":
+        try:
+            raw_count, postings = parse_json_api(res.body, company)
+        except FormatChangeError as exc:
+            return ReadResult(
+                status="error",
+                requests=total_requests,
+                bytes=total_bytes,
+                seconds=time.monotonic() - started,
+                http_status=res.http_status,
+                error=f"format_change: {exc}",
+                primary_raw_body=res.body,
+                primary_raw_ext="json",
+            )
+        return ReadResult(
+            status="complete",
+            postings=postings,
+            requests=total_requests,
+            bytes=total_bytes,
+            seconds=time.monotonic() - started,
+            warnings=warnings,
+            raw_count=raw_count,
+            http_status=res.http_status,
+            primary_raw_body=res.body,
+            primary_raw_ext="json",
+        )
+
+    # SmartRecruiters: optional detail fetch for IT/CP titles (C3)
+    try:
+        data = _load_json_dict(res.body, "smartrecruiters")
+        raw_count, items = _parse_smartrecruiters_list(data, url)
+    except FormatChangeError as exc:
+        return ReadResult(
+            status="error",
+            requests=total_requests,
+            bytes=total_bytes,
+            seconds=time.monotonic() - started,
+            http_status=res.http_status,
+            error=f"format_change: {exc}",
+            primary_raw_body=res.body,
+            primary_raw_ext="json",
+        )
+
+    detail_eligible = 0
+    detail_performed = 0
+    postings: list[NormalizedPosting] = []
+
+    for it in items:
+        text: str | None = None
+        posting_url = it["url"]
+        if it["remote"]:
+            work_mode, work_mode_source = "remote", "feed"
+        elif it["hybrid"]:
+            work_mode, work_mode_source = "hybrid", "feed"
+        else:
+            work_mode, work_mode_source = "no text", None
+
+        if is_it_cp_title(it["title"]) and it["ref"]:
+            detail_eligible += 1
+            if max_detail_fetches is None or detail_performed < max_detail_fetches:
+                d_res = fetcher.get(it["ref"], headers={"Accept": "application/json"})
+                total_requests += 1
+                total_bytes += len(d_res.body or b"")
+                detail_performed += 1
+                if d_res.status == "ok" and d_res.body is not None:
+                    try:
+                        parsed_text, canonical_url = _extract_sr_text(d_res.body)
+                        text = parsed_text
+                        if canonical_url:
+                            posting_url = canonical_url
+                        if work_mode_source is None:
+                            work_mode, work_mode_source = infer_work_mode_from_text(text)
+                    except FormatChangeError as exc:
+                        warnings.append(f"{company.id}: detail {it['source_job_id']}: {exc}")
+                else:
+                    warnings.append(
+                        f"{company.id}: detail fetch failed ({d_res.http_status}) for {it['source_job_id']}"
+                    )
+
+        postings.append(
+            NormalizedPosting(
+                source_job_id=it["source_job_id"],
+                title=it["title"],
+                url=posting_url,
+                city=it["city"],
+                country="Denmark",
+                published_date=it["published_date"],
+                work_mode=work_mode,
+                work_mode_source=work_mode_source,
+                text=text,
+            )
+        )
+
+    return ReadResult(
+        status="complete",
+        postings=postings,
+        requests=total_requests,
+        bytes=total_bytes,
+        seconds=time.monotonic() - started,
+        warnings=warnings,
+        raw_count=raw_count,
+        http_status=res.http_status,
+        detail_fetches_eligible=detail_eligible,
+        detail_fetches_performed=detail_performed,
+        primary_raw_body=res.body,
+        primary_raw_ext="json",
+    )

@@ -12,7 +12,7 @@ companies:
      source: {host: career2.successfactors.eu, company: novonordisk, country_field: filter7},
      evidence_url: "https://www.novonordisk.com/careers/find-a-job.html"}
   - {id: bang-olufsen, name: Bang & Olufsen, important: false, reader: sap_xml, vendor: successfactors_classic, robots_exception: true,
-     source: {host: career5.successfactors.eu, company: bangolufse, country_field: TO_CHECK_IN_ROUND_1},
+     source: {host: career5.successfactors.eu, company: bangolufse, country_field: filter4},
      evidence_url: "https://www.bang-olufsen.com/en/dk/story/careers"}
 
   # --- SAP SuccessFactors Career Site Builder: sitemap.xml + job pages ---
@@ -34,7 +34,7 @@ companies:
   - {id: gn, name: GN Group (incl. ReSound), important: false, reader: workday, vendor: workday,
      source: {host: gn.wd3.myworkdayjobs.com, tenant: gn, sites: [GN-Careers, ReSoundCareers]}}
   - {id: radiometer, name: Radiometer, important: true, reader: workday, vendor: workday,
-     source: {host: danaher.wd1.myworkdayjobs.com, tenant: danaher, sites: [DanaherJobs], filter: "Radiometer / Bronshoj, Denmark — exact facet to fix in Round 1"}}
+     source: {host: danaher.wd1.myworkdayjobs.com, tenant: danaher, sites: [DanaherJobs], filter: {CF_CDSE_REC_JOB_Req_OpCo_Extended: ["d6411cefd940108668b0e0d3a44aa0b2"], locationCountry: ["49ab063f422741e2aef271de00efeac8"]}}}
   - {id: microchip-herlev, name: Microchip (Herlev), important: false, reader: workday, vendor: workday,
      source: {host: microchiphr.wd5.myworkdayjobs.com, tenant: microchiphr, sites: [External], filter: "Denmark - Herlev"}}
   - {id: maersk-container-industry, name: Maersk Container Industry, important: false, reader: workday, vendor: workday,

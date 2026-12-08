@@ -40,9 +40,35 @@ def test_real_companies_yaml_loads_31_and_skips_1_pending() -> None:
     assert len(result.companies) == 31
     assert len(result.pending) == 1
     assert result.pending[0]["id"] == "kamstrup"
-    assert any("bang-olufsen" in w and "TO_CHECK_IN_ROUND_1" in w for w in result.warnings)
-    assert any("radiometer" in w and "fix in Round 1" in w for w in result.warnings)
-    assert len(caught) == len(result.warnings)
+    assert result.warnings == []
+    assert caught == []
+
+
+def test_round1_placeholder_emits_warning(tmp_path: Path) -> None:
+    path = _write_yaml(
+        tmp_path,
+        {
+            "companies": [
+                _valid_company(
+                    reader="sap_xml",
+                    vendor="successfactors_classic",
+                    robots_exception=True,
+                    source={
+                        "host": "career5.successfactors.eu",
+                        "company": "bangolufse",
+                        "country_field": "TO_CHECK_IN_ROUND_1",
+                    },
+                )
+            ]
+        },
+    )
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        result = load_config(path)
+
+    assert len(result.warnings) == 1
+    assert "TO_CHECK_IN_ROUND_1" in result.warnings[0]
+    assert len(caught) == 1
 
 
 def test_duplicate_id_fails(tmp_path: Path) -> None:

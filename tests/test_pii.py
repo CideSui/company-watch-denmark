@@ -27,10 +27,10 @@ def test_removes_danish_plus45_and_8_digit_phones() -> None:
 def test_removes_international_phones() -> None:
     raw = (
         "Call Mr. Michael Thorsfelt, mobile + 66 614 123 456, "
-        "telephone [+49 6151 860050] or on 49 6151 86005-0, or +1 (555) 234-5678."
+        "telephone [+49 6151 860050] or on 49 6151 86005-0, (+45) 21 26 95 16, or +1 (555) 234-5678."
     )
     out = scrub_pii(raw)
-    for num in ("614 123 456", "860050", "86005-0", "234-5678"):
+    for num in ("614 123 456", "860050", "86005-0", "21 26 95 16", "234-5678"):
         assert num not in out
     assert "Mr. Michael Thorsfelt" in out
 

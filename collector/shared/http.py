@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import threading
 import time
 from collections.abc import Callable, Mapping
@@ -11,10 +12,14 @@ from urllib.parse import urlparse
 
 import requests
 
-DEFAULT_REPO_URL = "https://github.com/<owner>/<repo-placeholder>"
+DEFAULT_REPO_URL = "https://github.com/CideSui/company-watch-denmark"
 DEFAULT_CONTACT = "<owner-email-placeholder>"
 DEFAULT_MIN_INTERVAL = 2.0
 DEFAULT_TIMEOUT = 30.0
+
+
+class MissingContactError(RuntimeError):
+    """Raised when COMPANY_WATCH_CONTACT is missing before making a live HTTP request."""
 
 
 def build_user_agent(
@@ -52,6 +57,8 @@ class PoliteFetcher:
     def __init__(
         self,
         *,
+        contact: str | None = None,
+        repo_url: str = DEFAULT_REPO_URL,
         user_agent: str | None = None,
         min_interval: float = DEFAULT_MIN_INTERVAL,
         timeout: float = DEFAULT_TIMEOUT,
@@ -59,7 +66,18 @@ class PoliteFetcher:
         clock: Callable[[], float] = time.monotonic,
         sleeper: Callable[[float], None] = time.sleep,
     ) -> None:
-        self.user_agent = user_agent or build_user_agent()
+        if user_agent is not None:
+            self.user_agent = user_agent
+            self._has_contact = True
+        else:
+            resolved_contact = (
+                contact if contact is not None else os.environ.get("COMPANY_WATCH_CONTACT", "")
+            ).strip()
+            self._has_contact = bool(resolved_contact)
+            self.user_agent = build_user_agent(
+                repo_url=repo_url,
+                contact=resolved_contact or "<missing>",
+            )
         self.min_interval = min_interval
         self.timeout = timeout
         self._session = session or requests.Session()
@@ -96,6 +114,10 @@ class PoliteFetcher:
         data: Any = None,
     ) -> FetchResult:
         """Fetch a URL politely, retrying once on network/5xx errors and never retrying 403/429."""
+        if not self._has_contact:
+            raise MissingContactError(
+                "COMPANY_WATCH_CONTACT environment variable is required before making HTTP requests"
+            )
         parsed = urlparse(url)
         host = parsed.netloc.lower()
         if not parsed.scheme or not host:

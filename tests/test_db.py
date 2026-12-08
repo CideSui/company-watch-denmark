@@ -154,6 +154,31 @@ def test_snapshots_labels_and_events_constraints(tmp_path: Path) -> None:
             VALUES ('terma:1179', 'terma', 1, 'initial', '2027-01-01')
             """
         )
+
+        # B1: 'not stated (no text)' must be rejected by DB
+        with pytest.raises(sqlite3.IntegrityError):
+            conn.execute(
+                """
+                INSERT INTO labels (
+                    uid, role_family, level, danish, security_clearance, is_unsolicited,
+                    labels_version, updated_at
+                )
+                VALUES ('terma:1179', 'non-IT', 'mid', 'not stated (no text)', 'no text', 0, '0.0', '2027-01-01T00:00:00Z')
+                """
+            )
+
+        # B2: level='n/a' allowed only when is_unsolicited=1
+        with pytest.raises(sqlite3.IntegrityError):
+            conn.execute(
+                """
+                INSERT INTO labels (
+                    uid, role_family, level, danish, security_clearance, is_unsolicited,
+                    labels_version, updated_at
+                )
+                VALUES ('terma:1179', 'non-IT', 'n/a', 'no text', 'no text', 0, '0.0', '2027-01-01T00:00:00Z')
+                """
+            )
+
         conn.commit()
     finally:
         conn.close()

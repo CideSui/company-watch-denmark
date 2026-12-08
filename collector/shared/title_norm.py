@@ -130,6 +130,15 @@ _LOCATIONS: frozenset[str] = frozenset(
     }
 )
 
+_GENDER_SUFFIX_RE = re.compile(
+    r"(?:\(|\[|\b)(?:"
+    r"m\s*/\s*f\s*/\s*[dxw]|m\s*/\s*w\s*/\s*[dx]|f\s*/\s*m\s*/\s*[dx]|"
+    r"m\s*/\s*f|f\s*/\s*m|m\s*/\s*k|k\s*/\s*m|m\s*/\s*w|w\s*/\s*m|"
+    r"m\s*/\s*v|h\s*/\s*f|"
+    r"all\s+genders|alla\s+kön|alle\s+køn|alle\s+kjønn|she\s*/\s*he\s*/\s*they"
+    r")(?:\)|\]|\b)",
+    re.IGNORECASE,
+)
 _TRAILING_PARENS_RE = re.compile(r"\s*\(([^()]*)\)\s*$")
 _TRAILING_SEP_RE = re.compile(r"^(.*?)\s*(?:,|–|—|/|\||-|\bin\b|\bi\b)\s*([^,–—/|]+)$")
 _LOC_CONNECTORS_RE = re.compile(r"\s*(?:,|/|&|\bor\b|\beller\b|\band\b|\bog\b)\s*")
@@ -186,12 +195,23 @@ def _strip_location_suffixes(text: str) -> str:
 def title_norm(title: str) -> str:
     """Normalize a job title for stable repost comparison.
 
-    Lowercases, unescapes HTML entities, strips trailing city/location suffixes,
-    replaces punctuation with spaces, and collapses whitespace.
+    Lowercases, unescapes HTML entities, strips gender and trailing location
+    suffixes, preserves '+' and '#' on tech names (C++, C#), replaces other
+    punctuation with spaces, and collapses whitespace.
     """
     if not title:
         return ""
     text = html.unescape(title).lower().strip()
+    text = _GENDER_SUFFIX_RE.sub(" ", text)
     text = _strip_location_suffixes(text)
-    cleaned_chars = [ch if (ch.isalnum() and ch != "_") else " " for ch in text]
+    cleaned_chars: list[str] = []
+    for ch in text:
+        if (ch.isalnum() and ch != "_") or (
+            ch in ("+", "#")
+            and cleaned_chars
+            and (cleaned_chars[-1].isalnum() or cleaned_chars[-1] == "+")
+        ):
+            cleaned_chars.append(ch)
+        else:
+            cleaned_chars.append(" ")
     return " ".join("".join(cleaned_chars).split())

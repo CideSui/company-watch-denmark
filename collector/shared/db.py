@@ -19,7 +19,6 @@ CREATE TABLE IF NOT EXISTS companies (
     brand_filter TEXT,
     robots_exception INTEGER NOT NULL DEFAULT 0 CHECK (robots_exception IN (0, 1)),
     evidence_url TEXT,
-    evidence_date TEXT,
     tracking_started TEXT
 );
 
@@ -96,14 +95,14 @@ CREATE TABLE IF NOT EXISTS labels (
             'plus',
             'not required',
             'not stated',
-            'not stated (no text)',
             'no text'
         )
     ),
     security_clearance TEXT NOT NULL CHECK (security_clearance IN ('yes', 'no', 'no text')),
     is_unsolicited INTEGER NOT NULL DEFAULT 0 CHECK (is_unsolicited IN (0, 1)),
     labels_version TEXT NOT NULL,
-    updated_at TEXT NOT NULL
+    updated_at TEXT NOT NULL,
+    CHECK ((is_unsolicited = 1 AND level = 'n/a') OR (is_unsolicited = 0 AND level != 'n/a'))
 );
 
 CREATE TABLE IF NOT EXISTS events (

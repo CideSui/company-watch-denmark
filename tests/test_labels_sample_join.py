@@ -7,6 +7,8 @@ import json
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+from collector.shared.sample import load_labels_sample
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 FIXTURES_DIR = REPO_ROOT / "fixtures"
 SAMPLE_CSV = REPO_ROOT / "tests" / "labels_sample.csv"
@@ -77,3 +79,14 @@ def test_all_154_sample_rows_join_to_fixtures() -> None:
             )
 
     assert not misses, f"Missing fixture_key matches ({len(misses)}): {misses}"
+
+
+def test_sample_clarifications_danish_no_text_and_unsolicited_level() -> None:
+    rows = load_labels_sample(SAMPLE_CSV)
+    assert len(rows) == 154
+    for row in rows:
+        assert row["danish"] != "not stated (no text)"
+        if row["is_unsolicited"] == "true":
+            assert row["level"] == "n/a"
+        else:
+            assert row["level"] != "n/a"

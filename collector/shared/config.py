@@ -58,8 +58,6 @@ class CompanyConfig:
     group: str = "A"
     brand_filter: str | None = None
     evidence_url: str | None = None
-    evidence_date: str | None = None
-    tracking_started: str | None = None
 
 
 @dataclass
@@ -111,6 +109,14 @@ def _validate_source(company_id: str, reader: str, source: Any) -> dict[str, Any
                 )
         else:
             _require_non_empty_str(val, f"{company_id}: source.{req_key}")
+
+    if reader == "workday" and "filter" in source:
+        flt = source["filter"]
+        if isinstance(flt, dict):
+            if not flt:
+                raise ConfigError(f"{company_id}: source.filter mapping must be non-empty")
+        else:
+            _require_non_empty_str(flt, f"{company_id}: source.filter")
 
     return dict(source)
 
@@ -172,8 +178,6 @@ def _validate_company(entry: Any, seen_ids: set[str], warnings_out: list[str]) -
             _check_placeholders(company_id, val, key, warnings_out)
 
     evidence_url = entry.get("evidence_url")
-    evidence_date = entry.get("evidence_date")
-    tracking_started = entry.get("tracking_started")
 
     return CompanyConfig(
         id=company_id,
@@ -186,8 +190,6 @@ def _validate_company(entry: Any, seen_ids: set[str], warnings_out: list[str]) -
         group=group,
         brand_filter=brand_filter,
         evidence_url=str(evidence_url) if evidence_url is not None else None,
-        evidence_date=str(evidence_date) if evidence_date is not None else None,
-        tracking_started=str(tracking_started) if tracking_started is not None else None,
     )
 
 

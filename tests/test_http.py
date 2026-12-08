@@ -9,7 +9,7 @@ from dataclasses import dataclass
 import pytest
 import requests
 
-from collector.shared.http import PoliteFetcher, build_user_agent
+from collector.shared.http import MissingContactError, PoliteFetcher, build_user_agent
 
 
 class _FakeClock:
@@ -52,7 +52,9 @@ class _FakeSession:
 def test_user_agent_and_timeout_sent() -> None:
     clock = _FakeClock()
     session = _FakeSession([_FakeResponse(200, b"hello")])
-    fetcher = PoliteFetcher(session=session, clock=clock, sleeper=clock.sleep)
+    fetcher = PoliteFetcher(
+        contact="test@example.invalid", session=session, clock=clock, sleeper=clock.sleep
+    )
 
     result = fetcher.get("https://example.dk/jobs")
 
@@ -61,8 +63,21 @@ def test_user_agent_and_timeout_sent() -> None:
     assert result.text == "hello"
     assert result.attempts == 1
     assert session.calls[0]["timeout"] == 30.0
-    assert session.calls[0]["headers"]["User-Agent"] == build_user_agent()
+    assert session.calls[0]["headers"]["User-Agent"] == build_user_agent(
+        contact="test@example.invalid"
+    )
     assert session.calls[0]["headers"]["User-Agent"].startswith("CompanyWatchDK/0.1 (+")
+
+
+def test_missing_contact_refuses_requests(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("COMPANY_WATCH_CONTACT", raising=False)
+    clock = _FakeClock()
+    session = _FakeSession([_FakeResponse(200, b"hello")])
+    fetcher = PoliteFetcher(session=session, clock=clock, sleeper=clock.sleep)
+
+    with pytest.raises(MissingContactError):
+        fetcher.get("https://example.dk/jobs")
+    assert session.calls == []
 
 
 def test_same_host_waits_2_seconds_different_hosts_do_not() -> None:
@@ -70,7 +85,9 @@ def test_same_host_waits_2_seconds_different_hosts_do_not() -> None:
     session = _FakeSession(
         [_FakeResponse(200), _FakeResponse(200), _FakeResponse(200)]
     )
-    fetcher = PoliteFetcher(session=session, clock=clock, sleeper=clock.sleep)
+    fetcher = PoliteFetcher(
+        contact="test@example.invalid", session=session, clock=clock, sleeper=clock.sleep
+    )
 
     fetcher.get("https://host-a.dk/1")
     clock.now += 0.5
@@ -84,7 +101,9 @@ def test_same_host_waits_2_seconds_different_hosts_do_not() -> None:
 def test_403_and_429_return_blocked_and_never_retry(code: int) -> None:
     clock = _FakeClock()
     session = _FakeSession([_FakeResponse(code, b"forbidden")])
-    fetcher = PoliteFetcher(session=session, clock=clock, sleeper=clock.sleep)
+    fetcher = PoliteFetcher(
+        contact="test@example.invalid", session=session, clock=clock, sleeper=clock.sleep
+    )
 
     result = fetcher.get("https://blocked.dk/jobs")
 
@@ -97,7 +116,9 @@ def test_403_and_429_return_blocked_and_never_retry(code: int) -> None:
 def test_5xx_retries_once_and_can_recover() -> None:
     clock = _FakeClock()
     session = _FakeSession([_FakeResponse(503, b"busy"), _FakeResponse(200, b"ok")])
-    fetcher = PoliteFetcher(session=session, clock=clock, sleeper=clock.sleep)
+    fetcher = PoliteFetcher(
+        contact="test@example.invalid", session=session, clock=clock, sleeper=clock.sleep
+    )
 
     result = fetcher.get("https://flaky.dk/jobs")
 
@@ -110,7 +131,9 @@ def test_5xx_retries_once_and_can_recover() -> None:
 def test_5xx_twice_returns_error() -> None:
     clock = _FakeClock()
     session = _FakeSession([_FakeResponse(500), _FakeResponse(502)])
-    fetcher = PoliteFetcher(session=session, clock=clock, sleeper=clock.sleep)
+    fetcher = PoliteFetcher(
+        contact="test@example.invalid", session=session, clock=clock, sleeper=clock.sleep
+    )
 
     result = fetcher.get("https://down.dk/jobs")
 
@@ -122,7 +145,9 @@ def test_5xx_twice_returns_error() -> None:
 def test_network_error_retries_once() -> None:
     clock = _FakeClock()
     session = _FakeSession([requests.Timeout("timed out"), requests.ConnectionError("reset")])
-    fetcher = PoliteFetcher(session=session, clock=clock, sleeper=clock.sleep)
+    fetcher = PoliteFetcher(
+        contact="test@example.invalid", session=session, clock=clock, sleeper=clock.sleep
+    )
 
     result = fetcher.get("https://timeout.dk/jobs")
 
@@ -135,7 +160,9 @@ def test_network_error_retries_once() -> None:
 def test_404_is_not_retried() -> None:
     clock = _FakeClock()
     session = _FakeSession([_FakeResponse(404, b"missing")])
-    fetcher = PoliteFetcher(session=session, clock=clock, sleeper=clock.sleep)
+    fetcher = PoliteFetcher(
+        contact="test@example.invalid", session=session, clock=clock, sleeper=clock.sleep
+    )
 
     result = fetcher.get("https://missing.dk/jobs")
 
@@ -160,7 +187,9 @@ def test_same_host_concurrency_is_serialized() -> None:
                 active -= 1
             return _FakeResponse(200)
 
-    fetcher = PoliteFetcher(session=_ConcurrentSession(), min_interval=0.0)
+    fetcher = PoliteFetcher(
+        contact="test@example.invalid", session=_ConcurrentSession(), min_interval=0.0
+    )
     threads = [
         threading.Thread(target=fetcher.get, args=(f"https://same.dk/{i}",))
         for i in range(4)
