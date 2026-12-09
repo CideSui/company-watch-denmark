@@ -66,6 +66,20 @@ def _extract_city(job_el: ET.Element) -> str:
     return ""
 
 
+def _extract_seniority_hint(job_el: ET.Element) -> str | None:
+    for child in job_el:
+        if not child.tag.startswith("filter"):
+            continue
+        label_el = child.find("label")
+        if label_el is not None:
+            label_text = "".join(label_el.itertext()).strip().lower()
+            if label_text in {"seniority", "seniority level", "career level", "experience level"}:
+                val = _read_filter_value(child)
+                if val:
+                    return val
+    return None
+
+
 def parse_sap_xml(xml_bytes: bytes, company: CompanyConfig) -> tuple[int, list[NormalizedPosting]]:
     """Parse a SAP SuccessFactors classic XML response into NormalizedPostings."""
     try:
@@ -131,6 +145,7 @@ def parse_sap_xml(xml_bytes: bytes, company: CompanyConfig) -> tuple[int, list[N
                 work_mode=work_mode,
                 work_mode_source=work_mode_source,
                 text=text,
+                seniority_hint=_extract_seniority_hint(job_el),
             )
         )
 

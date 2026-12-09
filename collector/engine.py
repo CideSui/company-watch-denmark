@@ -3,26 +3,16 @@
 from __future__ import annotations
 
 import json
-import re
 import sqlite3
 from dataclasses import asdict, dataclass
-from datetime import date
+from datetime import date, datetime, timezone
 
+from collector.labels import LABELS_VERSION, is_unsolicited, label_posting
 from collector.readers.base import NormalizedPosting, ReadResult
 from collector.shared.config import CompanyConfig
 from collector.shared.db import make_uid
 from collector.shared.repost import REPOST_WINDOW_DAYS, PriorPosting, find_repost_of
 from collector.shared.title_norm import title_norm
-
-_UNSOLICITED_RE = re.compile(
-    r"(?:"
-    r"\buopfordret\b|"
-    r"\bunsolicited(?:\s+application)?\b|"
-    r"\bopen\s+application\b|"
-    r"\bspontaneous\s+application\b"
-    r")",
-    re.IGNORECASE,
-)
 
 
 @dataclass(frozen=True)
@@ -51,8 +41,96 @@ class SnapshotSummary:
 
 
 def is_unsolicited_title(title: str) -> bool:
-    """Temporary Round 2 title check for unsolicited applications (replaced in Round 3)."""
-    return bool(_UNSOLICITED_RE.search(title or ""))
+    """Delegate to collector.labels.is_unsolicited (kept for backward compatibility)."""
+    return is_unsolicited(title)
+
+
+def _upsert_labels(
+    conn: sqlite3.Connection,
+    uid: str,
+    *,
+    title: str,
+    text: str | None,
+    feed_work_mode: str | None,
+    feed_work_mode_source: str | None,
+    seniority_hint: str | None,
+    updated_at: str,
+) -> None:
+    computed = label_posting(
+        title,
+        text,
+        feed_work_mode=feed_work_mode,
+        feed_work_mode_source=feed_work_mode_source,
+        seniority_hint=seniority_hint,
+    )
+    conn.execute(
+        """
+        UPDATE postings
+        SET ad_language = ?, work_mode = ?, work_mode_source = ?, labels_version = ?
+        WHERE uid = ?
+        """,
+        (
+            computed.ad_language,
+            computed.work_mode,
+            computed.work_mode_source,
+            LABELS_VERSION,
+            uid,
+        ),
+    )
+    conn.execute(
+        """
+        INSERT INTO labels (
+            uid, role_family, level, danish, security_clearance,
+            is_unsolicited, labels_version, updated_at
+        )
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT(uid) DO UPDATE SET
+            role_family = excluded.role_family,
+            level = excluded.level,
+            danish = excluded.danish,
+            security_clearance = excluded.security_clearance,
+            is_unsolicited = excluded.is_unsolicited,
+            labels_version = excluded.labels_version,
+            updated_at = excluded.updated_at
+        """,
+        (
+            uid,
+            computed.role_family,
+            computed.level,
+            computed.danish,
+            computed.security_clearance,
+            1 if computed.is_unsolicited else 0,
+            LABELS_VERSION,
+            updated_at,
+        ),
+    )
+
+
+def recompute_stale_labels(conn: sqlite3.Connection, timestamp: str | None = None) -> int:
+    """Recompute labels for any posting missing labels or on an older labels_version."""
+    ts = timestamp or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    rows = conn.execute(
+        """
+        SELECT p.uid, p.title, p.text, p.work_mode, p.work_mode_source
+        FROM postings p
+        LEFT JOIN labels l ON l.uid = p.uid
+        WHERE p.labels_version IS NOT ? OR l.uid IS NULL
+        """,
+        (LABELS_VERSION,),
+    ).fetchall()
+    with conn:
+        for row in rows:
+            _upsert_labels(
+                conn,
+                row["uid"],
+                title=row["title"],
+                text=row["text"],
+                feed_work_mode=row["work_mode"],
+                feed_work_mode_source=row["work_mode_source"],
+                seniority_hint=None,
+                updated_at=ts,
+            )
+    return len(rows)
 
 
 def upsert_company(conn: sqlite3.Connection, company: CompanyConfig) -> None:
@@ -157,6 +235,7 @@ def _apply_complete_snapshot_postings(
     *,
     snapshot_id: int,
     snapshot_date: str,
+    updated_at: str,
 ) -> dict[str, int]:
     prior_complete = conn.execute(
         """
@@ -187,6 +266,13 @@ def _apply_complete_snapshot_postings(
         (company.id,),
     ).fetchall()
     existing = {row["uid"]: row for row in existing_rows}
+    existing_label_uids = {
+        r["uid"]
+        for r in conn.execute(
+            "SELECT l.uid FROM labels l JOIN postings p ON p.uid = l.uid WHERE p.company_id = ?",
+            (company.id,),
+        ).fetchall()
+    }
 
     repost_candidates: list[PriorPosting] = [
         PriorPosting(
@@ -213,7 +299,7 @@ def _apply_complete_snapshot_postings(
     for p in postings:
         uid = make_uid(company.id, p.source_job_id)
         seen_uids.add(uid)
-        unsolicited = is_unsolicited_title(p.title)
+        unsolicited = is_unsolicited(p.title, p.text)
         norm_title = title_norm(p.title)
 
         if uid in existing:
@@ -229,6 +315,14 @@ def _apply_complete_snapshot_postings(
                 new_work_mode = row["work_mode"]
                 new_work_mode_source = row["work_mode_source"]
             new_pub_date = p.published_date or row["published_date"]
+
+            needs_relabel = (
+                uid not in existing_label_uids
+                or row["labels_version"] != LABELS_VERSION
+                or (row["text"] is None and new_text is not None)
+                or (int(row["text_pending"]) == 1 and new_text_pending == 0)
+                or row["title"] != p.title
+            )
 
             if row["status"] == "open":
                 conn.execute(
@@ -347,6 +441,17 @@ def _apply_complete_snapshot_postings(
                             (uid, company.id, snapshot_id, snapshot_date),
                         )
                         opened_count += 1
+            if needs_relabel:
+                _upsert_labels(
+                    conn,
+                    uid,
+                    title=p.title,
+                    text=new_text,
+                    feed_work_mode=new_work_mode,
+                    feed_work_mode_source=new_work_mode_source,
+                    seniority_hint=p.seniority_hint,
+                    updated_at=updated_at,
+                )
         else:
             text_pending_val = 1 if (p.text is None and p.text_pending) else 0
             if unsolicited:
@@ -515,6 +620,16 @@ def _apply_complete_snapshot_postings(
                             last_seen=snapshot_date,
                         )
                     )
+            _upsert_labels(
+                conn,
+                uid,
+                title=p.title,
+                text=p.text,
+                feed_work_mode=p.work_mode,
+                feed_work_mode_source=p.work_mode_source,
+                seniority_hint=p.seniority_hint,
+                updated_at=updated_at,
+            )
 
     for uid, row in existing.items():
         if row["status"] != "open" or uid in seen_uids:
@@ -653,7 +768,9 @@ def apply_company_read(
         missing_count = len(open_regular_uids - incoming_regular_uids)
 
         is_sudden_zero = o_count > 0 and f_count == 0
-        is_big_drop = o_count > 0 and f_count > 0 and (missing_count * 2 > o_count)
+        is_big_drop = (
+            o_count > 0 and f_count > 0 and (missing_count * 2 > o_count and missing_count >= 4)
+        )
 
         confirmed_prior_id: int | None = None
         has_pending_prior = (
@@ -685,6 +802,7 @@ def apply_company_read(
                     prior_postings,
                     snapshot_id=confirmed_prior_id,
                     snapshot_date=prev_snap["snapshot_date"],
+                    updated_at=ts,
                 )
                 conn.execute(
                     """
@@ -712,7 +830,11 @@ def apply_company_read(
                 o_count = len(open_regular_uids)
                 missing_count = len(open_regular_uids - incoming_regular_uids)
                 is_sudden_zero = o_count > 0 and f_count == 0
-                is_big_drop = o_count > 0 and f_count > 0 and (missing_count * 2 > o_count)
+                is_big_drop = (
+                    o_count > 0
+                    and f_count > 0
+                    and (missing_count * 2 > o_count and missing_count >= 4)
+                )
             else:
                 conn.execute(
                     "UPDATE snapshots SET pending_postings_json = NULL WHERE id = ?",
@@ -804,6 +926,7 @@ def apply_company_read(
             deduped,
             snapshot_id=snap_id,
             snapshot_date=snapshot_date,
+            updated_at=ts,
         )
         conn.execute(
             """

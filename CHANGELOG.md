@@ -2,6 +2,16 @@
 
 All notable changes to `companies.yaml`, label rules, and the database schema are recorded here.
 
+## 2026-12-09 — Round 3 (Labels + Decisions A1–A3)
+- **Decision A1 (`novo-nordisk`):** Ran the single allowed live request to `https://www.novonordisk.com/bin/nncorp/careersearch?checkuser=true&keyword=&category=&country=Denmark&locale=en` (HTTP 200, 60 bytes, 0.501 s). Response returned `{"data": false, "status": 200, "message": "success"}` without job listings, so `novo-nordisk` remains in `pending:` in `companies.yaml` (30 active, 2 pending).
+- **Decision A2 (`events.event_date` on `closed`):** Confirmed Option A (`closed` `event_date` = `closed_date` = date of 1st of 2 consecutive complete misses; already implemented in Round 2).
+- **Decision A3 (`big_drop` on small companies):** Updated `collector/engine.py` so `big_drop` requires **more than half AND at least 4 postings missing** (`missing_count * 2 > o_count and missing_count >= 4`; `sudden_zero` unchanged).
+- **Labels (`collector/labels.py`, `LABELS_VERSION = "labels-v1.0.0"`):**
+  - Implemented general rule-based labelling for `role_family`, `level`, `danish`, `security_clearance`, `is_unsolicited`, `work_mode`, and `ad_language`, handling all 5 Data Contract v2 traps.
+  - Added optional `seniority_hint` to `NormalizedPosting` (`collector/readers/base.py`), populated from `sap_xml` (`Seniority Level` / `Seniority` filter), SmartRecruiters `experienceLevel`, and Recruitee `experience_code`.
+  - Integrated labelling into `collector/engine.py` (writes/updates `labels` and `postings` label columns on insert, `text_pending` → 0 arrival, title change, or `labels_version` change; replaced temporary `is_unsolicited_title` check).
+  - Added `collector/label_report.py` and `tests/test_labels_sample.py` (all 7 sample targets pass: `role_family` 97.4%, `level` 92.9%, `danish` 93.5%, `security_clearance` 100.0%, `work_mode` 99.4%, `ad_language` 98.7%, `is_unsolicited` 100.0%).
+
 ## 2026-12-08 — Round 2 (Snapshots, Events, Failures)
 - **Watchlist (`companies.yaml`):** Moved `novo-nordisk` from group A to `pending:` (`"career2 feed is the US entity only (8 Dec 2026)"`). Active group-A companies: 30; pending: 2 (`kamstrup`, `novo-nordisk`).
 - **Schema additions (`collector/shared/db.py`):**

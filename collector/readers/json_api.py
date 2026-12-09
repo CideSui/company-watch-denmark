@@ -117,6 +117,7 @@ def _parse_recruitee(data: dict[str, Any]) -> tuple[int, list[NormalizedPosting]
         else:
             work_mode, work_mode_source = infer_work_mode_from_text(text)
 
+        exp_hint = str(offer.get("experience_code") or "").strip() or None
         postings.append(
             NormalizedPosting(
                 source_job_id=str(offer["id"]),
@@ -128,6 +129,7 @@ def _parse_recruitee(data: dict[str, Any]) -> tuple[int, list[NormalizedPosting]
                 work_mode=work_mode,
                 work_mode_source=work_mode_source,
                 text=text,
+                seniority_hint=exp_hint,
             )
         )
     return len(offers), postings
@@ -253,6 +255,10 @@ def _parse_smartrecruiters_list(
             if m:
                 comp_slug = m.group(1)
 
+        exp_obj = item.get("experienceLevel")
+        exp_hint = None
+        if isinstance(exp_obj, dict):
+            exp_hint = str(exp_obj.get("label") or exp_obj.get("id") or "").strip() or None
         items.append(
             {
                 "source_job_id": job_id,
@@ -267,6 +273,7 @@ def _parse_smartrecruiters_list(
                 "published_date": _parse_iso_date(item.get("releasedDate")),
                 "remote": loc.get("remote") is True,
                 "hybrid": loc.get("hybrid") is True,
+                "seniority_hint": exp_hint,
             }
         )
 
@@ -349,6 +356,7 @@ def parse_json_api(
                 work_mode="remote" if it["remote"] else ("hybrid" if it["hybrid"] else "no text"),
                 work_mode_source="feed" if (it["remote"] or it["hybrid"]) else None,
                 text=None,
+                seniority_hint=it.get("seniority_hint"),
             )
             for it in items
         ]
@@ -494,6 +502,7 @@ def read(
                 work_mode_source=work_mode_source,
                 text=text,
                 text_pending=text_pending,
+                seniority_hint=it.get("seniority_hint"),
             )
         )
 

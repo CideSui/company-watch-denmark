@@ -289,8 +289,8 @@ def test_sudden_zero_confirmed_and_not_confirmed(tmp_path: Path) -> None:
 
 
 def test_big_drop_confirmed_and_not_confirmed(tmp_path: Path) -> None:
-    # 4 postings -> 1 posting (3 missing > 2)
-    items = [_posting(str(i)) for i in range(1, 5)]
+    # 6 postings -> 1 posting (5 missing: > 50% and >= 4)
+    items = [_posting(str(i)) for i in range(1, 7)]
 
     # Not confirmed
     conn1 = init_db(tmp_path / "drop_unconf.sqlite")
@@ -314,11 +314,26 @@ def test_big_drop_confirmed_and_not_confirmed(tmp_path: Path) -> None:
         "SELECT uid, closed_date FROM postings WHERE status = 'closed' ORDER BY uid"
     ).fetchall()
     assert [(r["uid"], r["closed_date"]) for r in closed] == [
-        ("acme:2", "2027-01-04"),
-        ("acme:3", "2027-01-04"),
-        ("acme:4", "2027-01-04"),
+        (f"acme:{i}", "2027-01-04") for i in range(2, 7)
     ]
     conn2.close()
+
+
+def test_small_company_two_of_three_missing_is_complete(tmp_path: Path) -> None:
+    # Decision A3: big_drop requires > 50% AND >= 4 missing; 2 of 3 missing must be complete.
+    conn = init_db(tmp_path / "small_drop.sqlite")
+    co = _make_company()
+    items = [_posting("1"), _posting("2"), _posting("3")]
+    apply_company_read(conn, co, _complete(items), snapshot_date="2027-01-01", run_id="r1")
+    s2 = apply_company_read(conn, co, _complete([items[0]]), snapshot_date="2027-01-04", run_id="r2")
+    assert s2.status == "complete"
+    assert s2.failure_reason is None
+    streaks = {
+        r["uid"]: r["missing_streak"]
+        for r in conn.execute("SELECT uid, missing_streak FROM postings ORDER BY uid").fetchall()
+    }
+    assert streaks == {"acme:1": 0, "acme:2": 1, "acme:3": 1}
+    conn.close()
 
 
 def test_blocked_format_change_and_red_after_three_failures(tmp_path: Path) -> None:
@@ -397,14 +412,15 @@ def test_run_exit_codes_and_detail_cap_40_oldest_first(tmp_path: Path) -> None:
 def test_invariant_no_event_from_non_complete_snapshot(tmp_path: Path) -> None:
     conn = init_db(tmp_path / "inv.sqlite")
     co = _make_company()
+    base_items = [_posting(str(i)) for i in range(1, 7)]
     sequence = [
-        ("2027-01-01", _complete([_posting("1"), _posting("2"), _posting("3")])),
+        ("2027-01-01", _complete(base_items)),
         ("2027-01-04", ReadResult(status="blocked", http_status=403, error="HTTP 403")),
         ("2027-01-07", ReadResult(status="error", http_status=500, error="HTTP 500")),
         ("2027-01-10", _complete([])),  # unconfirmed sudden_zero
-        ("2027-01-13", _complete([_posting("1"), _posting("2"), _posting("3")])),
-        ("2027-01-16", _complete([_posting("1")])),  # unconfirmed big_drop
-        ("2027-01-19", _complete([_posting("1"), _posting("2"), _posting("4")])),
+        ("2027-01-13", _complete(base_items)),
+        ("2027-01-16", _complete([_posting("1")])),  # unconfirmed big_drop (5 of 6 missing)
+        ("2027-01-19", _complete(base_items[:5] + [_posting("7")])),
     ]
     for idx, (dt, res) in enumerate(sequence, start=1):
         apply_company_read(conn, co, res, snapshot_date=dt, run_id=f"r{idx}")
@@ -418,4 +434,87 @@ def test_invariant_no_event_from_non_complete_snapshot(tmp_path: Path) -> None:
         """
     ).fetchall()
     assert bad_events == []
+    conn.close()
+
+
+def test_labels_written_on_insert_text_arrival_and_version_change(tmp_path: Path) -> None:
+    from collector.engine import recompute_stale_labels
+    from collector.labels import LABELS_VERSION
+
+    conn = init_db(tmp_path / "labels_eng.sqlite")
+    co = _make_company()
+
+    # 1. Insert: one posting without text (text_pending=1) and one unsolicited posting.
+    p_pending = NormalizedPosting(
+        source_job_id="100",
+        title="Senior Embedded Software Engineer",
+        url="https://example.com/jobs/100",
+        city="Aarhus",
+        country="Denmark",
+        published_date="2027-01-01",
+        work_mode="no text",
+        work_mode_source=None,
+        text=None,
+        text_pending=True,
+    )
+    p_unsol = NormalizedPosting(
+        source_job_id="101",
+        title="Uopfordret ansøgning",
+        url="https://example.com/jobs/101",
+        city="Aarhus",
+        country="Denmark",
+        published_date="2027-01-01",
+        work_mode="no text",
+        work_mode_source=None,
+        text=None,
+    )
+    apply_company_read(conn, co, _complete([p_pending, p_unsol]), snapshot_date="2027-01-01", run_id="r1")
+
+    l_100 = conn.execute("SELECT * FROM labels WHERE uid = 'acme:100'").fetchone()
+    p_100 = conn.execute("SELECT ad_language, work_mode, labels_version FROM postings WHERE uid = 'acme:100'").fetchone()
+    assert l_100["role_family"] == "embedded"
+    assert l_100["level"] == "senior"
+    assert l_100["danish"] == "no text"
+    assert l_100["security_clearance"] == "no text"
+    assert l_100["is_unsolicited"] == 0
+    assert l_100["labels_version"] == LABELS_VERSION
+    assert p_100["ad_language"] == "no text"
+    assert p_100["work_mode"] == "no text"
+
+    l_101 = conn.execute("SELECT * FROM labels WHERE uid = 'acme:101'").fetchone()
+    assert l_101["is_unsolicited"] == 1
+    assert l_101["level"] == "n/a"
+
+    # 2. Text arrives (text_pending 1 -> 0): labels must update with text-derived values.
+    p_arrived = NormalizedPosting(
+        source_job_id="100",
+        title="Senior Embedded Software Engineer",
+        url="https://example.com/jobs/100",
+        city="Aarhus",
+        country="Denmark",
+        published_date="2027-01-01",
+        work_mode="hybrid",
+        work_mode_source="text",
+        text=(
+            "We offer a hybrid workplace in Aarhus. You will work with C++ firmware "
+            "and must be able to obtain a security clearance. Danish is a plus."
+        ),
+        text_pending=False,
+    )
+    apply_company_read(conn, co, _complete([p_arrived, p_unsol]), snapshot_date="2027-01-04", run_id="r2")
+
+    l_100_b = conn.execute("SELECT * FROM labels WHERE uid = 'acme:100'").fetchone()
+    p_100_b = conn.execute("SELECT ad_language, work_mode, text_pending FROM postings WHERE uid = 'acme:100'").fetchone()
+    assert p_100_b["text_pending"] == 0
+    assert p_100_b["ad_language"] == "en"
+    assert p_100_b["work_mode"] == "hybrid"
+    assert l_100_b["danish"] == "plus"
+    assert l_100_b["security_clearance"] == "yes"
+
+    # 3. Version change: simulate an older labels_version and verify recompute_stale_labels updates it.
+    conn.execute("UPDATE postings SET labels_version = 'labels-v0.0.1' WHERE uid = 'acme:100'")
+    conn.commit()
+    recomputed = recompute_stale_labels(conn, timestamp="2027-01-05T00:00:00Z")
+    assert recomputed == 1
+    assert conn.execute("SELECT labels_version FROM postings WHERE uid = 'acme:100'").fetchone()[0] == LABELS_VERSION
     conn.close()

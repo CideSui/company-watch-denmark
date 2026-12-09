@@ -25,6 +25,7 @@ class NormalizedPosting:
     text: str | None
     external_path: str | None = None
     text_pending: bool = False
+    seniority_hint: str | None = None
 
 
 @dataclass
