@@ -1,0 +1,214 @@
+{
+  "company_id": "maersk-container-industry",
+  "snapshot_date": "2026-12-10",
+  "status": "complete",
+  "http_status": 200,
+  "error": null,
+  "requests": 5,
+  "bytes": 27522,
+  "seconds": 9.636,
+  "raw_count": 13,
+  "warnings": [
+    "maersk-container-industry: dropped non-DK/unknown Workday location 'CN - Qingdao' (R189602)",
+    "maersk-container-industry: dropped non-DK/unknown Workday location 'CN - Qingdao' (R178960)",
+    "maersk-container-industry: dropped non-DK/unknown Workday location 'CN - Qingdao' (R176889)",
+    "maersk-container-industry: dropped non-DK/unknown Workday location 'CN - Qingdao' (R176880)",
+    "maersk-container-industry: dropped non-DK/unknown Workday location 'CN - Qingdao' (R176172)",
+    "maersk-container-industry: dropped foreign 'based in' title 'Service Manager ECSA - Based in Brazil'"
+  ],
+  "detail_fetches_eligible": 4,
+  "detail_fetches_performed": 4,
+  "postings": [
+    {
+      "source_job_id": "R197303",
+      "title": "Facility Technician",
+      "url": "https://maersk.wd3.myworkdayjobs.com/MCI_Careers/job/Denmark-Tinglev-6360/Facility-Technician_R197303",
+      "city": "Tinglev",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Denmark-Tinglev-6360/Facility-Technician_R197303",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "R197303"
+        ],
+        "locationsText": "Denmark, Tinglev, 6360",
+        "postedOn": "Posted 15 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "R175637",
+      "title": "Refrigeration Specialist",
+      "url": "https://maersk.wd3.myworkdayjobs.com/MCI_Careers/job/Denmark-Tinglev-6360/Refrigeration-Specialist_R175637",
+      "city": "Tinglev",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Denmark-Tinglev-6360/Refrigeration-Specialist_R175637",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "R175637"
+        ],
+        "locationsText": "Denmark, Tinglev, 6360",
+        "postedOn": "Posted 30+ Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "R184440",
+      "title": "Embedded Software Engineer",
+      "url": "https://maersk.wd3.myworkdayjobs.com/MCI_Careers/job/Denmark-Tinglev-6360/Embedded-Software-Engineer_R184440",
+      "city": "Tinglev",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "not stated",
+      "work_mode_source": null,
+      "text": "At Maersk Container Industry (MCI), we are looking for an experienced Embedded Software Engineer. You will be part of a global organization with strong local roots, working on advanced and energy-efficient reefer technology. You’ll operate in a collaborative, innovative environment where quality, continuous improvement, and engineering excellence are key.\nAbout the Role\nAs an Embedded Software Engineer, you will design, develop, and maintain embedded software solutions across the full product lifecycle—from concept through development to deployment and maintenance in the field. You will play a key role in ensuring high software quality and reliability in our products.\nKey Responsibilities\nDesign, develop and test new software features\nMaintain and enhance existing software in products\nDocument code according to development standards\nEnsure high software quality through best practices\nPerform hands-on testing on real systems\nSupport test engineers and quality teams\nContribute to continuous improvement and best practices in software development\nWho We Are Looking For\nTechnical Competencies\nExpert knowledge in C/C++ for embedded systems\nMinimum 5 years of experience in embedded software development\nExperience with RTOS\nExperience with Python\nExperience in development of industrial control systems\nExperience using Git\nExperience working in Agile environments (e.g. Scrum)\nExperience across the full product development lifecycle\nExposure to AI-assisted software development is an advantage\nEducation\nBachelor’s or Master’s degree in Computer Science or a related field\nPersonal Competencies\nStrong interpersonal skills and ability to work effectively in teams\nWell-organized and structured approach\nDetail-oriented and quality-driven mindset\nAbility to work independently and take ownership\nDiversity & Inclusion\nAt Maersk Container Industry, we are committed to building an inclusive and diverse workplace where different perspectives are valued. We welcome applicants from all backgrounds and encourage individuals with diverse experiences, skills, and identities to apply. We believe that diversity drives innovation and strengthens our ability to deliver better solutions for our customers.\nMaersk Container Industry is dedicated to fostering a diverse and inclusive workplace, valuing different perspectives. As an equal opportunity employer, we welcome applicants of all backgrounds. We consider qualified candidates with criminal histories in accordance with legal requirements. We are committed to accommodating your needs during the application and hiring process. If you require special assistance or accommodations to use our website, apply for a position, or perform a job, please contact us.\nVisit our website to learn more: www.mcicontainers.com",
+      "external_path": "/job/Denmark-Tinglev-6360/Embedded-Software-Engineer_R184440",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "R184440"
+        ],
+        "locationsText": "Denmark, Tinglev, 6360",
+        "postedOn": "Posted 30+ Days Ago",
+        "timeType": "Full time",
+        "jobReqId": "R184440",
+        "location": "Denmark, Tinglev, 6360",
+        "startDate": "2026-10-01"
+      },
+      "apply_deadline": null,
+      "employment_type": "full-time",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "R193819",
+      "title": "Control System Engineer",
+      "url": "https://maersk.wd3.myworkdayjobs.com/MCI_Careers/job/Denmark-Tinglev-6360/Control-System-Engineer_R193819",
+      "city": "Tinglev",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "not stated",
+      "work_mode_source": null,
+      "text": "At Maersk Container Industry (MCI), we are looking for a skilled and dedicated Control System Engineer to join our Application Software Team.\nIn this role, you will be responsible for designing and specifying control strategies and software functionality for our advanced refrigeration systems. You will collaborate closely with our embedded software engineers, translating system behaviour into clear requirements and ensuring that implemented solutions meet specifications.\nBy joining MCI, you will contribute to developing and optimizing some of the most energy-efficient reefer units on the market, supporting global trade and sustainable refrigeration technology.\nIf you enjoy solving complex challenges, translating ideas into real-world systems, and working across hardware, software, and innovation — we would love to hear from you.\nWhat we offer\nMCI is headquartered in Tinglev, Southern Denmark, close to Sønderborg, Kolding, and Flensburg. While we have strong local roots, we operate on a truly global stage.\nAt MCI, you will experience:\nAn informal and supportive work environment\nThe opportunity to work with industry-leading and energy-efficient reefer technology\nA flexible work environment with a high degree of independence\nA strong focus on innovation, quality, and collaboration\nAn international workplace with passionate colleagues from diverse backgrounds\nA competitive employee benefits package\nWe believe that great results come from great teamwork — and we make sure to enjoy working together along the way.\nYour responsibilities\nAs our Control System Engineer, you will play a key role in shaping how our refrigeration systems behave and perform.\nYour responsibilities will include:\nTranslating system behaviour and performance requirements into clear specifications for the embedded software development team\nDefining and specifying new system features and control strategies for our refrigeration controller\nCollaborating closely with embedded software engineers, hardware engineers, and external partners\nSupporting troubleshooting and technical problem-solving\nProviding technical input to service and quality teams\nWhat we are looking for\nWe are looking for a systems thinker with strong analytical skills and a passion for improving complex technical systems.\nProfessional qualifications\nDegree in Mechatronics, Electrical Engineering, Control Engineering, Software Engineering, or a related field (B.Sc. or M.Sc.)\nExperience with control systems engineering\nExperience with modelling and simulation tools e.g. Simulink\nKnowledge of control design, estimation, and system-level thinking\nExperience with thermodynamic systems is an advantage but not required\nFluency in English, both written and spoken (Danish is a plus)\nPersonal qualities\nYou are:\nStructured, curious, and analytical\nA strong problem-solver with a technical and systematic mindset\nQuality-conscious and results-driven\nAble to communicate complex technical topics clearly\nA collaborative team player with a strong sense of ownership\nLocation\nThis position is based at MCI’s headquarters in Tinglev, Denmark.\nInterested?\nIf you have any questions about the position, please contact our HR department at:\nWe review applications on an ongoing basis and will close the position once the right candidate has been found.\nMaersk Container Industry is dedicated to fostering a diverse and inclusive workplace, valuing different perspectives. As an equal opportunity employer, we welcome applicants of all backgrounds. We consider qualified candidates with criminal histories in accordance with legal requirements. We are committed to accommodating your needs during the application and hiring process. If you require special assistance or accommodations to use our website, apply for a position, or perform a job, please contact us.\nVisit our website to learn more: www.mcicontainers.com",
+      "external_path": "/job/Denmark-Tinglev-6360/Control-System-Engineer_R193819",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "R193819"
+        ],
+        "locationsText": "Denmark, Tinglev, 6360",
+        "postedOn": "Posted 30+ Days Ago",
+        "timeType": "Full time",
+        "jobReqId": "R193819",
+        "location": "Denmark, Tinglev, 6360",
+        "startDate": "2026-08-20"
+      },
+      "apply_deadline": null,
+      "employment_type": "full-time",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "R192815",
+      "title": "Data Engineer- Microsoft Fabric",
+      "url": "https://maersk.wd3.myworkdayjobs.com/MCI_Careers/job/Denmark-Tinglev-6360/Data-Engineer--Microsoft-Fabric_R192815",
+      "city": "Tinglev",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "hybrid",
+      "work_mode_source": "text",
+      "text": "Role Purpose\nThe Data Engineer is responsible for designing, developing and maintaining data solutions on Microsoft Fabric, ensuring that data is structured, reliable and usable across the organization.\nIn this role, you will engage closely with business stakeholders to understand their needs and translate them into scalable data models, data pipelines and reporting solutions. You will take ownership of ensuring that financial and operational data is correctly modelled and supports consistent, highquality reporting.\nThe position requires a strong combination of technical data engineering skills and business understanding. You will be responsible for building and maintaining the data foundation that supports reporting, analytics and future automation of business processes.\nYou will also play a key role in the ongoing development of MCI’s hybrid data platform across Microsoft Fabric and Databricks, ensuring alignment, performance and best practices in data architecture.\nThis role is critical in reducing dependency on external consultants, improving responsiveness, and building inhouse knowledge and ownership of the data platform - from source system to report\nWhat We Are Looking For\nTheoretic competences\n· Strong analytical mindset with the ability to understand complex data structures and relationships\n· Solid understanding of data modelling principles (e.g. dimensional modelling, data warehousing concepts)\n· Experience with Microsoft Fabric or similar modern data platform (e.g. Azure Data Platform)\n· Strong knowledge of data processing, transformation and pipeline design\n· Experience working with large and complex datasets, ensuring performance and scalability\n· Understanding of financial and operational data structures (e.g. ERP / D365 is a plus)\n· Knowledge of Power BI and semantic models is an advantage\n· Understanding of data governance, data quality and best practices in data architecture\n· Ability to bridge technical data topics with business requirements\n· Ability to identify relevant data in source systems - that is needed to facilitate business reporting needs\n· Familiarity with integrating multiple data sources across platforms (e.g. Databricks and Fabric)\n· Staying curious on business needs, and help business departments formulate what they need to drive their business\nPersonal competences\n· Applies a structured approach to tasks and responsibilities.\n· Exhibits excellent presentation and communication skills\n· Self-driven and motivated to achieve results.\n· Collaborates effectively as a team player.\n· Demonstrates a strong service-oriented attitude.\n· Adaptable and flexible in handling diverse challenges.\n· Thrives in an environment where independence is encouraged.\n· Eagerness to learn\nDiversity & Inclusion\nAt Maersk Container Industry, we are committed to building an inclusive and diverse workplace where different perspectives are valued. We welcome applicants from all backgrounds and encourage individuals with diverse experiences, skills, and identities to apply. We believe that diversity drives innovation and strengthens our ability to deliver better solutions for our customers.\nMaersk Container Industry is dedicated to fostering a diverse and inclusive workplace, valuing different perspectives. As an equal opportunity employer, we welcome applicants of all backgrounds. We consider qualified candidates with criminal histories in accordance with legal requirements. We are committed to accommodating your needs during the application and hiring process. If you require special assistance or accommodations to use our website, apply for a position, or perform a job, please contact us.\nVisit our website to learn more: www.mcicontainers.com",
+      "external_path": "/job/Denmark-Tinglev-6360/Data-Engineer--Microsoft-Fabric_R192815",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "R192815"
+        ],
+        "locationsText": "Denmark, Tinglev, 6360",
+        "postedOn": "Posted 30+ Days Ago",
+        "timeType": "Full time",
+        "jobReqId": "R192815",
+        "location": "Denmark, Tinglev, 6360",
+        "startDate": "2026-08-11"
+      },
+      "apply_deadline": null,
+      "employment_type": "full-time",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "R176584",
+      "title": "Control System Engineer",
+      "url": "https://maersk.wd3.myworkdayjobs.com/MCI_Careers/job/Denmark-Tinglev-6360/Control-System-Engineer_R176584",
+      "city": "Tinglev",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "not stated",
+      "work_mode_source": null,
+      "text": "At Maersk Container Industry (MCI), we are looking for a skilled and dedicated Control System Engineer to join our Application Software Team.\nIn this role, you will be responsible for designing and specifying control strategies and software functionality for our advanced refrigeration systems. You will collaborate closely with our embedded software engineers, translating system behaviour into clear requirements and ensuring that implemented solutions meet specifications.\nBy joining MCI, you will contribute to developing and optimizing some of the most energy-efficient reefer units on the market, supporting global trade and sustainable refrigeration technology.\nIf you enjoy solving complex challenges, translating ideas into real-world systems, and working across hardware, software, and innovation — we would love to hear from you.\nWhat we offer\nMCI is headquartered in Tinglev, Southern Denmark, close to Sønderborg, Kolding, and Flensburg. While we have strong local roots, we operate on a truly global stage.\nAt MCI, you will experience:\nAn informal and supportive work environment\nThe opportunity to work with industry-leading and energy-efficient reefer technology\nA flexible work environment with a high degree of independence\nA strong focus on innovation, quality, and collaboration\nAn international workplace with passionate colleagues from diverse backgrounds\nA competitive employee benefits package\nWe believe that great results come from great teamwork — and we make sure to enjoy working together along the way.\nYour responsibilities\nAs our Control System Engineer, you will play a key role in shaping how our refrigeration systems behave and perform.\nYour responsibilities will include:\nTranslating system behaviour and performance requirements into clear specifications for the embedded software development team\nDefining and specifying new system features and control strategies for our refrigeration controller\nCollaborating closely with embedded software engineers, hardware engineers, and external partners\nSupporting troubleshooting and technical problem-solving\nProviding technical input to service and quality teams\nWhat we are looking for\nWe are looking for a systems thinker with strong analytical skills and a passion for improving complex technical systems.\nProfessional qualifications\nDegree in Mechatronics, Electrical Engineering, Control Engineering, Software Engineering, or a related field (B.Sc. or M.Sc.)\nExperience with control systems engineering\nExperience with modelling and simulation tools e.g. Simulink\nKnowledge of control design, estimation, and system-level thinking\nExperience with thermodynamic systems is an advantage but not required\nFluency in English, both written and spoken (Danish is a plus)\nPersonal qualities\nYou are:\nStructured, curious, and analytical\nA strong problem-solver with a technical and systematic mindset\nQuality-conscious and results-driven\nAble to communicate complex technical topics clearly\nA collaborative team player with a strong sense of ownership\nLocation\nThis position is based at MCI’s headquarters in Tinglev, Denmark.\nInterested?\nIf you have any questions about the position, please contact our HR department at:\nWe review applications on an ongoing basis and will close the position once the right candidate has been found.\nMaersk Container Industry is dedicated to fostering a diverse and inclusive workplace, valuing different perspectives. As an equal opportunity employer, we welcome applicants of all backgrounds. We consider qualified candidates with criminal histories in accordance with legal requirements. We are committed to accommodating your needs during the application and hiring process. If you require special assistance or accommodations to use our website, apply for a position, or perform a job, please contact us.\nVisit our website to learn more: www.mcicontainers.com",
+      "external_path": "/job/Denmark-Tinglev-6360/Control-System-Engineer_R176584",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "R176584"
+        ],
+        "locationsText": "Denmark, Tinglev, 6360",
+        "postedOn": "Posted 30+ Days Ago",
+        "timeType": "Full time",
+        "jobReqId": "R176584",
+        "location": "Denmark, Tinglev, 6360",
+        "startDate": "2026-03-24"
+      },
+      "apply_deadline": null,
+      "employment_type": "full-time",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "R165042",
+      "title": "Supplier Quality Manager",
+      "url": "https://maersk.wd3.myworkdayjobs.com/MCI_Careers/job/Denmark-Tinglev-6360/Supplier-Quality-Manager_R165042",
+      "city": "Tinglev",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Denmark-Tinglev-6360/Supplier-Quality-Manager_R165042",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "R165042"
+        ],
+        "locationsText": "Denmark, Tinglev, 6360",
+        "postedOn": "Posted 30+ Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    }
+  ]
+}

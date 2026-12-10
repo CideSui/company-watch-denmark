@@ -1,0 +1,70 @@
+{
+  "company_id": "microchip-herlev",
+  "snapshot_date": "2026-12-10",
+  "status": "complete",
+  "http_status": 200,
+  "error": null,
+  "requests": 3,
+  "bytes": 46206,
+  "seconds": 6.051,
+  "raw_count": 2,
+  "warnings": [],
+  "detail_fetches_eligible": 1,
+  "detail_fetches_performed": 1,
+  "postings": [
+    {
+      "source_job_id": "R4803-26",
+      "title": "Senior IC Design Engineer (Implementation & Signoff)",
+      "url": "https://microchiphr.wd5.myworkdayjobs.com/External/job/Denmark---Herlev/Senior-IC-Design-Engineer_R4803-26-1",
+      "city": "Herlev",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Denmark---Herlev/Senior-IC-Design-Engineer_R4803-26-1",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "R4803-26"
+        ],
+        "locationsText": "Denmark - Herlev",
+        "postedOn": "Posted 3 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "R4815-26",
+      "title": "Senior Engineer II-FPGA Design",
+      "url": "https://microchiphr.wd5.myworkdayjobs.com/External/job/Denmark---Herlev/Senior-Engineer-II-FPGA-Design_R4815-26-1",
+      "city": "Herlev",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "not stated",
+      "work_mode_source": null,
+      "text": "Are you looking for a unique opportunity to be a part of something great? Want to join a 17,000-member team that works on the technology that powers the world around us? Looking for an atmosphere of trust, empowerment, respect, diversity, and communication? How about an opportunity to own a piece of a multi-billion dollar (with a B!) global organization? We offer all that and more at Microchip Technology Inc.\nPeople come to work at Microchip because we help design the technology that runs the world. They stay because our culture supports their growth and stability. They are challenged and driven by an incredible array of products and solutions with unlimited career potential. Microchip’s nationally-recognized Leadership Passage Programs support career growth where we proudly enroll over a thousand people annually. We take pride in our commitment to employee development, values-based decision making, and strong sense of community, driven by our Vision, Mission, and 11 Guiding Values; we affectionately refer to it as the Aggregate System and it’s won us countless awards for diversity and workplace excellence.\nOur company is built by dedicated team players who love to challenge the status quo; we did not achieve record revenue and over 30 years of quarterly profitability without a great team dedicated to empowering innovation. People like you.\nVisit our careers page to see what exciting opportunities and company perks await!\nJob Description:\nMicrochip products are at the heart of millions of consumer devices and networks, and we are looking for an exceptional person to join our team as a Senior-II FPGA Design Engineer.  A candidate placed in this position will be a technical contributor in the Networking and Connectivity Solutions Design and Validation Team, focused on bringing advanced connectivity devices to market, including Ethernet switches, PCI Express devices and switches, Automotive Ethernet PHY’s, and other connectivity interfaces in excess of 25Gbps.\nIn this role, you will own complex individual-contributor outcomes and coordinate technical investigations and reviews, partner with relevant technical and business stakeholders, and help deliver reliable, high-quality engineering or service outcomes and continuous improvement.\nResponsibilities:\nParticipate in the development of pre-silicon FPGA prototypes and emulation platforms, including development of design flows and timing closure strategies.\nParticipate in development and execution of validation strategies and test plans aligned with product requirements, technical risk, customer impact, program schedules, and market needs\nPerform lab‑based validation, including FPGA design bring‑up\nReview, analyze, and clearly communicate validation results, debug findings, and recommendations to project and management stakeholders\nContribute to the specification and design of test environments including software, lab equipment, and test board requirements\nServe as a cross‑functional validation contributor, collaborating closely with Design, Verification, Applications, Marketing and Product Engineering teams Contribute to cross‑functional debug and root‑cause discussions along with operating on JIRA‑based debug workflows\nSupport customer issue reproduction and escalations by collaborating with Applications and Field Engineering teams\nContribute to continuous improvement of validation processes, metrics, and best practices\nReview requirements, architectures, RTL, circuits, models, constraints, results, changes, and release evidence for technical quality.\nDrive design reuse, automation, quality, reliability, efficiency, and continuous improvement.\nMaintain specifications, design records, review evidence, configuration, and lifecycle documentation.\nRequirements/Qualifications:\nMinimum qualifications: Bachelor’s degree in Electrical Engineering, Electronics Engineering, Computer Engineering, Computer Science, Physics, or a related field with 7.5 –10 years of relevant experience in FPGA, semiconductor or electronic design, RTL, digital or mixed-signal circuits, architecture, simulation, synthesis, integration, or a closely related area.\nQualified candidates should demonstrate analytical thinking, structured problem solving, technical ownership, clear communication, technical documentation, cross-functional collaboration, quality focus, and sound judgment in design engineering work.\nSuccessful candidates are expected to demonstrate:\nEmployment stability, reliability, and sustained accountability in prior roles.\nEffective teamwork and cross-functional collaboration.\nIntegrity and accuracy in representing qualifications, experience, and credentials.\nPreferred Qualifications:\nExperience with semiconductor, ASIC, SoC, FPGA, digital, analog, mixed-signal, memory, interface, or IP design.\nExperience with RTL, simulation, synthesis, timing, power, verification, scripting, EDA tools, or design automation.\nExperience with hardware board design, signal/power integrity simulations and measurements\nPrior experience working within cross functional teams and projects\nStrong organization skills and the ability to develop hardware design specification based on input from multiple stakeholders and specifications.\nMaster’s degree in Electrical Engineering, Electronics Engineering, Computer Engineering, Computer Science, Physics, or a related field\n#LI-AG1\nTravel Time:\n0% - 25%\nTo all recruitment agencies: Microchip Technology Inc. does not accept unsolicited agency resumes. Please do not forward resumes to our recruiting team or other Microchip employees. Microchip is not responsible for any fees related to unsolicited resumes.",
+      "external_path": "/job/Denmark---Herlev/Senior-Engineer-II-FPGA-Design_R4815-26-1",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "R4815-26"
+        ],
+        "locationsText": "Denmark - Herlev",
+        "postedOn": "Posted 13 Days Ago",
+        "timeType": "Full time",
+        "jobReqId": "R4815-26",
+        "location": "Denmark - Herlev",
+        "startDate": "2026-11-27"
+      },
+      "apply_deadline": null,
+      "employment_type": "full-time",
+      "cities": null,
+      "employer_name": null
+    }
+  ]
+}
