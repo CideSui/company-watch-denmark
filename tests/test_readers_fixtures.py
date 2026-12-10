@@ -316,15 +316,15 @@ def test_novonordisk_c3_detail_fetch_under_cap() -> None:
 
 
 def test_portal_robotic_careers_html_fixture() -> None:
-    raw_html = (FIXTURES_DIR / "schema_page_portal-robotic-careers_2026-12-10.html").read_text(
-        encoding="utf-8"
-    )
+    import re
+
+    raw_html = (
+        FIXTURES_DIR / "schema_page_portal-robotic-careers_jobs_2026-12-10.html"
+    ).read_text(encoding="utf-8")
+    expected_on_page = len(re.findall(r'<li\s+class="nkt-job', raw_html))
     postings = schema_page.parse_robotic_careers_html(raw_html)
-    assert len(postings) == 4
-    assert postings[0].employer_name == "BlinkTroll Robotics"
-    assert postings[0].title == "Electronics Engineer"
-    assert postings[0].source_job_id == "365215"
-    assert postings[0].city == "Odense"
+    assert len(postings) == expected_on_page == 76
+    assert any(p.employer_name == "BlinkTroll Robotics" and p.source_job_id == "365215" for p in postings)
 
 
 def test_schema_page_gatehouse_fixture() -> None:

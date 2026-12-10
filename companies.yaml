@@ -108,8 +108,8 @@ companies:
   # --- Portal source (Odense Robotics cluster, never counted in company figures) ---
   - {id: portal-robotic-careers, name: Robotics Cluster Portal, important: false, source_kind: portal,
      reader: schema_page, vendor: robotic_careers_html,
-     source: {listing: "https://robotic-careers.com/"},
-     careers_url: "https://robotic-careers.com/"}
+     source: {listing: "https://robotic-careers.com/jobs/"},
+     careers_url: "https://robotic-careers.com/jobs/"}
 
 pending: []
 

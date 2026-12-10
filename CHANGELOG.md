@@ -2,6 +2,11 @@
 
 All notable changes to `companies.yaml`, label rules, and the database schema are recorded here.
 
+## 2026-12-10 — Round 6 Fixes (Pre-Freeze)
+- **Full `robotic-careers.com` portal list (`companies.yaml`, `fixtures/`):** Switched `portal-robotic-careers` from the 4-item front page to `https://robotic-careers.com/jobs/` (all 76 postings on a single HTML page; 72 non-unsolicited open, 23 IT/CP, 7 entry-level, 70 with description). Added dated fixture `fixtures/schema_page_portal-robotic-careers_jobs_2026-12-10.html` (SHA-256 recorded in `fixtures/SHA256SUMS.txt`) and updated `tests/test_readers_fixtures.py` to assert the parsed count matches the site count (`76`).
+- **390 px phone header & subtitle layout (`site/assets/style.css`):** Added `@media (max-width: 600px)` wrapping and width constraints for `.meta-bar`, `.sec-head`, `.subtitle`, `.sec-note`, `.wrap`, `header`, `section`, and `.card` so mobile viewports have zero right-edge overflow.
+- **Owner decisions recorded:** Workday (`local_workday.py`) remains on Option A via Windows Task Scheduler (recommended: "Run only when user is logged on"); HR-ON `robots.txt` (`Disallow: /`) remains respected (Option A), keeping Kamstrup and Inwatec in `group_c:`.
+
 ## 2026-12-10 — Round 6 (Part 1, Pre-Freeze: Data Contract v4)
 - **Contract (`docs/data_contract_v4.md`):** Committed Data Contract v4.
 - **Part A (Workday via Owner's PC):**
