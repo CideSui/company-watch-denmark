@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Any
 
 from collector.engine import SnapshotSummary, apply_company_read
+from collector.local_workday import load_workday_inbox_result
 from collector.readers import json_api, rss, sap_sitemap, sap_xml, schema_page, workday
 from collector.readers.base import ReadResult
 from collector.shared.config import CompanyConfig, load_config
@@ -338,6 +339,7 @@ def run_collection(
     max_detail_fetches: int = DEFAULT_DETAIL_CAP,
     fallback_fixtures: bool = False,
     now_utc: datetime | None = None,
+    workday_inbox_dir: Path | None = None,
 ) -> tuple[list[SnapshotSummary], int]:
     """Run one collection pass across active group-A companies and return (summaries, exit_code)."""
     cfg = load_config(config_path)
@@ -370,24 +372,27 @@ def run_collection(
             reserved_ids = reserved_by_company.get(company.id, set())
             company_cap = len(reserved_ids) + remaining_unreserved
 
-            fetcher = (
-                ReplayFetcher(
-                    replay_dir,
-                    company,
-                    snapshot_date,
-                    fallback_fixtures=fallback_fixtures,
+            if replay_dir is None and company.reader == "workday" and workday_inbox_dir is not None:
+                read_result = load_workday_inbox_result(workday_inbox_dir, company.id, snapshot_date)
+            else:
+                fetcher = (
+                    ReplayFetcher(
+                        replay_dir,
+                        company,
+                        snapshot_date,
+                        fallback_fixtures=fallback_fixtures,
+                    )
+                    if replay_dir is not None
+                    else live_fetcher
                 )
-                if replay_dir is not None
-                else live_fetcher
-            )
-            read_result = _read_company(
-                company,
-                fetcher,
-                detail_cap=company_cap,
-                known_text_ids=known_by_company.get(company.id, set()),
-                priority_detail_ids=reserved_ids,
-                sitemap_cache=sitemap_cache,
-            )
+                read_result = _read_company(
+                    company,
+                    fetcher,
+                    detail_cap=company_cap,
+                    known_text_ids=known_by_company.get(company.id, set()),
+                    priority_detail_ids=reserved_ids,
+                    sitemap_cache=sitemap_cache,
+                )
 
             # Reclaim unused reserved slots and deduct unreserved detail calls used
             if read_result.detail_fetches_performed > len(reserved_ids):
@@ -473,6 +478,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--companies", type=str, default="", help="Comma-separated company IDs.")
     parser.add_argument("--max-detail-fetches", type=int, default=DEFAULT_DETAIL_CAP)
     parser.add_argument("--fallback-fixtures", action="store_true")
+    parser.add_argument("--workday-inbox", type=Path, default=None, help="Directory of local Workday inbox JSONs.")
     parser.add_argument("--check-due", action="store_true", help="Check whether 3-day schedule is due.")
     args = parser.parse_args(argv)
 
@@ -492,6 +498,7 @@ def main(argv: list[str] | None = None) -> int:
         company_ids=ids,
         max_detail_fetches=args.max_detail_fetches,
         fallback_fixtures=args.fallback_fixtures,
+        workday_inbox_dir=args.workday_inbox,
     )
     return exit_code
 

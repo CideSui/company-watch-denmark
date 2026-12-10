@@ -147,9 +147,9 @@ def upsert_company(conn: sqlite3.Connection, company: CompanyConfig) -> None:
         """
         INSERT INTO companies (
             id, name, company_group, important, reader, vendor,
-            source_json, brand_filter, robots_exception, evidence_url
+            source_json, brand_filter, robots_exception, evidence_url, source_kind
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON CONFLICT(id) DO UPDATE SET
             name = excluded.name,
             company_group = excluded.company_group,
@@ -159,7 +159,8 @@ def upsert_company(conn: sqlite3.Connection, company: CompanyConfig) -> None:
             source_json = excluded.source_json,
             brand_filter = excluded.brand_filter,
             robots_exception = excluded.robots_exception,
-            evidence_url = excluded.evidence_url
+            evidence_url = excluded.evidence_url,
+            source_kind = excluded.source_kind
         """,
         (
             company.id,
@@ -172,8 +173,46 @@ def upsert_company(conn: sqlite3.Connection, company: CompanyConfig) -> None:
             company.brand_filter,
             1 if company.robots_exception else 0,
             company.evidence_url,
+            company.source_kind,
         ),
     )
+
+
+def _find_also_tracked_uid(
+    conn: sqlite3.Connection,
+    employer_name: str | None,
+    norm_title: str,
+    url: str,
+) -> str | None:
+    """Match a portal posting against existing open company postings by URL or employer + title_norm."""
+    row = conn.execute(
+        """
+        SELECT p.uid
+        FROM postings p
+        JOIN companies c ON c.id = p.company_id
+        WHERE c.source_kind = 'company' AND p.status = 'open' AND p.url = ?
+        LIMIT 1
+        """,
+        (url,),
+    ).fetchone()
+    if row is not None:
+        return row["uid"]
+    if employer_name and norm_title:
+        emp_low = employer_name.strip().lower()
+        candidates = conn.execute(
+            """
+            SELECT p.uid, c.name
+            FROM postings p
+            JOIN companies c ON c.id = p.company_id
+            WHERE c.source_kind = 'company' AND p.status = 'open' AND p.title_norm = ?
+            """,
+            (norm_title,),
+        ).fetchall()
+        for cand in candidates:
+            c_low = cand["name"].strip().lower()
+            if emp_low == c_low or emp_low in c_low or c_low in emp_low:
+                return cand["uid"]
+    return None
 
 
 def _serialize_postings(postings: list[NormalizedPosting]) -> str:
@@ -280,6 +319,8 @@ def _count_open_regular(conn: sqlite3.Connection, company_id: str) -> int:
 def _classify_failure_reason(read_result: ReadResult) -> str:
     err = read_result.error or ""
     if read_result.status == "blocked":
+        if err == "no_local_fetch":
+            return "no_local_fetch"
         if "bot_check" in err:
             return "bot_check"
         if read_result.http_status in (403, 429):
@@ -393,6 +434,12 @@ def _apply_complete_snapshot_postings(
                 emp_type = row["employment_type"]
             if extra_json is None:
                 extra_json = row["source_extra"]
+            emp_name = p.employer_name or row["employer_name"]
+            also_uid = (
+                _find_also_tracked_uid(conn, emp_name, norm_title, p.url)
+                if company.source_kind == "portal"
+                else None
+            )
 
             if row["status"] == "open":
                 conn.execute(
@@ -401,6 +448,7 @@ def _apply_complete_snapshot_postings(
                     SET title = ?, title_norm = ?, url = ?, city = ?,
                         city_norm = ?, region = ?, cities = ?,
                         source_extra = ?, apply_deadline = ?, employment_type = ?,
+                        employer_name = ?, also_tracked_uid = ?,
                         last_seen = ?, missing_streak = 0,
                         text = ?, text_pending = ?,
                         work_mode = ?, work_mode_source = ?, published_date = ?
@@ -417,6 +465,8 @@ def _apply_complete_snapshot_postings(
                         extra_json,
                         deadline,
                         emp_type,
+                        emp_name,
+                        also_uid,
                         snapshot_date,
                         new_text,
                         new_text_pending,
@@ -558,6 +608,11 @@ def _apply_complete_snapshot_postings(
         else:
             text_pending_val = 1 if (p.text is None and p.text_pending) else 0
             c_norm, reg, c_json, extra_json, deadline, emp_type = _compute_v3_fields(p, p.text)
+            also_uid = (
+                _find_also_tracked_uid(conn, p.employer_name, norm_title, p.url)
+                if company.source_kind == "portal"
+                else None
+            )
             if unsolicited:
                 conn.execute(
                     """
@@ -753,6 +808,11 @@ def _apply_complete_snapshot_postings(
                         )
                     )
             _record_posting_text_version(conn, uid, p.text, snapshot_date)
+            if company.source_kind == "portal":
+                conn.execute(
+                    "UPDATE postings SET employer_name = ?, also_tracked_uid = ? WHERE uid = ?",
+                    (p.employer_name, also_uid, uid),
+                )
             _upsert_labels(
                 conn,
                 uid,

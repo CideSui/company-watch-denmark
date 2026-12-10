@@ -67,5 +67,5 @@ def test_replay_full_30_company_watchlist(tmp_path: Path) -> None:
         fallback_fixtures=True,
     )
     assert code == 0
-    assert len(summaries) == 31
+    assert len(summaries) == 32
     assert all(s.status == "complete" for s in summaries)

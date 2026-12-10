@@ -1,24 +1,24 @@
 :root {
-  /* Colours */
-  --bg: #f7f8fa;
-  --surface: #ffffff;
-  --border: #e4e7ec;
-  --text: #111827;
-  --muted: #6b7280;
-  --link: #1d4ed8;
-  --ok-bg: #ecfdf3;
-  --ok-fg: #027a48;
-  --down-bg: #fef3f2;
-  --down-fg: #b42318;
-  --warn-bg: #fff7ed;
-  --warn-fg: #9a3412;
-  --warn-border: #fed7aa;
-  --badge-bg: #eef2ff;
-  --badge-fg: #3730a3;
-  --dryrun-bg: #eff6ff;
-  --dryrun-fg: #1e40af;
-  --dryrun-border: #bfdbfe;
-  --btn-active-fg: #ffffff;
+  /* Colours (Dark grey theme, WCAG AA >= 4.5:1) */
+  --bg: #1f2124;
+  --surface: #282b30;
+  --border: #3c4149;
+  --text: #f3f4f6;
+  --muted: #b3bac6;
+  --link: #7cb3ff;
+  --ok-bg: #143326;
+  --ok-fg: #6ee7b7;
+  --down-bg: #3f1d20;
+  --down-fg: #fca5a5;
+  --warn-bg: #3a2818;
+  --warn-fg: #fdba74;
+  --warn-border: #7c4a21;
+  --badge-bg: #26314a;
+  --badge-fg: #bfdbfe;
+  --dryrun-bg: #1e293b;
+  --dryrun-fg: #93c5fd;
+  --dryrun-border: #3b5578;
+  --btn-active-fg: #0b1120;
 
   /* Typography */
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;

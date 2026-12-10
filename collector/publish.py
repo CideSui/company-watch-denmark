@@ -18,22 +18,34 @@ SITE_ASSETS_DIR = REPO_ROOT / "site" / "assets"
 DEFAULT_CONFIG_PATH = REPO_ROOT / "companies.yaml"
 
 ENTRY_LEVELS = frozenset({"student", "intern", "graduate", "junior"})
-PRIORITY_FAMILIES = frozenset({"test", "embedded"})
+PRIORITY_FAMILIES = frozenset({"test", "software", "embedded"})
 IT_CP_FAMILIES = frozenset({"software", "embedded", "hardware", "cyber-physical", "test", "other IT"})
+FAMILY_RANK: dict[str, int] = {
+    "test": 0,
+    "software": 1,
+    "embedded": 2,
+    "cyber-physical": 3,
+    "hardware": 4,
+    "other IT": 5,
+    "non-IT": 6,
+}
 MONTH_ABBRS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 
 
-def priority_key(posting: Mapping[str, Any]) -> tuple[int, int, str, str]:
-    """Return deterministic sort key implementing B2 priority order.
+def priority_key(
+    posting: Mapping[str, Any], *, include_importance: bool = True
+) -> tuple[int, int, int, int, str, str]:
+    """Return deterministic sort key implementing Data Contract v4 priority order.
 
     Groups:
-      1: entry level, Test or Embedded
-      2: entry level, other IT/CP
-      3: mid level, Test or Embedded
+      1: entry level + test, software, or embedded
+      2: entry level + cyber-physical, hardware, or other IT
+      3: mid level + test, software, or embedded
       4: entry and mid level, non-IT
-      5: other IT/CP (senior/lead Test/Embedded, or mid/senior/lead other IT/CP)
+      5: all other IT/CP
       6: senior and lead, non-IT
-    Within a group: roles without danish='required' first, then newest, then uid.
+    Inside a group: important first (when include_importance=True), not danish='required',
+    role family (test, software, embedded, cyber-physical, hardware, other IT), newest, uid.
     """
     level = str(posting.get("level") or "mid")
     family = str(posting.get("role_family") or "non-IT")
@@ -41,14 +53,14 @@ def priority_key(posting: Mapping[str, Any]) -> tuple[int, int, str, str]:
 
     is_entry = level in ENTRY_LEVELS
     is_mid = level == "mid"
-    is_test_or_emb = family in PRIORITY_FAMILIES
+    is_top_family = family in PRIORITY_FAMILIES
     is_non_it = family == "non-IT"
 
-    if is_entry and is_test_or_emb:
+    if is_entry and is_top_family:
         group = 1
     elif is_entry and not is_non_it:
         group = 2
-    elif is_mid and is_test_or_emb:
+    elif is_mid and is_top_family:
         group = 3
     elif (is_entry or is_mid) and is_non_it:
         group = 4
@@ -57,12 +69,14 @@ def priority_key(posting: Mapping[str, Any]) -> tuple[int, int, str, str]:
     else:
         group = 6
 
+    imp_rank = 0 if (not include_importance or posting.get("company_important")) else 1
     danish_rank = 1 if danish == "required" else 0
+    fam_rank = FAMILY_RANK.get(family, 6)
     dt = str(posting.get("published_date") or posting.get("first_seen") or "")
     # Invert date characters so descending date sorts first in ascending tuple sort.
     inv_date = "".join(chr(255 - ord(c)) for c in dt.ljust(10, "0")[:10])
     uid = str(posting.get("uid") or "")
-    return (group, danish_rank, inv_date, uid)
+    return (group, imp_rank, danish_rank, fam_rank, inv_date, uid)
 
 
 def _e(value: Any) -> str:
@@ -100,6 +114,8 @@ def _lang_switch_html() -> str:
 
 def _label_badges_html(row: Mapping[str, Any]) -> str:
     badges: list[str] = []
+    if row.get("also_tracked_uid"):
+        badges.append('<span class="badge">Also tracked</span>')
     if row.get("security_clearance") == "yes":
         badges.append('<span class="badge badge-warn">Clearance</span>')
     if row.get("danish") == "required":
@@ -135,11 +151,14 @@ def _posting_row_html(
         date_html = "—"
 
     if show_company:
-        cls = ' class="imp"' if row.get("company_important") else ""
-        comp_cell = (
-            f'<td class="col-company"><a{cls} href="{_e(company_link_prefix + row["company_id"] + ".html")}">'
-            f'{_e(row["company_name"])}</a></td>'
-        )
+        if row.get("employer_name"):
+            comp_cell = f'<td class="col-company">{_e(row["employer_name"])}</td>'
+        else:
+            cls = ' class="imp"' if row.get("company_important") else ""
+            comp_cell = (
+                f'<td class="col-company"><a{cls} href="{_e(company_link_prefix + row["company_id"] + ".html")}">'
+                f'{_e(row["company_name"])}</a></td>'
+            )
     else:
         comp_cell = '<td class="col-company"></td>'
 
@@ -264,7 +283,7 @@ def publish_site(
         companies = [
             dict(r)
             for r in conn.execute(
-                "SELECT * FROM companies ORDER BY important DESC, name ASC"
+                "SELECT * FROM companies WHERE source_kind = 'company' ORDER BY important DESC, name ASC"
             ).fetchall()
         ]
         comp_by_id = {c["id"]: c for c in companies}
@@ -276,11 +295,26 @@ def publish_site(
             FROM postings p
             JOIN labels l ON l.uid = p.uid
             JOIN companies c ON c.id = p.company_id
-            WHERE p.status = 'open' AND l.is_unsolicited = 0
+            WHERE p.status = 'open' AND l.is_unsolicited = 0 AND c.source_kind = 'company'
             """
         ).fetchall()
         open_rows = [dict(r) for r in open_rows_raw]
         open_rows_sorted = sorted(open_rows, key=priority_key)
+
+        portal_rows_raw = conn.execute(
+            """
+            SELECT p.*, l.role_family, l.level, l.danish, l.security_clearance, l.is_unsolicited,
+                   c.name AS company_name, c.important AS company_important
+            FROM postings p
+            JOIN labels l ON l.uid = p.uid
+            JOIN companies c ON c.id = p.company_id
+            WHERE p.status = 'open' AND l.is_unsolicited = 0 AND c.source_kind = 'portal'
+            """
+        ).fetchall()
+        portal_rows_sorted = sorted(
+            [dict(r) for r in portal_rows_raw],
+            key=lambda r: priority_key(r, include_importance=False),
+        )
 
         entry_rows = [r for r in open_rows_sorted if r["level"] in ENTRY_LEVELS]
         new_week_rows = [
@@ -297,7 +331,7 @@ def publish_site(
             FROM postings p
             JOIN labels l ON l.uid = p.uid
             JOIN companies c ON c.id = p.company_id
-            WHERE p.status = 'closed' AND l.is_unsolicited = 0
+            WHERE p.status = 'closed' AND l.is_unsolicited = 0 AND c.source_kind = 'company'
               AND l.role_family != 'non-IT'
               AND p.closed_date IS NOT NULL AND p.closed_date >= ?
             ORDER BY p.closed_date DESC, p.uid ASC
@@ -498,6 +532,7 @@ def publish_site(
     <span>Updated {_e(_fmt_date_short(updated_iso))} &middot; next {_e(_fmt_date_short(next_iso))}</span>
     <span class="pill {pill_cls}">{ok_count} sources OK &middot; {down_count} down</span>
     {_lang_switch_html()}
+    <a href="robotics.html">Robotics cluster</a>
     <a href="about.html">About</a>
   </div>
 </header>
@@ -505,7 +540,7 @@ def publish_site(
 <section>
   <div class="sec-head">
     <h2>Entry roles</h2>
-    <span class="sec-note">Student, intern, graduate and junior roles open now &middot; Test and Embedded first</span>
+    <span class="sec-note">Student, intern, graduate and junior roles open now &middot; Test, Software and Embedded first</span>
   </div>
   {_render_posting_table(entry_rows, show_company=True, empty_msg="No open entry roles right now.")}
 </section>
@@ -516,7 +551,7 @@ def publish_site(
     <span class="sec-note">Roles opened in the last 7 days, all levels, in priority order</span>
   </div>
   {_render_posting_table(new_week_rows, show_company=True, empty_msg="No new roles opened in the last 7 days.")}
-  <p class="legend">Priority: 1 entry Test/Embedded &middot; 2 entry other IT/CP &middot; 3 mid Test/Embedded &middot; 4 entry and mid non-IT &middot; 5 other IT/CP &middot; 6 senior and lead non-IT. Within a group: no Danish requirement first, then newest.</p>
+  <p class="legend">Priority: 1 entry Test/Software/Embedded &middot; 2 entry Cyber-physical/Hardware/Other IT &middot; 3 mid Test/Software/Embedded &middot; 4 entry and mid non-IT &middot; 5 all other IT/CP &middot; 6 senior and lead non-IT. Within a group: important first, no Danish requirement, family order, then newest.</p>
 </section>
 
 <section>
@@ -708,6 +743,63 @@ def publish_site(
             title="About — Company Watch Denmark",
             body_html=about_body,
             css_href="assets/style.css",
+        ),
+        encoding="utf-8",
+    )
+
+    # Build robotics.html (Odense Robotics cluster portal, sorted without importance step)
+    portal_new_week = [
+        r for r in portal_rows_sorted if r["is_initial"] == 0 and r["first_seen"] >= week_cutoff
+    ]
+    portal_entry = [r for r in portal_rows_sorted if r["level"] in ENTRY_LEVELS]
+    portal_it = [r for r in portal_rows_sorted if r["role_family"] != "non-IT"]
+    robotics_body = f"""
+{dryrun_banner_html}
+<header>
+  <a href="index.html">&larr; All companies</a>
+  <h1>Robotics cluster</h1>
+  <p class="subtitle">Postings from robotic-careers.com (Odense Robotics) &middot; never counted in company figures.</p>
+  <div class="meta-bar">
+    <span>Updated {_e(_fmt_date_short(updated_iso))}</span>
+    {_lang_switch_html()}
+  </div>
+</header>
+
+<section>
+  <div class="sec-head">
+    <h2>New this week</h2>
+    <span class="sec-note">Portal roles opened in the last 7 days</span>
+  </div>
+  {_render_posting_table(portal_new_week, show_company=True, empty_msg="No new portal roles in the last 7 days.")}
+</section>
+
+<section>
+  <div class="sec-head">
+    <h2>Entry roles</h2>
+    <span class="sec-note">Student, intern, graduate and junior roles</span>
+  </div>
+  {_render_posting_table(portal_entry, show_company=True, empty_msg="No open entry roles on the portal right now.")}
+</section>
+
+<section>
+  <div class="sec-head">
+    <h2>IT &amp; CP roles</h2>
+    <span class="sec-note">All open IT and cyber-physical roles on the portal</span>
+  </div>
+  {_render_posting_table(portal_it, show_company=True, empty_msg="No open IT & CP roles on the portal right now.")}
+</section>
+
+<footer>
+  <a href="index.html">&larr; Back to main page</a>
+  <a href="about.html">About and methodology</a>
+</footer>
+"""
+    (out / "robotics.html").write_text(
+        _wrap_html(
+            title="Robotics cluster — Company Watch Denmark",
+            body_html=robotics_body,
+            css_href="assets/style.css",
+            js_href="assets/lang.js",
         ),
         encoding="utf-8",
     )

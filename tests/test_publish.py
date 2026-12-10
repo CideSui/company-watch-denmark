@@ -14,27 +14,32 @@ FIXTURES_DIR = REPO_ROOT / "fixtures"
 
 
 def test_priority_key_every_group_boundary_and_tiebreakers() -> None:
-    # 6 priority groups + danish tie-breaker + newest-first tie-breaker
+    # Data Contract v4: 6 priority groups + inside-group tie-breakers
+    # (important > not Danish required > family order > newest > uid)
     samples = [
-        {"uid": "u6", "level": "senior", "role_family": "non-IT", "danish": "not stated", "published_date": "2027-01-10"},
-        {"uid": "u5", "level": "senior", "role_family": "test", "danish": "not stated", "published_date": "2027-01-10"},
-        {"uid": "u4", "level": "mid", "role_family": "non-IT", "danish": "not stated", "published_date": "2027-01-10"},
-        {"uid": "u3", "level": "mid", "role_family": "embedded", "danish": "not stated", "published_date": "2027-01-10"},
-        {"uid": "u2", "level": "student", "role_family": "software", "danish": "not stated", "published_date": "2027-01-10"},
-        {"uid": "u1_da", "level": "intern", "role_family": "test", "danish": "required", "published_date": "2027-01-12"},
-        {"uid": "u1_old", "level": "junior", "role_family": "embedded", "danish": "not stated", "published_date": "2027-01-05"},
-        {"uid": "u1_new", "level": "graduate", "role_family": "test", "danish": "plus", "published_date": "2027-01-11"},
+        {"uid": "u6", "level": "senior", "role_family": "non-IT", "danish": "not stated", "published_date": "2027-01-10", "company_important": 1},
+        {"uid": "u5", "level": "senior", "role_family": "test", "danish": "not stated", "published_date": "2027-01-10", "company_important": 1},
+        {"uid": "u4", "level": "mid", "role_family": "non-IT", "danish": "not stated", "published_date": "2027-01-10", "company_important": 1},
+        {"uid": "u3", "level": "mid", "role_family": "software", "danish": "not stated", "published_date": "2027-01-10", "company_important": 0},
+        {"uid": "u2", "level": "student", "role_family": "hardware", "danish": "not stated", "published_date": "2027-01-10", "company_important": 1},
+        {"uid": "u1_nonimp_emb", "level": "junior", "role_family": "embedded", "danish": "not stated", "published_date": "2027-01-15", "company_important": 0},
+        {"uid": "u1_nonimp_sw_da", "level": "intern", "role_family": "software", "danish": "required", "published_date": "2027-01-15", "company_important": 0},
+        {"uid": "u1_nonimp_test_da", "level": "intern", "role_family": "test", "danish": "required", "published_date": "2027-01-10", "company_important": 0},
+        {"uid": "u1_imp_da", "level": "graduate", "role_family": "embedded", "danish": "required", "published_date": "2027-01-05", "company_important": 1},
+        {"uid": "u1_imp_no_da", "level": "graduate", "role_family": "software", "danish": "plus", "published_date": "2027-01-05", "company_important": 1},
     ]
     ordered_uids = [p["uid"] for p in sorted(samples, key=priority_key)]
     assert ordered_uids == [
-        "u1_new",   # group 1, no Danish req, newer
-        "u1_old",   # group 1, no Danish req, older
-        "u1_da",    # group 1, Danish required comes after non-required even if newer
-        "u2",       # group 2: entry other IT/CP
-        "u3",       # group 3: mid Test/Embedded
-        "u4",       # group 4: entry/mid non-IT
-        "u5",       # group 5: senior Test/Embedded + other IT/CP
-        "u6",       # group 6: senior/lead non-IT
+        "u1_imp_no_da",      # group 1, important + not Danish req
+        "u1_imp_da",         # group 1, important beats not-Danish-required of non-important
+        "u1_nonimp_emb",     # group 1, non-important + not Danish req (beats Danish req)
+        "u1_nonimp_test_da", # group 1, non-important + Danish req + test beats software
+        "u1_nonimp_sw_da",   # group 1, non-important + Danish req + software
+        "u2",                # group 2: entry cyber-physical/hardware/other IT
+        "u3",                # group 3: mid test/software/embedded
+        "u4",                # group 4: entry/mid non-IT
+        "u5",                # group 5: all other IT/CP
+        "u6",                # group 6: senior/lead non-IT
     ]
 
 
@@ -152,11 +157,16 @@ def test_publish_site_acceptance_weight_links_and_sections(tmp_path: Path) -> No
 
     index_html = (out_dir / "index.html").read_text(encoding="utf-8")
     about_html = (out_dir / "about.html").read_text(encoding="utf-8")
+    robotics_html = (out_dir / "robotics.html").read_text(encoding="utf-8")
     terma_html = (out_dir / "companies" / "terma.html").read_text(encoding="utf-8")
     gn_html = (out_dir / "companies" / "gn.html").read_text(encoding="utf-8")
 
     assert (out_dir / "assets" / "style.css").is_file()
     assert (out_dir / "assets" / "lang.js").is_file()
+    assert not (out_dir / "companies" / "portal-robotic-careers.html").exists()
+    assert "Robotics cluster" in index_html
+    assert "BlinkTroll Robotics" in robotics_html
+    assert "BlinkTroll Robotics" not in index_html
     assert "[SYNTHETIC] Graduate Embedded Test Engineer" in index_html
     assert "[SYNTHETIC] Junior Software Engineer" in index_html
     assert "30 sources OK" in index_html and "1 down" in index_html
@@ -175,6 +185,6 @@ def test_publish_site_acceptance_weight_links_and_sections(tmp_path: Path) -> No
     assert "Uopfordret" not in index_html
 
     # All internal links must be relative (no leading '/')
-    for html_text in (index_html, about_html, terma_html):
+    for html_text in (index_html, about_html, robotics_html, terma_html):
         hrefs = re.findall(r'(?:href|src)="([^"]+)"', html_text)
         assert all(not h.startswith("/") for h in hrefs), f"Absolute-path link found: {hrefs}"

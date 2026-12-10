@@ -14,6 +14,7 @@ from collector.readers.common import (
     clean_ad_text,
     extract_apply_deadline,
     extract_employment_type,
+    find_danish_city_in_text,
     infer_work_mode_from_text,
     is_denmark_country,
     lookup_danish_city,
@@ -155,6 +156,70 @@ def parse_schema_job_page(html_text: str, *, page_url: str = "") -> list[Normali
     return results
 
 
+_NKT_JOB_RE = re.compile(r'<li\s+class="nkt-job"([^>]*)>(.*?)</li>', re.IGNORECASE | re.DOTALL)
+_ATTR_RE = re.compile(r'([\w-]+)="([^"]*)"')
+_JOBPOSTID_RE = re.compile(r"jobpostid=(\d+)")
+
+
+def parse_robotic_careers_html(html_text: str) -> list[NormalizedPosting]:
+    """Parse robotic-careers.com listing HTML (<li class='nkt-job'>) into NormalizedPostings."""
+    blocks = _NKT_JOB_RE.findall(html_text or "")
+    if not blocks:
+        raise FormatChangeError("Missing '<li class=\"nkt-job\">' items in robotic_careers_html")
+
+    postings: list[NormalizedPosting] = []
+    for attr_str, body in blocks:
+        attrs = dict(_ATTR_RE.findall(attr_str))
+        href_m = re.search(r'class="nkt-job__link"[^>]*href="([^"]+)"', body, re.IGNORECASE)
+        comp_m = re.search(r'class="nkt-job__company"[^>]*>(.*?)</span>', body, re.IGNORECASE | re.DOTALL)
+        title_m = re.search(r'class="nkt-job__title"[^>]*>(.*?)</span>', body, re.IGNORECASE | re.DOTALL)
+        desc_m = re.search(r'class="nkt-job__desc"[^>]*>(.*?)</span>', body, re.IGNORECASE | re.DOTALL)
+
+        url = html.unescape(href_m.group(1).strip()) if href_m else ""
+        title = html.unescape(clean_ad_text(title_m.group(1)) or "").strip() if title_m else ""
+        if not url or not title:
+            raise FormatChangeError("Missing 'url' or 'title' in nkt-job item")
+
+        id_m = _JOBPOSTID_RE.search(url)
+        source_job_id = id_m.group(1) if id_m else url
+        employer = html.unescape(clean_ad_text(comp_m.group(1)) or "").strip() if comp_m else None
+        text = clean_ad_text(desc_m.group(1)) if desc_m else None
+        search_txt = html.unescape(attrs.get("data-search", ""))
+        city = find_danish_city_in_text(search_txt) or find_danish_city_in_text(text) or ""
+        work_mode, work_mode_source = infer_work_mode_from_text(text)
+
+        raw_dl = attrs.get("data-deadline", "")
+        deadline = extract_apply_deadline(text, raw_dl if raw_dl and raw_dl != "0" else None)
+        emp_type = extract_employment_type(title, text, feed_value=attrs.get("data-types"))
+        extra = sanitize_source_extra(
+            {
+                "employer": employer,
+                "categories": attrs.get("data-categories"),
+                "types": attrs.get("data-types"),
+                "language": attrs.get("data-language"),
+                "search": search_txt,
+            }
+        )
+        postings.append(
+            NormalizedPosting(
+                source_job_id=source_job_id,
+                title=title,
+                url=url,
+                city=city,
+                country="Denmark",
+                published_date=None,
+                work_mode=work_mode,
+                work_mode_source=work_mode_source,
+                text=text,
+                source_extra=extra,
+                apply_deadline=deadline,
+                employment_type=emp_type,
+                employer_name=employer,
+            )
+        )
+    return postings
+
+
 def read(company: CompanyConfig, fetcher: PoliteFetcher) -> ReadResult:
     """Fetch a schema_page listing and parse JobPosting JSON-LD from it or its job links."""
     started = time.monotonic()
@@ -175,6 +240,32 @@ def read(company: CompanyConfig, fetcher: PoliteFetcher) -> ReadResult:
         )
 
     html_text = res.text
+
+    if company.vendor == "robotic_careers_html":
+        try:
+            postings = parse_robotic_careers_html(html_text)
+        except FormatChangeError as exc:
+            return ReadResult(
+                status="error",
+                requests=total_requests,
+                bytes=total_bytes,
+                seconds=time.monotonic() - started,
+                http_status=res.http_status,
+                error=f"format_change: {exc}",
+                primary_raw_body=res.body,
+                primary_raw_ext="html",
+            )
+        return ReadResult(
+            status="complete",
+            postings=postings,
+            requests=total_requests,
+            bytes=total_bytes,
+            seconds=time.monotonic() - started,
+            raw_count=len(postings),
+            http_status=res.http_status,
+            primary_raw_body=res.body,
+            primary_raw_ext="html",
+        )
 
     # If the listing URL itself embeds JobPosting JSON-LD, parse directly.
     if _JSON_LD_RE.search(html_text):

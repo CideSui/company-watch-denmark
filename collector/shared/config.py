@@ -24,7 +24,7 @@ READER_ALLOWED_VENDORS: dict[str, frozenset[str]] = {
     "workday": frozenset({"workday"}),
     "rss": frozenset({"teamtailor", "talentsoft", "hr_manager"}),
     "json_api": frozenset({"recruitee", "ashby", "smartrecruiters", "jibe", "novonordisk_aem"}),
-    "schema_page": frozenset({"hitalento"}),
+    "schema_page": frozenset({"hitalento", "robotic_careers_html"}),
 }
 
 REQUIRED_SOURCE_FIELDS: dict[str, tuple[str, ...]] = {
@@ -59,6 +59,7 @@ class CompanyConfig:
     brand_filter: str | None = None
     evidence_url: str | None = None
     careers_url: str | None = None
+    source_kind: str = "company"
 
 
 @dataclass
@@ -67,6 +68,8 @@ class ConfigLoadResult:
 
     companies: list[CompanyConfig] = field(default_factory=list)
     pending: list[dict[str, Any]] = field(default_factory=list)
+    candidates: list[dict[str, Any]] = field(default_factory=list)
+    group_c: list[dict[str, Any]] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
 
 
@@ -182,6 +185,9 @@ def _validate_company(entry: Any, seen_ids: set[str], warnings_out: list[str]) -
     careers_url = entry.get("careers_url")
     if careers_url is not None:
         careers_url = _require_non_empty_str(careers_url, f"{company_id}: careers_url")
+    source_kind = entry.get("source_kind", "company")
+    if source_kind not in ("company", "portal"):
+        raise ConfigError(f"{company_id}: 'source_kind' must be 'company' or 'portal'")
 
     return CompanyConfig(
         id=company_id,
@@ -195,6 +201,7 @@ def _validate_company(entry: Any, seen_ids: set[str], warnings_out: list[str]) -
         brand_filter=brand_filter,
         evidence_url=str(evidence_url) if evidence_url is not None else None,
         careers_url=careers_url,
+        source_kind=source_kind,
     )
 
 
@@ -229,5 +236,17 @@ def load_config(path: str | Path) -> ConfigLoadResult:
             raise ConfigError(f"Duplicate company id in pending: {pending_id}")
         seen_ids.add(pending_id)
         result.pending.append(dict(pending_entry))
+
+    for list_key, target_list in (
+        ("candidates", result.candidates),
+        ("group_c", result.group_c),
+    ):
+        raw_extra = raw.get(list_key) or []
+        if not isinstance(raw_extra, list):
+            raise ConfigError(f"'{list_key}' must be a list when present")
+        for item in raw_extra:
+            if not isinstance(item, dict):
+                raise ConfigError(f"Each {list_key} entry must be a mapping")
+            target_list.append(dict(item))
 
     return result

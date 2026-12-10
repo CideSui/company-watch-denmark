@@ -2,6 +2,21 @@
 
 All notable changes to `companies.yaml`, label rules, and the database schema are recorded here.
 
+## 2026-12-10 — Round 6 (Part 1, Pre-Freeze: Data Contract v4)
+- **Contract (`docs/data_contract_v4.md`):** Committed Data Contract v4.
+- **Part A (Workday via Owner's PC):**
+  - Added `collector/local_workday.py` (`workday-inbox` orphan branch + 72h guard) and `--workday-inbox` support in `collector/run.py` + `.github/workflows/collect-and-publish.yml` (stale/missing inbox marks company `blocked` with `failure_reason='no_local_fetch'`).
+  - Re-checked HBK (`spectris/HBK_Careers`, 2 non-IT Danish roles only) and FLSmidth (`404` / moved off Workday); both kept in `group_c:`.
+- **Part B (Priority order & important companies):**
+  - Updated `priority_key` in `collector/publish.py`: `software` joins `test` and `embedded` in groups 1 & 3; inside each group sorts by `important` first, not `danish='required'`, role family (`test`, `software`, `embedded`, `cyber-physical`, `hardware`, `other IT`), newest, `uid`.
+  - Set `important: true` on the 12 Owner-selected companies (`ambu`, `novo-nordisk`, `radiometer`, `gn`, `demant`, `ws-audiology`, `trackman`, `teton`, `force-technology`, `universal-robots`, `mir`, `danfoss`) and `important: false` on all others.
+- **Part C (Dark grey theme):** Updated `:root` variables in `site/assets/style.css` (`#1f2124` background, `#282b30` cards/tables, `#f3f4f6` text, WCAG AA `6.59:1–14.66:1`).
+- **Part D (Clearance rule extension, `LABELS_VERSION = "labels-v1.2.0"`):** Added NATO/EU/MISWG residence-period rule (`resided`/`stayed`/`opholdt` + NATO/EU + years) in `collector/labels.py`. Sample `security_clearance` remains 100%; live DB gained 2 Systematic Copenhagen roles (`systematic:1450144733`, `systematic:1459811433`).
+- **Part E (Portal source & HR-ON):**
+  - `recruit.hr-on.com/robots.txt` has `Disallow: /` and `www.kamstrup.com` returned `429`; moved `kamstrup` to `group_c:`.
+  - Added `portal-robotic-careers` (`https://robotic-careers.com/`, allowed by `robots.txt`) using `robotic_careers_html` in `collector/readers/schema_page.py`, `source_kind='portal'`, `employer_name`, `also_tracked_uid`, and `robotics.html` ("Robotics cluster") in `collector/publish.py`.
+- **Part F (Candidates & `group_c:`):** Audited 8 candidates + 3 group-C re-checks (`<= 3` requests each, respecting `robots.txt`); added `candidates:` (8 entries) and `group_c:` (14 entries with reasons) to `companies.yaml`.
+
 ## 2026-12-10 — Round 5 (Part 1: Data Contract v3, Schedule, GitHub Pages, Reset)
 - **Docs (`docs/`):** Committed `data_contract_v3.md`, `data_contract_v2.md`, `wireframe_v2_main.png`, and `wireframe_v2_company.png`.
 - **Owner confirmations (A1–A3, E2):**

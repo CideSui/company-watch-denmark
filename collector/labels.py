@@ -12,7 +12,7 @@ from dataclasses import dataclass
 
 from collector.shared.title_norm import _GENDER_SUFFIX_RE
 
-LABELS_VERSION = "labels-v1.1.1"
+LABELS_VERSION = "labels-v1.2.0"
 
 
 @dataclass(frozen=True)
@@ -103,12 +103,28 @@ _CLEARANCE_RE = re.compile(
     re.IGNORECASE,
 )
 
+# Round 6 D: NATO/EU/MISWG residence-period barrier (English & Danish), e.g.:
+# "resided in a NATO and/or EU country for the past seven years",
+# "stayed within NATO/EU/MISWG countries for the last 7 years",
+# "opholdt dig i NATO/EU/MISWG i de sidste 7 år".
+_RESIDENCE_VERB_RE = r"(?:reside[sd]?|stay(?:ed)?|live[sd]?|ophold(?:t|e)?|boet)"
+_NATO_EU_RE = r"(?:NATO|EU(?:\s*/\s*MISWG)?|MISWG)"
+_YEARS_NUM_RE = r"(?:\d+|five|six|seven|eight|nine|ten|fem|seks|syv|otte|ni|ti)\s*(?:\+?\s*)?(?:years?|år)"
+_NATO_EU_RESIDENCE_RE = re.compile(
+    rf"(?:\b{_RESIDENCE_VERB_RE}\b[^.\n]{{0,120}}\b{_NATO_EU_RE}\b[^.\n]{{0,80}}\b{_YEARS_NUM_RE}\b"
+    rf"|\b{_NATO_EU_RE}\b[^.\n]{{0,80}}\b{_RESIDENCE_VERB_RE}\b[^.\n]{{0,80}}\b{_YEARS_NUM_RE}\b"
+    rf"|\b{_YEARS_NUM_RE}\b[^.\n]{{0,80}}\b{_NATO_EU_RE}\b[^.\n]{{0,80}}\b{_RESIDENCE_VERB_RE}\b)",
+    re.IGNORECASE,
+)
+
 
 def detect_security_clearance(text: str | None) -> str:
-    """Detect whether ad text requires/mentions security clearance."""
+    """Detect whether ad text requires/mentions security clearance or NATO/EU residence."""
     if not text or not text.strip():
         return "no text"
-    return "yes" if _CLEARANCE_RE.search(text) else "no"
+    if _CLEARANCE_RE.search(text) or _NATO_EU_RESIDENCE_RE.search(text):
+        return "yes"
+    return "no"
 
 
 # ---------------------------------------------------------------------------

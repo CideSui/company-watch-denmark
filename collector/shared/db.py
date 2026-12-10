@@ -22,7 +22,8 @@ CREATE TABLE IF NOT EXISTS companies (
     tracking_started TEXT,
     health_status TEXT NOT NULL DEFAULT 'ok' CHECK (health_status IN ('ok', 'red')),
     consecutive_failures INTEGER NOT NULL DEFAULT 0,
-    last_request_at TEXT
+    last_request_at TEXT,
+    source_kind TEXT NOT NULL DEFAULT 'company' CHECK (source_kind IN ('company', 'portal'))
 );
 
 CREATE TABLE IF NOT EXISTS postings (
@@ -60,6 +61,8 @@ CREATE TABLE IF NOT EXISTS postings (
     ),
     salary_text TEXT,
     labels_version TEXT,
+    employer_name TEXT,
+    also_tracked_uid TEXT REFERENCES postings(uid),
     UNIQUE (company_id, source_job_id)
 );
 
@@ -178,6 +181,7 @@ def ensure_schema_migrations(conn: sqlite3.Connection) -> None:
             "health_status": "TEXT NOT NULL DEFAULT 'ok' CHECK (health_status IN ('ok', 'red'))",
             "consecutive_failures": "INTEGER NOT NULL DEFAULT 0",
             "last_request_at": "TEXT",
+            "source_kind": "TEXT NOT NULL DEFAULT 'company'",
         },
         "postings": {
             "text_pending": "INTEGER NOT NULL DEFAULT 0 CHECK (text_pending IN (0, 1))",
@@ -187,6 +191,8 @@ def ensure_schema_migrations(conn: sqlite3.Connection) -> None:
             "source_extra": "TEXT",
             "apply_deadline": "TEXT",
             "employment_type": "TEXT NOT NULL DEFAULT 'unknown'",
+            "employer_name": "TEXT",
+            "also_tracked_uid": "TEXT",
         },
         "snapshots": {
             "pending_postings_json": "TEXT",

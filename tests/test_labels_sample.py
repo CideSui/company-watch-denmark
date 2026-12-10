@@ -114,7 +114,7 @@ def test_graduate_level_and_no_text_and_unsolicited() -> None:
     unsol = label_posting("Uopfordret ansøgning", None)
     assert unsol.is_unsolicited is True
     assert unsol.level == "n/a"
-    assert LABELS_VERSION == "labels-v1.1.1"
+    assert LABELS_VERSION == "labels-v1.2.0"
 
 
 def test_round4_a2_and_a3_general_rules() -> None:
@@ -156,4 +156,35 @@ def test_round4_a2_and_a3_general_rules() -> None:
             "Vi tilbyder grundig oplæring, så nyuddannede er også velkomne.",
         ).level
         == "mid"
+    )
+
+
+def test_round6_d_nato_eu_residence_clearance() -> None:
+    assert (
+        label_posting(
+            "Systems Engineer",
+            "You have resided in a NATO and/or EU country for the past seven years.",
+        ).security_clearance
+        == "yes"
+    )
+    assert (
+        label_posting(
+            "Software Developer",
+            "Applicants must have stayed within NATO/EU/MISWG countries for the last 7 years.",
+        ).security_clearance
+        == "yes"
+    )
+    assert (
+        label_posting(
+            "Backend Udvikler",
+            "Det er et krav, at du har opholdt dig i NATO/EU/MISWG i de sidste 7 år.",
+        ).security_clearance
+        == "yes"
+    )
+    assert (
+        label_posting(
+            "Cloud Engineer",
+            "We serve customers across NATO and EU countries with 7 years of cloud experience.",
+        ).security_clearance
+        == "no"
     )

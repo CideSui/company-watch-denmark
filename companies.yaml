@@ -5,7 +5,7 @@
 
 companies:
   # --- SAP SuccessFactors classic: one XML feed with all jobs and full text ---
-  - {id: terma, name: Terma, important: true, reader: sap_xml, vendor: successfactors_classic, robots_exception: true,
+  - {id: terma, name: Terma, important: false, reader: sap_xml, vendor: successfactors_classic, robots_exception: true,
      source: {host: career5.successfactors.eu, company: termaas, country_field: filter4},
      evidence_url: "https://www.terma.com/join-us/apply-for-a-job",
      careers_url: "https://www.terma.com/join-us/apply-for-a-job"}
@@ -19,18 +19,18 @@ companies:
      careers_url: "https://jobs.ambu.com"}
   - {id: grundfos, name: Grundfos, important: false, reader: sap_sitemap, vendor: successfactors_csb, source: {host: jobs.grundfos.com},
      careers_url: "https://jobs.grundfos.com"}
-  - {id: demant, name: Demant, important: false, reader: sap_sitemap, vendor: successfactors_csb, source: {host: careers.demant.com},
+  - {id: demant, name: Demant, important: true, reader: sap_sitemap, vendor: successfactors_csb, source: {host: careers.demant.com},
      careers_url: "https://careers.demant.com"}
-  - {id: systematic, name: Systematic, important: true, reader: sap_sitemap, vendor: successfactors_csb, source: {host: jobs.systematic.com},
+  - {id: systematic, name: Systematic, important: false, reader: sap_sitemap, vendor: successfactors_csb, source: {host: jobs.systematic.com},
      careers_url: "https://jobs.systematic.com"}
-  - {id: vestas, name: Vestas, important: true, reader: sap_sitemap, vendor: successfactors_csb, source: {host: careers.vestas.com},
+  - {id: vestas, name: Vestas, important: false, reader: sap_sitemap, vendor: successfactors_csb, source: {host: careers.vestas.com},
      careers_url: "https://careers.vestas.com"}
-  - {id: danfoss, name: Danfoss, important: false, reader: sap_sitemap, vendor: successfactors_csb, source: {host: jobs.danfoss.com},
+  - {id: danfoss, name: Danfoss, important: true, reader: sap_sitemap, vendor: successfactors_csb, source: {host: jobs.danfoss.com},
      careers_url: "https://jobs.danfoss.com"}
-  - {id: universal-robots, name: Universal Robots, important: false, reader: sap_sitemap, vendor: successfactors_csb,
+  - {id: universal-robots, name: Universal Robots, important: true, reader: sap_sitemap, vendor: successfactors_csb,
      source: {host: jobs.teradyne.com, brand_filter: "/Universal-Robots/"},
      careers_url: "https://jobs.teradyne.com/Universal-Robots"}
-  - {id: mir, name: Mobile Industrial Robots (MiR), important: false, reader: sap_sitemap, vendor: successfactors_csb,
+  - {id: mir, name: Mobile Industrial Robots (MiR), important: true, reader: sap_sitemap, vendor: successfactors_csb,
      source: {host: jobs.teradyne.com, brand_filter: "/MiR/"},
      careers_url: "https://jobs.teradyne.com/MiR"}
   - {id: everllence, name: Everllence, important: false, reader: sap_sitemap, vendor: successfactors_csb, source: {host: jobs.everllence.com},
@@ -40,7 +40,7 @@ companies:
   - {id: lego, name: LEGO, important: false, reader: workday, vendor: workday,
      source: {host: lego.wd103.myworkdayjobs.com, tenant: lego, sites: [LEGO_External], filter: {Location: ["49ab063f422741e2aef271de00efeac8"]}},
      careers_url: "https://lego.wd103.myworkdayjobs.com/LEGO_External"}
-  - {id: gn, name: GN Group (incl. ReSound), important: false, reader: workday, vendor: workday,
+  - {id: gn, name: GN Group (incl. ReSound), important: true, reader: workday, vendor: workday,
      source: {host: gn.wd3.myworkdayjobs.com, tenant: gn, sites: [GN-Careers, ReSoundCareers], filter: {locationCountry: ["49ab063f422741e2aef271de00efeac8"]}},
      careers_url: "https://gn.wd3.myworkdayjobs.com/GN-Careers"}
   - {id: radiometer, name: Radiometer, important: true, reader: workday, vendor: workday,
@@ -54,13 +54,13 @@ companies:
      careers_url: "https://maersk.wd3.myworkdayjobs.com/MCI_Careers"}
 
   # --- RSS: Teamtailor, TalentSoft, HR-Manager ---
-  - {id: ws-audiology, name: WS Audiology, important: false, reader: rss, vendor: teamtailor,
+  - {id: ws-audiology, name: WS Audiology, important: true, reader: rss, vendor: teamtailor,
      source: {feed: "https://careersemea.wsa.com/jobs.rss"},
      careers_url: "https://careersemea.wsa.com/jobs"}
   - {id: prevas, name: Prevas, important: false, reader: rss, vendor: teamtailor,
      source: {feed: "https://prevas.teamtailor.com/jobs.rss"},
      careers_url: "https://prevas.teamtailor.com/jobs"}
-  - {id: linak, name: LINAK, important: true, reader: rss, vendor: talentsoft,
+  - {id: linak, name: LINAK, important: false, reader: rss, vendor: talentsoft,
      source: {feed: "https://linak-cand.talent-soft.com/handlers/offerRss.ashx?LCID=2057&Rss_JobCountry=68"},
      careers_url: "https://linak-cand.talent-soft.com"}
   - {id: kk-wind, name: KK Wind Solutions, important: false, reader: rss, vendor: talentsoft,
@@ -69,7 +69,7 @@ companies:
   - {id: force-technology, name: FORCE Technology, important: true, reader: rss, vendor: talentsoft,
      source: {feed: "https://forcetechnology-career.talent-soft.com/handlers/offerRss.ashx?LCID=2057&Rss_JobCountry=68"},
      careers_url: "https://forcetechnology-career.talent-soft.com"}
-  - {id: weibel, name: Weibel Scientific, important: true, reader: rss, vendor: hr_manager, robots_exception: true,
+  - {id: weibel, name: Weibel Scientific, important: false, reader: rss, vendor: hr_manager, robots_exception: true,
      source: {feed: "https://api.hr-manager.net/JobPortal.svc/weibel/PositionList/rss/?protype=RecruitmentProject&incads=True&uiculture=en"},
      careers_url: "https://weibelscientific.com/careers/"}
   - {id: deif, name: DEIF, important: false, reader: rss, vendor: hr_manager, robots_exception: true,
@@ -89,10 +89,10 @@ companies:
   - {id: teton, name: Teton.ai, important: true, reader: json_api, vendor: ashby,
      source: {url: "https://api.ashbyhq.com/posting-api/job-board/teton"},
      careers_url: "https://jobs.ashbyhq.com/teton"}
-  - {id: beumer, name: BEUMER Group, important: true, reader: json_api, vendor: smartrecruiters,
+  - {id: beumer, name: BEUMER Group, important: false, reader: json_api, vendor: smartrecruiters,
      source: {url: "https://api.smartrecruiters.com/v1/companies/BEUMERGroup1/postings?limit=100&country=dk"},
      careers_url: "https://jobs.smartrecruiters.com/BEUMERGroup1"}
-  - {id: schneider-kolding, name: Schneider Electric (Kolding), important: true, reader: json_api, vendor: jibe,
+  - {id: schneider-kolding, name: Schneider Electric (Kolding), important: false, reader: json_api, vendor: jibe,
      source: {url: "https://careers.se.com/api/jobs?location=Denmark&limit=100"},
      careers_url: "https://careers.se.com/jobs?location=Denmark"}
   - {id: novo-nordisk, name: Novo Nordisk, important: true, reader: json_api, vendor: novonordisk_aem,
@@ -105,6 +105,36 @@ companies:
      source: {listing: "https://career.hitalento.com/gatehouse-satcom/"},
      careers_url: "https://career.hitalento.com/gatehouse-satcom/"}
 
-pending:
-  - {id: kamstrup, name: Kamstrup, vendor: hr_on, url: "https://recruit.hr-on.com/api/jobs/kamstrup?filter=Ledigestillinger-DK",
-     note: "HR-ON was down for maintenance on 4 Dec 2026; add only if it answers before the dry run"}
+  # --- Portal source (Odense Robotics cluster, never counted in company figures) ---
+  - {id: portal-robotic-careers, name: Robotics Cluster Portal, important: false, source_kind: portal,
+     reader: schema_page, vendor: robotic_careers_html,
+     source: {listing: "https://robotic-careers.com/"},
+     careers_url: "https://robotic-careers.com/"}
+
+pending: []
+
+candidates:
+  - {name: Acodyne, city: Brøndby Strand, source: "Odense Robotics cluster portal"}
+  - {name: UXV Technologies, city: Ishøj, source: "Odense Robotics cluster portal"}
+  - {name: Northcom, city: Ishøj, source: "Odense Robotics cluster portal"}
+  - {name: COBOD, city: Copenhagen, source: "Odense Robotics cluster portal"}
+  - {name: Nordic Wing, city: Værløse, source: "Odense Robotics cluster portal"}
+  - {name: OnRobot, city: Odense, source: "Claude research 10 Dec"}
+  - {name: Blue Ocean Robotics, city: Odense, source: "Claude research 10 Dec"}
+  - {name: Inwatec, city: Odense, source: "Claude research 10 Dec"}
+
+group_c:
+  - {id: kamstrup, name: Kamstrup, reason: "recruit.hr-on.com/robots.txt has Disallow: /; www.kamstrup.com returned HTTP 429"}
+  - {id: hbk, name: HBK (Hottinger Brüel & Kjær), reason: "Workday (spectris/HBK_Careers) has 2 Danish non-IT roles only (0 IT/CP in Denmark on 10 Dec)"}
+  - {id: flsmidth, name: FLSmidth, reason: "flsmidth.wd3.myworkdayjobs.com returned 404; flsmidth.com/careers has no Workday/ATS feed"}
+  - {id: onomondo, name: Onomondo, reason: "careers.onomondo.com DNS/connection failed on 10 Dec re-check"}
+  - {id: reshape-biotech, name: Reshape Biotech, reason: "careers.reshapebiotech.com DNS/connection failed on 10 Dec re-check"}
+  - {id: dis-creadis, name: DIS / CREADIS, reason: "api.hr-manager.net/JobPortal.svc/dis returned HTTP 400"}
+  - {id: acodyne, name: Acodyne, reason: "Own site (acodyne.com), no job system"}
+  - {id: uxv-technologies, name: UXV Technologies, reason: "Own career page (uxvtechnologies.com/company/career/jobsite), no JobPosting JSON-LD or supported ATS"}
+  - {id: northcom, name: Northcom, reason: "Own WordPress page (northcom.dk/job/), no supported ATS"}
+  - {id: cobod, name: COBOD, reason: "Own career page (cobod.com/careers/), no supported ATS"}
+  - {id: nordic-wing, name: Nordic Wing, reason: "Own career page (nordic-wing.com/careers/), no supported ATS"}
+  - {id: onrobot, name: OnRobot, reason: "Own career page (onrobot.com/en/careers), no supported ATS"}
+  - {id: blue-ocean-robotics, name: Blue Ocean Robotics, reason: "Own career page (blue-ocean-robotics.com/career), no supported ATS"}
+  - {id: inwatec, name: Inwatec, reason: "Embeds HR-ON iframe via easyXDM (recruit.hr-on.com/robots.txt Disallow: /)"}

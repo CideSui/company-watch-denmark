@@ -59,6 +59,11 @@ jobs:
           else
             echo "data-state branch not found yet; starting fresh."
           fi
+          mkdir -p workday_inbox
+          if git ls-remote --exit-code --heads origin workday-inbox >/dev/null 2>&1; then
+            git fetch origin workday-inbox
+            git --work-tree=workday_inbox checkout origin/workday-inbox -- . || true
+          fi
 
       - name: Check 3-day schedule due
         id: due
@@ -84,7 +89,7 @@ jobs:
           COMPANY_WATCH_CONTACT: ${{ vars.COMPANY_WATCH_CONTACT }}
         run: |
           TODAY=$(date -u +%Y-%m-%d)
-          python -m collector.run --date "$TODAY" --db data/watch.sqlite
+          python -m collector.run --date "$TODAY" --db data/watch.sqlite --workday-inbox workday_inbox
 
       - name: Build static site
         if: steps.due.outputs.run_due == 'true'

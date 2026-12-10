@@ -315,6 +315,18 @@ def test_novonordisk_c3_detail_fetch_under_cap() -> None:
     assert any(p.text_pending for p in res.postings)
 
 
+def test_portal_robotic_careers_html_fixture() -> None:
+    raw_html = (FIXTURES_DIR / "schema_page_portal-robotic-careers_2026-12-10.html").read_text(
+        encoding="utf-8"
+    )
+    postings = schema_page.parse_robotic_careers_html(raw_html)
+    assert len(postings) == 4
+    assert postings[0].employer_name == "BlinkTroll Robotics"
+    assert postings[0].title == "Electronics Engineer"
+    assert postings[0].source_job_id == "365215"
+    assert postings[0].city == "Odense"
+
+
 def test_schema_page_gatehouse_fixture() -> None:
     postings = schema_page.parse_schema_job_page(
         (FIXTURES_DIR / "schemaorg_page_gatehouse.html").read_text(encoding="utf-8"),

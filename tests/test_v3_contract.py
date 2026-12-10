@@ -226,3 +226,75 @@ def test_c3_e1_e4_reset_preserves_72h_guard_and_due_check(tmp_path: Path) -> Non
     d_conn.close()
     due, _ = is_collection_due(due_db, now_utc=datetime(2027, 1, 3, 5, 17, tzinfo=timezone.utc))
     assert due is True
+
+
+def test_portal_also_tracked_uid_matching() -> None:
+    conn = init_db(":memory:")
+    emp_co = CompanyConfig(
+        id="acme-robotics",
+        name="BlinkTroll Robotics",
+        important=False,
+        reader="schema_page",
+        vendor="hitalento",
+        source={"listing": "https://example.com"},
+    )
+    portal_co = CompanyConfig(
+        id="portal-robotic-careers",
+        name="Robotics Cluster Portal",
+        important=False,
+        reader="schema_page",
+        vendor="robotic_careers_html",
+        source={"listing": "https://robotic-careers.com/"},
+        source_kind="portal",
+    )
+    apply_company_read(
+        conn,
+        emp_co,
+        ReadResult(
+            status="complete",
+            postings=[
+                NormalizedPosting(
+                    source_job_id="10",
+                    title="Electronics Engineer",
+                    url="https://example.com/jobs/10",
+                    city="Odense",
+                    country="Denmark",
+                    published_date=None,
+                    work_mode="no text",
+                    work_mode_source=None,
+                    text=None,
+                )
+            ],
+        ),
+        snapshot_date="2027-01-05",
+        run_id="r1",
+    )
+    apply_company_read(
+        conn,
+        portal_co,
+        ReadResult(
+            status="complete",
+            postings=[
+                NormalizedPosting(
+                    source_job_id="365215",
+                    title="Electronics Engineer",
+                    url="https://recruit.hr-on.com/redirectjob.php?jobpostid=365215",
+                    city="Odense",
+                    country="Denmark",
+                    published_date=None,
+                    work_mode="no text",
+                    work_mode_source=None,
+                    text=None,
+                    employer_name="BlinkTroll Robotics",
+                )
+            ],
+        ),
+        snapshot_date="2027-01-05",
+        run_id="r1",
+    )
+    row = conn.execute(
+        "SELECT employer_name, also_tracked_uid FROM postings WHERE uid = 'portal-robotic-careers:365215'"
+    ).fetchone()
+    assert row["employer_name"] == "BlinkTroll Robotics"
+    assert row["also_tracked_uid"] == "acme-robotics:10"
+    conn.close()

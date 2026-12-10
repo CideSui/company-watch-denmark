@@ -30,6 +30,7 @@ class NormalizedPosting:
     apply_deadline: str | None = None
     employment_type: str = "unknown"
     cities: list[str] | None = None
+    employer_name: str | None = None
 
 
 @dataclass
