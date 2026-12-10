@@ -2,6 +2,20 @@
 
 All notable changes to `companies.yaml`, label rules, and the database schema are recorded here.
 
+## 2026-12-09 — Round 4 (Fixes + Static Site)
+- **A1 (Workday Denmark filter & facets):**
+  - Added `præstø` / `praesto` / `praestoe` to `DANISH_CITIES_MAP` in `collector/readers/common.py`.
+  - Stored Denmark facets in `companies.yaml`: `gn` (`filter: {locationCountry: ["49ab063f422741e2aef271de00efeac8"]}`) and `lego` (`filter: {Location: ["49ab063f422741e2aef271de00efeac8"]}`).
+  - Fixed `collector/readers/workday.py` so `used_dk_facet` is scoped per site and never keeps rows whose non-empty `locationsText` is outside Denmark; multi-location checks count toward `max_detail_fetches`; unknown/foreign locations are dropped with warnings.
+- **A2–A3 (`collector/labels.py`, `LABELS_VERSION = "labels-v1.1.0"`):**
+  - `role_family`: added `test development` and `tester` to `test`, `qa`/`quality assurance` + `software|application|app|tester` -> `test`, standalone `IT`/`Digital, IT` -> `other IT`, `system(s) architect` & `defense/defence systems` -> `cyber-physical` (after business-systems -> `other IT`), while keeping manufacturing quality as `non-IT`.
+  - `level`: `"Lead"` as first or last word of title -> `lead`; narrowed `graduate` text fallback to explicit `graduate programme` only (removing `nyuddannet` from text fallback).
+- **A4 (HR-Manager foreign `Location:` filter):** Extended `_FOREIGN_WORKPLACE_RE` in `collector/readers/rss.py` to match `Location: ... <non-DK country>` lines (e.g. India, Australia in DEIF's feed).
+- **A6 (`novo-nordisk` -> group A):** Added `novonordisk_aem` adapter to `collector/readers/json_api.py` and `collector/shared/config.py`, saved `fixtures/json_api_novo-nordisk_2026-12-09.json` (`86` Danish jobs) + `SHA256SUMS.txt`, and moved `novo-nordisk` back to group A in `companies.yaml` (`31` active, `1` pending: `kamstrup`).
+- **Part B (`careers_url` & static site):**
+  - Added optional `careers_url` to `CompanyConfig` and populated it for all `31` active companies in `companies.yaml`.
+  - Implemented `collector/publish.py` (`priority_key`, main/company/about pages) and plain HTML/CSS/JS assets in `site/assets/`.
+
 ## 2026-12-09 — Round 3 (Labels + Decisions A1–A3)
 - **Decision A1 (`novo-nordisk`):** Ran the single allowed live request to `https://www.novonordisk.com/bin/nncorp/careersearch?checkuser=true&keyword=&category=&country=Denmark&locale=en` (HTTP 200, 60 bytes, 0.501 s). Response returned `{"data": false, "status": 200, "message": "success"}` without job listings, so `novo-nordisk` remains in `pending:` in `companies.yaml` (30 active, 2 pending).
 - **Decision A2 (`events.event_date` on `closed`):** Confirmed Option A (`closed` `event_date` = `closed_date` = date of 1st of 2 consecutive complete misses; already implemented in Round 2).

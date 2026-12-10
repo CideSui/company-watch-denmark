@@ -224,6 +224,39 @@ def test_json_api_fixtures_counts_and_c3_detail_gate() -> None:
     assert all(p.url == f"https://careers.se.com/jobs/{p.source_job_id}" for p in se_dk)
 
 
+def test_workday_gn_2026_12_08_filters_out_foreign_postings() -> None:
+    from collector.shared.http import FetchResult
+
+    gn = _company_by_id("gn")
+    raw_bytes = (FIXTURES_DIR / "workday_gn_2026-12-08.json").read_bytes()
+
+    class _GNReplayFetcher:
+        def post(self, url: str, **kwargs) -> FetchResult:
+            return FetchResult(status="ok", http_status=200, body=raw_bytes, url=url, attempts=1)
+
+        def get(self, url: str, **kwargs) -> FetchResult:
+            return FetchResult(status="error", http_status=404, body=None, url=url, attempts=1)
+
+    res = workday.read(gn, _GNReplayFetcher(), max_detail_fetches=0)
+    assert res.status == "complete"
+    cities = {p.city for p in res.postings}
+    assert cities == {"Ballerup", "Præstø"}
+    assert len(res.postings) == 6
+    assert all("North-America" not in p.url for p in res.postings)
+
+
+def test_novonordisk_aem_fixture() -> None:
+    nn = _company_by_id("novo-nordisk")
+    raw_bytes = (FIXTURES_DIR / "json_api_novo-nordisk_2026-12-09.json").read_bytes()
+    total, postings = json_api.parse_json_api(raw_bytes, nn)
+    assert total == 86
+    assert len(postings) == 86
+    assert postings[0].source_job_id == "349559.en_GB"
+    assert postings[0].title == "Senior PV Technology Professional"
+    assert postings[0].city == "Søborg"
+    assert postings[0].url == "https://www.novonordisk.com/careers/find-a-job/job-ad.349559.en_GB.html"
+
+
 def test_schema_page_gatehouse_fixture() -> None:
     postings = schema_page.parse_schema_job_page(
         (FIXTURES_DIR / "schemaorg_page_gatehouse.html").read_text(encoding="utf-8"),

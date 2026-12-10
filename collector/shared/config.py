@@ -23,7 +23,7 @@ READER_ALLOWED_VENDORS: dict[str, frozenset[str]] = {
     "sap_sitemap": frozenset({"successfactors_csb"}),
     "workday": frozenset({"workday"}),
     "rss": frozenset({"teamtailor", "talentsoft", "hr_manager"}),
-    "json_api": frozenset({"recruitee", "ashby", "smartrecruiters", "jibe"}),
+    "json_api": frozenset({"recruitee", "ashby", "smartrecruiters", "jibe", "novonordisk_aem"}),
     "schema_page": frozenset({"hitalento"}),
 }
 
@@ -58,6 +58,7 @@ class CompanyConfig:
     group: str = "A"
     brand_filter: str | None = None
     evidence_url: str | None = None
+    careers_url: str | None = None
 
 
 @dataclass
@@ -178,6 +179,9 @@ def _validate_company(entry: Any, seen_ids: set[str], warnings_out: list[str]) -
             _check_placeholders(company_id, val, key, warnings_out)
 
     evidence_url = entry.get("evidence_url")
+    careers_url = entry.get("careers_url")
+    if careers_url is not None:
+        careers_url = _require_non_empty_str(careers_url, f"{company_id}: careers_url")
 
     return CompanyConfig(
         id=company_id,
@@ -190,6 +194,7 @@ def _validate_company(entry: Any, seen_ids: set[str], warnings_out: list[str]) -
         group=group,
         brand_filter=brand_filter,
         evidence_url=str(evidence_url) if evidence_url is not None else None,
+        careers_url=careers_url,
     )
 
 

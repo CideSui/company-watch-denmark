@@ -7,74 +7,104 @@ companies:
   # --- SAP SuccessFactors classic: one XML feed with all jobs and full text ---
   - {id: terma, name: Terma, important: true, reader: sap_xml, vendor: successfactors_classic, robots_exception: true,
      source: {host: career5.successfactors.eu, company: termaas, country_field: filter4},
-     evidence_url: "https://www.terma.com/join-us/apply-for-a-job"}
+     evidence_url: "https://www.terma.com/join-us/apply-for-a-job",
+     careers_url: "https://www.terma.com/join-us/apply-for-a-job"}
   - {id: bang-olufsen, name: Bang & Olufsen, important: false, reader: sap_xml, vendor: successfactors_classic, robots_exception: true,
      source: {host: career5.successfactors.eu, company: bangolufse, country_field: filter4},
-     evidence_url: "https://www.bang-olufsen.com/en/dk/story/careers"}
+     evidence_url: "https://www.bang-olufsen.com/en/dk/story/careers",
+     careers_url: "https://www.bang-olufsen.com/en/dk/story/careers"}
 
   # --- SAP SuccessFactors Career Site Builder: sitemap.xml + job pages ---
-  - {id: ambu, name: Ambu, important: true, reader: sap_sitemap, vendor: successfactors_csb, source: {host: jobs.ambu.com}}
-  - {id: grundfos, name: Grundfos, important: false, reader: sap_sitemap, vendor: successfactors_csb, source: {host: jobs.grundfos.com}}
-  - {id: demant, name: Demant, important: false, reader: sap_sitemap, vendor: successfactors_csb, source: {host: careers.demant.com}}
-  - {id: systematic, name: Systematic, important: true, reader: sap_sitemap, vendor: successfactors_csb, source: {host: jobs.systematic.com}}
-  - {id: vestas, name: Vestas, important: true, reader: sap_sitemap, vendor: successfactors_csb, source: {host: careers.vestas.com}}
-  - {id: danfoss, name: Danfoss, important: false, reader: sap_sitemap, vendor: successfactors_csb, source: {host: jobs.danfoss.com}}
+  - {id: ambu, name: Ambu, important: true, reader: sap_sitemap, vendor: successfactors_csb, source: {host: jobs.ambu.com},
+     careers_url: "https://jobs.ambu.com"}
+  - {id: grundfos, name: Grundfos, important: false, reader: sap_sitemap, vendor: successfactors_csb, source: {host: jobs.grundfos.com},
+     careers_url: "https://jobs.grundfos.com"}
+  - {id: demant, name: Demant, important: false, reader: sap_sitemap, vendor: successfactors_csb, source: {host: careers.demant.com},
+     careers_url: "https://careers.demant.com"}
+  - {id: systematic, name: Systematic, important: true, reader: sap_sitemap, vendor: successfactors_csb, source: {host: jobs.systematic.com},
+     careers_url: "https://jobs.systematic.com"}
+  - {id: vestas, name: Vestas, important: true, reader: sap_sitemap, vendor: successfactors_csb, source: {host: careers.vestas.com},
+     careers_url: "https://careers.vestas.com"}
+  - {id: danfoss, name: Danfoss, important: false, reader: sap_sitemap, vendor: successfactors_csb, source: {host: jobs.danfoss.com},
+     careers_url: "https://jobs.danfoss.com"}
   - {id: universal-robots, name: Universal Robots, important: false, reader: sap_sitemap, vendor: successfactors_csb,
-     source: {host: jobs.teradyne.com, brand_filter: "/Universal-Robots/"}}
+     source: {host: jobs.teradyne.com, brand_filter: "/Universal-Robots/"},
+     careers_url: "https://jobs.teradyne.com/Universal-Robots"}
   - {id: mir, name: Mobile Industrial Robots (MiR), important: false, reader: sap_sitemap, vendor: successfactors_csb,
-     source: {host: jobs.teradyne.com, brand_filter: "/MiR/"}}
-  - {id: everllence, name: Everllence, important: false, reader: sap_sitemap, vendor: successfactors_csb, source: {host: jobs.everllence.com}}
+     source: {host: jobs.teradyne.com, brand_filter: "/MiR/"},
+     careers_url: "https://jobs.teradyne.com/MiR"}
+  - {id: everllence, name: Everllence, important: false, reader: sap_sitemap, vendor: successfactors_csb, source: {host: jobs.everllence.com},
+     careers_url: "https://jobs.everllence.com"}
 
   # --- Workday: JSON API (POST /wday/cxs/<tenant>/<site>/jobs) ---
   - {id: lego, name: LEGO, important: false, reader: workday, vendor: workday,
-     source: {host: lego.wd103.myworkdayjobs.com, tenant: lego, sites: [LEGO_External]}}
+     source: {host: lego.wd103.myworkdayjobs.com, tenant: lego, sites: [LEGO_External], filter: {Location: ["49ab063f422741e2aef271de00efeac8"]}},
+     careers_url: "https://lego.wd103.myworkdayjobs.com/LEGO_External"}
   - {id: gn, name: GN Group (incl. ReSound), important: false, reader: workday, vendor: workday,
-     source: {host: gn.wd3.myworkdayjobs.com, tenant: gn, sites: [GN-Careers, ReSoundCareers]}}
+     source: {host: gn.wd3.myworkdayjobs.com, tenant: gn, sites: [GN-Careers, ReSoundCareers], filter: {locationCountry: ["49ab063f422741e2aef271de00efeac8"]}},
+     careers_url: "https://gn.wd3.myworkdayjobs.com/GN-Careers"}
   - {id: radiometer, name: Radiometer, important: true, reader: workday, vendor: workday,
-     source: {host: danaher.wd1.myworkdayjobs.com, tenant: danaher, sites: [DanaherJobs], filter: {CF_CDSE_REC_JOB_Req_OpCo_Extended: ["d6411cefd940108668b0e0d3a44aa0b2"], locationCountry: ["49ab063f422741e2aef271de00efeac8"]}}}
+     source: {host: danaher.wd1.myworkdayjobs.com, tenant: danaher, sites: [DanaherJobs], filter: {CF_CDSE_REC_JOB_Req_OpCo_Extended: ["d6411cefd940108668b0e0d3a44aa0b2"], locationCountry: ["49ab063f422741e2aef271de00efeac8"]}},
+     careers_url: "https://danaher.wd1.myworkdayjobs.com/DanaherJobs"}
   - {id: microchip-herlev, name: Microchip (Herlev), important: false, reader: workday, vendor: workday,
-     source: {host: microchiphr.wd5.myworkdayjobs.com, tenant: microchiphr, sites: [External], filter: "Denmark - Herlev"}}
+     source: {host: microchiphr.wd5.myworkdayjobs.com, tenant: microchiphr, sites: [External], filter: "Denmark - Herlev"},
+     careers_url: "https://microchiphr.wd5.myworkdayjobs.com/External"}
   - {id: maersk-container-industry, name: Maersk Container Industry, important: false, reader: workday, vendor: workday,
-     source: {host: maersk.wd3.myworkdayjobs.com, tenant: maersk, sites: [MCI_Careers]}}
+     source: {host: maersk.wd3.myworkdayjobs.com, tenant: maersk, sites: [MCI_Careers]},
+     careers_url: "https://maersk.wd3.myworkdayjobs.com/MCI_Careers"}
 
   # --- RSS: Teamtailor, TalentSoft, HR-Manager ---
   - {id: ws-audiology, name: WS Audiology, important: false, reader: rss, vendor: teamtailor,
-     source: {feed: "https://careersemea.wsa.com/jobs.rss"}}
+     source: {feed: "https://careersemea.wsa.com/jobs.rss"},
+     careers_url: "https://careersemea.wsa.com/jobs"}
   - {id: prevas, name: Prevas, important: false, reader: rss, vendor: teamtailor,
-     source: {feed: "https://prevas.teamtailor.com/jobs.rss"}}
+     source: {feed: "https://prevas.teamtailor.com/jobs.rss"},
+     careers_url: "https://prevas.teamtailor.com/jobs"}
   - {id: linak, name: LINAK, important: true, reader: rss, vendor: talentsoft,
-     source: {feed: "https://linak-cand.talent-soft.com/handlers/offerRss.ashx?LCID=2057&Rss_JobCountry=68"}}
+     source: {feed: "https://linak-cand.talent-soft.com/handlers/offerRss.ashx?LCID=2057&Rss_JobCountry=68"},
+     careers_url: "https://linak-cand.talent-soft.com"}
   - {id: kk-wind, name: KK Wind Solutions, important: false, reader: rss, vendor: talentsoft,
-     source: {feed: "https://kkwindsolutions-career.talent-soft.com/handlers/offerRss.ashx?LCID=2057&Rss_JobCountry=68"}}
+     source: {feed: "https://kkwindsolutions-career.talent-soft.com/handlers/offerRss.ashx?LCID=2057&Rss_JobCountry=68"},
+     careers_url: "https://kkwindsolutions-career.talent-soft.com"}
   - {id: force-technology, name: FORCE Technology, important: true, reader: rss, vendor: talentsoft,
-     source: {feed: "https://forcetechnology-career.talent-soft.com/handlers/offerRss.ashx?LCID=2057&Rss_JobCountry=68"}}
+     source: {feed: "https://forcetechnology-career.talent-soft.com/handlers/offerRss.ashx?LCID=2057&Rss_JobCountry=68"},
+     careers_url: "https://forcetechnology-career.talent-soft.com"}
   - {id: weibel, name: Weibel Scientific, important: true, reader: rss, vendor: hr_manager, robots_exception: true,
-     source: {feed: "https://api.hr-manager.net/JobPortal.svc/weibel/PositionList/rss/?protype=RecruitmentProject&incads=True&uiculture=en"}}
+     source: {feed: "https://api.hr-manager.net/JobPortal.svc/weibel/PositionList/rss/?protype=RecruitmentProject&incads=True&uiculture=en"},
+     careers_url: "https://weibelscientific.com/careers/"}
   - {id: deif, name: DEIF, important: false, reader: rss, vendor: hr_manager, robots_exception: true,
-     source: {feed: "https://api.hr-manager.net/JobPortal.svc/deif_tr/PositionList/rss/?protype=RecruitmentProject&incads=True&uiculture=en"}}
+     source: {feed: "https://api.hr-manager.net/JobPortal.svc/deif_tr/PositionList/rss/?protype=RecruitmentProject&incads=True&uiculture=en"},
+     careers_url: "https://www.deif.com/about-deif/career/"}
   - {id: skov, name: SKOV, important: false, reader: rss, vendor: hr_manager, robots_exception: true,
-     source: {feed: "https://api.hr-manager.net/JobPortal.svc/skov/PositionList/rss/?protype=RecruitmentProject&incads=True&uiculture=en"}}
+     source: {feed: "https://api.hr-manager.net/JobPortal.svc/skov/PositionList/rss/?protype=RecruitmentProject&incads=True&uiculture=en"},
+     careers_url: "https://www.skov.com/career/"}
 
   # --- Simple JSON APIs ---
   - {id: trackman, name: Trackman, important: true, reader: json_api, vendor: recruitee,
-     source: {url: "https://careers.trackman.com/api/offers/"}}
+     source: {url: "https://careers.trackman.com/api/offers/"},
+     careers_url: "https://careers.trackman.com/"}
   - {id: soundboks, name: SOUNDBOKS, important: false, reader: json_api, vendor: recruitee,
-     source: {url: "https://careers.soundboks.com/api/offers/"}}
+     source: {url: "https://careers.soundboks.com/api/offers/"},
+     careers_url: "https://careers.soundboks.com/"}
   - {id: teton, name: Teton.ai, important: true, reader: json_api, vendor: ashby,
-     source: {url: "https://api.ashbyhq.com/posting-api/job-board/teton"}}
+     source: {url: "https://api.ashbyhq.com/posting-api/job-board/teton"},
+     careers_url: "https://jobs.ashbyhq.com/teton"}
   - {id: beumer, name: BEUMER Group, important: true, reader: json_api, vendor: smartrecruiters,
-     source: {url: "https://api.smartrecruiters.com/v1/companies/BEUMERGroup1/postings?limit=100&country=dk"}}
+     source: {url: "https://api.smartrecruiters.com/v1/companies/BEUMERGroup1/postings?limit=100&country=dk"},
+     careers_url: "https://jobs.smartrecruiters.com/BEUMERGroup1"}
   - {id: schneider-kolding, name: Schneider Electric (Kolding), important: true, reader: json_api, vendor: jibe,
-     source: {url: "https://careers.se.com/api/jobs?location=Denmark&limit=100"}}
+     source: {url: "https://careers.se.com/api/jobs?location=Denmark&limit=100"},
+     careers_url: "https://careers.se.com/jobs?location=Denmark"}
+  - {id: novo-nordisk, name: Novo Nordisk, important: true, reader: json_api, vendor: novonordisk_aem,
+     source: {url: "https://www.novonordisk.com/bin/nncorp/careersearch?keyword=&category=&country=Denmark&locale=en"},
+     evidence_url: "https://www.novonordisk.com/careers/find-a-job.html",
+     careers_url: "https://www.novonordisk.com/careers/find-a-job.html"}
 
   # --- schema.org JobPosting on the job page ---
   - {id: gatehouse, name: Gatehouse Satcom, important: false, reader: schema_page, vendor: hitalento,
-     source: {listing: "https://career.hitalento.com/gatehouse-satcom/"}}
+     source: {listing: "https://career.hitalento.com/gatehouse-satcom/"},
+     careers_url: "https://career.hitalento.com/gatehouse-satcom/"}
 
 pending:
   - {id: kamstrup, name: Kamstrup, vendor: hr_on, url: "https://recruit.hr-on.com/api/jobs/kamstrup?filter=Ledigestillinger-DK",
      note: "HR-ON was down for maintenance on 4 Dec 2026; add only if it answers before the dry run"}
-  - {id: novo-nordisk, name: Novo Nordisk, vendor: successfactors_classic,
-     source: {host: career2.successfactors.eu, company: novonordisk, country_field: filter7},
-     evidence_url: "https://www.novonordisk.com/careers/find-a-job.html",
-     note: "career2 feed is the US entity only (8 Dec 2026)"}

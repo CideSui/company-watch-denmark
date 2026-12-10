@@ -31,9 +31,12 @@ _FOREIGN_WORKPLACE_RE = re.compile(
     r"(?:"
     r"\b(?:based in|located in|office in|workplace in|position in|focus on (?:service in )?the)\s+"
     r"(?:japan|japanese|thailand|bangkok|china|chinese|usa|united states|germany|poland|"
-    r"france|uk|united kingdom|spain|norway|sweden|asia|southeast asia)\b"
+    r"france|uk|united kingdom|spain|norway|sweden|india|australia|asia|southeast asia)\b"
     r"|"
     r"\b(?:japan|japanese|thailand|bangkok)\s+market\b"
+    r"|"
+    r"(?:^|\n)\s*location\s*:\s*[^\n]{0,80}?\b(?:japan|china|usa|united states|germany|poland|"
+    r"france|uk|united kingdom|spain|norway|sweden|india|australia|canada|brazil|singapore)\b"
     r")",
     re.IGNORECASE,
 )

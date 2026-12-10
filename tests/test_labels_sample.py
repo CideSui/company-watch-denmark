@@ -114,4 +114,43 @@ def test_graduate_level_and_no_text_and_unsolicited() -> None:
     unsol = label_posting("Uopfordret ansøgning", None)
     assert unsol.is_unsolicited is True
     assert unsol.level == "n/a"
-    assert LABELS_VERSION == "labels-v1.0.0"
+    assert LABELS_VERSION == "labels-v1.1.0"
+
+
+def test_round4_a2_and_a3_general_rules() -> None:
+    # A2: test development / QA + application / tester -> test
+    assert label_posting("Student Assistant, Test Development, GN Hearing", None).role_family == "test"
+    assert (
+        label_posting("Student Assistant, Quality Assurance - Golf Application", None).role_family
+        == "test"
+    )
+    assert (
+        label_posting("Student assistant, Quality Assurance - Golf tester", None).role_family
+        == "test"
+    )
+    # Manufacturing quality stays non-IT
+    assert label_posting("Quality Engineer, APQP & Product Quality", None).role_family == "non-IT"
+
+    # A2: standalone IT / Digital, IT -> other IT
+    assert label_posting("IT Finance & Analytics Graduate", None).role_family == "other IT"
+    assert label_posting("N Digital, IT & Projects, NCE Vestas Graduate Programme", None).role_family == "other IT"
+
+    # A2: system(s) architect / defense systems -> cyber-physical, business systems -> other IT
+    assert label_posting("System Architect", None).role_family == "cyber-physical"
+    assert label_posting("Technical Defense Systems Lead", None).role_family == "cyber-physical"
+    assert label_posting("Finance Systems Engineer", None).role_family == "other IT"
+
+    # A3: Lead as first word or last word -> lead
+    assert label_posting("Lead Data Engineer AI & Databricks 1175", None).level == "lead"
+    assert label_posting("Lead Back End Developer 6000", None).level == "lead"
+    assert label_posting("Lead System Engineer, Self-Protection Systems", None).level == "lead"
+    assert label_posting("Technical Defense Systems Lead", None).level == "lead"
+
+    # A3: "nyuddannet" in text does NOT trigger graduate
+    assert (
+        label_posting(
+            "Eltekniker til radarproduktion",
+            "Vi tilbyder grundig oplæring, så nyuddannede er også velkomne.",
+        ).level
+        == "mid"
+    )

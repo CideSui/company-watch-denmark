@@ -294,15 +294,17 @@ def read(
 
     seen_paths: set[str] = set()
     danish_items: list[dict[str, Any]] = []
-    used_dk_facet = False
 
     for site in sites:
+        site_used_dk_facet = False
         list_url = f"https://{host}/wday/cxs/{tenant}/{site}/jobs"
         applied_facets: dict[str, list[str]] = {}
         search_text = ""
 
         if isinstance(configured_filter, dict):
             applied_facets, search_text = _resolve_configured_filter(configured_filter, [])
+            if any("49ab063f422741e2aef271de00efeac8" in v for v in applied_facets.values()):
+                site_used_dk_facet = True
 
         res0 = fetcher.post(
             list_url,
@@ -378,7 +380,7 @@ def read(
             )
             if dk_hit:
                 param, ids, dk_count = dk_hit
-                used_dk_facet = True
+                site_used_dk_facet = True
                 if dk_count == 0:
                     page_items = []
                     site_total = 0
@@ -444,30 +446,48 @@ def read(
                 continue
             seen_paths.add(ext_path)
 
-            if used_dk_facet or item["is_denmark"] or (
-                configured_filter and "bronshoj" in str(configured_filter).lower()
-            ):
+            loc_txt = item["locations_text"]
+            dk_by_filter = bool(configured_filter and "bronshoj" in str(configured_filter).lower())
+            # A Denmark facet only confirms items whose locationsText is empty (e.g. LEGO list);
+            # if locationsText is present, it must match Denmark or a Danish city/postcode.
+            dk_by_facet = site_used_dk_facet and not loc_txt
+
+            if item["is_denmark"] or dk_by_filter or dk_by_facet:
                 item["site"] = site
                 danish_items.append(item)
             elif item["needs_location_detail"]:
                 item["site"] = site
                 item["verify_denmark_via_detail"] = True
                 danish_items.append(item)
+            else:
+                warnings.append(
+                    f"{company.id}: dropped non-DK/unknown Workday location "
+                    f"{loc_txt!r} ({item['source_job_id']})"
+                )
 
     known_ids = known_text_ids or set()
     priority_ids = priority_detail_ids or set()
-    it_items = [
+    # Both IT/CP text fetches and multi-location Denmark checks count toward max_detail_fetches.
+    detail_candidates = [
         it
         for it in danish_items
-        if is_it_cp_title(it["title"]) and it["source_job_id"] not in known_ids
+        if it.get("verify_denmark_via_detail")
+        or (is_it_cp_title(it["title"]) and it["source_job_id"] not in known_ids)
     ]
-    detail_eligible = len(it_items)
-    ordered_it = sorted(
-        it_items,
-        key=lambda it: (0 if it["source_job_id"] in priority_ids else 1),
+    detail_eligible = sum(
+        1
+        for it in danish_items
+        if is_it_cp_title(it["title"]) and it["source_job_id"] not in known_ids
+    )
+    ordered_candidates = sorted(
+        detail_candidates,
+        key=lambda it: (
+            0 if it.get("verify_denmark_via_detail") else 1,
+            0 if it["source_job_id"] in priority_ids else 1,
+        ),
     )
     fetch_ids: set[str] = set()
-    for it in ordered_it:
+    for it in ordered_candidates:
         if max_detail_fetches is None or len(fetch_ids) < max_detail_fetches:
             fetch_ids.add(it["source_job_id"])
 
@@ -487,17 +507,14 @@ def read(
         include_posting = not verify_dk
         text_pending = False
 
-        should_fetch_detail = (wants_text and job_id in fetch_ids) or (
-            verify_dk and max_detail_fetches is None
-        )
+        should_fetch_detail = (wants_text or verify_dk) and (job_id in fetch_ids)
 
         if should_fetch_detail:
             detail_url = f"https://{host}/wday/cxs/{tenant}/{site}{item['external_path']}"
             d_res = fetcher.get(detail_url, headers={"Accept": "application/json"})
             total_requests += 1
             total_bytes += len(d_res.body or b"")
-            if wants_text:
-                detail_performed += 1
+            detail_performed += 1
             if d_res.status == "ok" and d_res.body is not None:
                 try:
                     detail = parse_workday_detail(d_res.body)
@@ -507,6 +524,10 @@ def read(
                         include_posting = any(is_denmark_country(c) for c in all_c) or any(
                             lookup_danish_city(c) for c in all_cities
                         )
+                        if not include_posting:
+                            warnings.append(
+                                f"{company.id}: detail confirmed non-DK for {job_id}"
+                            )
                     if detail["city"] and not city:
                         city = detail["city"]
                     if wants_text:
@@ -515,14 +536,23 @@ def read(
                         work_mode_source = detail["work_mode_source"]
                 except FormatChangeError as exc:
                     warnings.append(f"{company.id}: detail {job_id}: {exc}")
+                    if verify_dk:
+                        include_posting = False
                     if wants_text:
                         text_pending = True
             else:
                 warnings.append(
                     f"{company.id}: detail fetch failed ({d_res.http_status}) for {job_id}"
                 )
+                if verify_dk:
+                    include_posting = False
                 if wants_text:
                     text_pending = True
+        elif verify_dk:
+            warnings.append(
+                f"{company.id}: dropped unverified multi-location {job_id} (detail cap reached)"
+            )
+            include_posting = False
         elif wants_text:
             text_pending = True
 

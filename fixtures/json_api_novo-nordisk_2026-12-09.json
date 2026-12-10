@@ -1,0 +1,2490 @@
+{
+  "data": {
+    "executionTimeMs": 276,
+    "totalMatches": 86,
+    "keywordParam": "",
+    "localeParam": "en",
+    "countriesParam": [
+      "Denmark"
+    ],
+    "categoriesParam": [],
+    "subCategories": [
+      {
+        "label": "",
+        "value": ""
+      },
+      {
+        "label": "AI \u0026 ML",
+        "value": "AI \u0026 ML"
+      },
+      {
+        "label": "API Manufacturing",
+        "value": "API Manufacturing"
+      },
+      {
+        "label": "Accounting",
+        "value": "Accounting"
+      },
+      {
+        "label": "Automation Engineering",
+        "value": "Automation Engineering"
+      },
+      {
+        "label": "Bioanalytical Science",
+        "value": "Bioanalytical Science"
+      },
+      {
+        "label": "Biostatistics",
+        "value": "Biostatistics"
+      },
+      {
+        "label": "Communications",
+        "value": "Communications"
+      },
+      {
+        "label": "Compliance \u0026 Ethics",
+        "value": "Compliance \u0026 Ethics"
+      },
+      {
+        "label": "Consumer Marketing",
+        "value": "Consumer Marketing"
+      },
+      {
+        "label": "Cyber Security",
+        "value": "Cyber Security"
+      },
+      {
+        "label": "Drug Screening, A\u0026C",
+        "value": "Drug Screening, A\u0026C"
+      },
+      {
+        "label": "Executive \u0026 Business Support",
+        "value": "Executive \u0026 Business Support"
+      },
+      {
+        "label": "Financial Planning \u0026 Analysis",
+        "value": "Financial Planning \u0026 Analysis"
+      },
+      {
+        "label": "General Administration",
+        "value": "General Administration"
+      },
+      {
+        "label": "General Clinical Development Leadership",
+        "value": "General Clinical Development Leadership"
+      },
+      {
+        "label": "General Digital \u0026 IT Leadership",
+        "value": "General Digital \u0026 IT Leadership"
+      },
+      {
+        "label": "General Finance Leadership",
+        "value": "General Finance Leadership"
+      },
+      {
+        "label": "General Manufacturing Leadership",
+        "value": "General Manufacturing Leadership"
+      },
+      {
+        "label": "General Project Management",
+        "value": "General Project Management"
+      },
+      {
+        "label": "Health \u0026 Safety",
+        "value": "Health \u0026 Safety"
+      },
+      {
+        "label": "IT System Management",
+        "value": "IT System Management"
+      },
+      {
+        "label": "IT User Support",
+        "value": "IT User Support"
+      },
+      {
+        "label": "IT Validation \u0026 Compliance",
+        "value": "IT Validation \u0026 Compliance"
+      },
+      {
+        "label": "IT/OT Operation \u0026 Infrastructure",
+        "value": "IT/OT Operation \u0026 Infrastructure"
+      },
+      {
+        "label": "Legal Counsel",
+        "value": "Legal Counsel"
+      },
+      {
+        "label": "Maintenance \u0026 Repair",
+        "value": "Maintenance \u0026 Repair"
+      },
+      {
+        "label": "Manufacturing Development",
+        "value": "Manufacturing Development"
+      },
+      {
+        "label": "Manufacturing Project Management",
+        "value": "Manufacturing Project Management"
+      },
+      {
+        "label": "Market Access Generalist",
+        "value": "Market Access Generalist"
+      },
+      {
+        "label": "Material Engineering",
+        "value": "Material Engineering"
+      },
+      {
+        "label": "Medical Development",
+        "value": "Medical Development"
+      },
+      {
+        "label": "Metrology",
+        "value": "Metrology"
+      },
+      {
+        "label": "Process Engineering",
+        "value": "Process Engineering"
+      },
+      {
+        "label": "Quality Assurance",
+        "value": "Quality Assurance"
+      },
+      {
+        "label": "Quality Control",
+        "value": "Quality Control"
+      },
+      {
+        "label": "Regulatory Affairs",
+        "value": "Regulatory Affairs"
+      },
+      {
+        "label": "Software \u0026 Electronic Engineering",
+        "value": "Software \u0026 Electronic Engineering"
+      },
+      {
+        "label": "Sourcing",
+        "value": "Sourcing"
+      },
+      {
+        "label": "Students \u0026 Interns",
+        "value": "Students \u0026 Interns"
+      },
+      {
+        "label": "Test \u0026 Validation Engineering",
+        "value": "Test \u0026 Validation Engineering"
+      },
+      {
+        "label": "Trial Management",
+        "value": "Trial Management"
+      },
+      {
+        "label": "Utilities",
+        "value": "Utilities"
+      },
+      {
+        "label": "Visual Inspection",
+        "value": "Visual Inspection"
+      },
+      {
+        "label": "cLEAN Manufacturing",
+        "value": "cLEAN Manufacturing"
+      }
+    ],
+    "states": [
+      {
+        "label": "Capital Region of Denmark",
+        "value": "Capital Region of Denmark"
+      },
+      {
+        "label": "Region Zealand",
+        "value": "Region Zealand"
+      }
+    ],
+    "cities": [
+      {
+        "label": "Bagsværd",
+        "value": "Bagsværd"
+      },
+      {
+        "label": "Ballerup",
+        "value": "Ballerup"
+      },
+      {
+        "label": "Gentofte",
+        "value": "Gentofte"
+      },
+      {
+        "label": "Hillerød",
+        "value": "Hillerød"
+      },
+      {
+        "label": "Høje-Taastrup",
+        "value": "Høje-Taastrup"
+      },
+      {
+        "label": "Kalundborg",
+        "value": "Kalundborg"
+      },
+      {
+        "label": "Kirke Værløse",
+        "value": "Kirke Værløse"
+      },
+      {
+        "label": "Lyngby",
+        "value": "Lyngby"
+      },
+      {
+        "label": "Måløv",
+        "value": "Måløv"
+      },
+      {
+        "label": "Søborg",
+        "value": "Søborg"
+      },
+      {
+        "label": "Ørestad",
+        "value": "Ørestad"
+      }
+    ],
+    "jobs": [
+      {
+        "jobId": "349559.en_GB",
+        "jobTitle": "Senior PV Technology Professional",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Søborg",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Reg Affairs \u0026 Safety Pharmacovigilance",
+          "value": "Reg Affairs \u0026 Safety Pharmacovigilance"
+        },
+        "jobSubCategory": {
+          "label": "",
+          "value": ""
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Søborg",
+          "value": "Søborg"
+        }
+      },
+      {
+        "jobId": "348675.en_GB",
+        "jobTitle": "Sr cLEAN Partner",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Kalundborg",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Manufacturing",
+          "value": "Manufacturing"
+        },
+        "jobSubCategory": {
+          "label": "cLEAN Manufacturing",
+          "value": "cLEAN Manufacturing"
+        },
+        "jobState": {
+          "label": "Region Zealand",
+          "value": "Region Zealand"
+        },
+        "jobCity": {
+          "label": "Kalundborg",
+          "value": "Kalundborg"
+        }
+      },
+      {
+        "jobId": "348725.en_GB",
+        "jobTitle": "Director, Engineering Management",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Lyngby",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Project Management \u0026 Agile",
+          "value": "Project Management \u0026 Agile"
+        },
+        "jobSubCategory": {
+          "label": "Manufacturing Project Management",
+          "value": "Manufacturing Project Management"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Lyngby",
+          "value": "Lyngby"
+        }
+      },
+      {
+        "jobId": "348910.en_GB",
+        "jobTitle": "Associate Director EHS for Denmark Injectables",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Hillerød",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Manufacturing",
+          "value": "Manufacturing"
+        },
+        "jobSubCategory": {
+          "label": "General Manufacturing Leadership",
+          "value": "General Manufacturing Leadership"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Hillerød",
+          "value": "Hillerød"
+        }
+      },
+      {
+        "jobId": "349549.en_GB",
+        "jobTitle": "Project Director - Front-End Engineering Design, API Capital Projects",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Bagsværd",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Project Management \u0026 Agile",
+          "value": "Project Management \u0026 Agile"
+        },
+        "jobSubCategory": {
+          "label": "Manufacturing Project Management",
+          "value": "Manufacturing Project Management"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Bagsværd",
+          "value": "Bagsværd"
+        }
+      },
+      {
+        "jobId": "349550.en_GB",
+        "jobTitle": "Technical Lead, API Capital Projects",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Bagsværd",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Project Management \u0026 Agile",
+          "value": "Project Management \u0026 Agile"
+        },
+        "jobSubCategory": {
+          "label": "Manufacturing Project Management",
+          "value": "Manufacturing Project Management"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Bagsværd",
+          "value": "Bagsværd"
+        }
+      },
+      {
+        "jobId": "349881.en_GB",
+        "jobTitle": "Manager EM \u0026 Water Team",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Kalundborg",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Manufacturing",
+          "value": "Manufacturing"
+        },
+        "jobSubCategory": {
+          "label": "API Manufacturing",
+          "value": "API Manufacturing"
+        },
+        "jobState": {
+          "label": "Region Zealand",
+          "value": "Region Zealand"
+        },
+        "jobCity": {
+          "label": "Kalundborg",
+          "value": "Kalundborg"
+        }
+      },
+      {
+        "jobId": "349829.en_GB",
+        "jobTitle": "Sr Product Scientist",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Lyngby",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Manufacturing",
+          "value": "Manufacturing"
+        },
+        "jobSubCategory": {
+          "label": "Manufacturing Development",
+          "value": "Manufacturing Development"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Lyngby",
+          "value": "Lyngby"
+        }
+      },
+      {
+        "jobId": "349802.en_GB",
+        "jobTitle": "Statistical Director, Biostatistics Methods",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Søborg",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Clinical Development",
+          "value": "Clinical Development"
+        },
+        "jobSubCategory": {
+          "label": "Biostatistics",
+          "value": "Biostatistics"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Søborg",
+          "value": "Søborg"
+        }
+      },
+      {
+        "jobId": "349767.en_GB",
+        "jobTitle": "Senior IT Compliance Investigator",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Ballerup",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Digital \u0026 IT",
+          "value": "Digital \u0026 IT"
+        },
+        "jobSubCategory": {
+          "label": "IT Validation \u0026 Compliance",
+          "value": "IT Validation \u0026 Compliance"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Ballerup",
+          "value": "Ballerup"
+        }
+      },
+      {
+        "jobId": "349729.en_GB",
+        "jobTitle": "Bioanalytiker",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Gentofte",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Research",
+          "value": "Research"
+        },
+        "jobSubCategory": {
+          "label": "Bioanalytical Science",
+          "value": "Bioanalytical Science"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Gentofte",
+          "value": "Gentofte"
+        }
+      },
+      {
+        "jobId": "349333.en_GB",
+        "jobTitle": "Senior Director, Global Market Access (Metabolic Portfolio)",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Bagsværd",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Market Access",
+          "value": "Market Access"
+        },
+        "jobSubCategory": {
+          "label": "Market Access Generalist",
+          "value": "Market Access Generalist"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Bagsværd",
+          "value": "Bagsværd"
+        }
+      },
+      {
+        "jobId": "349903.en_GB",
+        "jobTitle": "Business Partner, Enterprise Cyber Risk",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Ballerup",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Digital \u0026 IT",
+          "value": "Digital \u0026 IT"
+        },
+        "jobSubCategory": {
+          "label": "Cyber Security",
+          "value": "Cyber Security"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Ballerup",
+          "value": "Ballerup"
+        }
+      },
+      {
+        "jobId": "350056.en_GB",
+        "jobTitle": "IT Compliance Investigator",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Ballerup",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Digital \u0026 IT",
+          "value": "Digital \u0026 IT"
+        },
+        "jobSubCategory": {
+          "label": "IT Validation \u0026 Compliance",
+          "value": "IT Validation \u0026 Compliance"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Ballerup",
+          "value": "Ballerup"
+        }
+      },
+      {
+        "jobId": "349426.en_GB",
+        "jobTitle": "Senior Stability Scientist / Synthetic Manufacturing Platforms",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Høje-Taastrup",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Manufacturing",
+          "value": "Manufacturing"
+        },
+        "jobSubCategory": {
+          "label": "Manufacturing Development",
+          "value": "Manufacturing Development"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Høje-Taastrup",
+          "value": "Høje-Taastrup"
+        }
+      },
+      {
+        "jobId": "349425.en_GB",
+        "jobTitle": "Forskningssygeplejerske - CLINiC Operations",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Gentofte",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Business Support \u0026 Administration",
+          "value": "Business Support \u0026 Administration"
+        },
+        "jobSubCategory": {
+          "label": "General Administration",
+          "value": "General Administration"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Gentofte",
+          "value": "Gentofte"
+        }
+      },
+      {
+        "jobId": "349421.en_GB",
+        "jobTitle": "Farmakonom",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Gentofte",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Clinical Development",
+          "value": "Clinical Development"
+        },
+        "jobSubCategory": {
+          "label": "Trial Management",
+          "value": "Trial Management"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Gentofte",
+          "value": "Gentofte"
+        }
+      },
+      {
+        "jobId": "349312.en_GB",
+        "jobTitle": "Associate Project Director, API MSAT Project Office",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Kalundborg",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Manufacturing",
+          "value": "Manufacturing"
+        },
+        "jobSubCategory": {
+          "label": "Manufacturing Development",
+          "value": "Manufacturing Development"
+        },
+        "jobState": {
+          "label": "Region Zealand",
+          "value": "Region Zealand"
+        },
+        "jobCity": {
+          "label": "Kalundborg",
+          "value": "Kalundborg"
+        }
+      },
+      {
+        "jobId": "350057.en_GB",
+        "jobTitle": "Assoc Director, Sanctions \u0026 Assurance - Enterprise IT",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Ballerup",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Digital \u0026 IT",
+          "value": "Digital \u0026 IT"
+        },
+        "jobSubCategory": {
+          "label": "General Digital \u0026 IT Leadership",
+          "value": "General Digital \u0026 IT Leadership"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Ballerup",
+          "value": "Ballerup"
+        }
+      },
+      {
+        "jobId": "348831.en_GB",
+        "jobTitle": "Laboratory Technician",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Hillerød",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Engineering \u0026 Technical",
+          "value": "Engineering \u0026 Technical"
+        },
+        "jobSubCategory": {
+          "label": "Test \u0026 Validation Engineering",
+          "value": "Test \u0026 Validation Engineering"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Hillerød",
+          "value": "Hillerød"
+        }
+      },
+      {
+        "jobId": "350278.en_GB",
+        "jobTitle": "Project Manager - Corporate Brand Team",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Bagsværd",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Corporate Affairs",
+          "value": "Corporate Affairs"
+        },
+        "jobSubCategory": {
+          "label": "Communications",
+          "value": "Communications"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Bagsværd",
+          "value": "Bagsværd"
+        }
+      },
+      {
+        "jobId": "350428.en_GB",
+        "jobTitle": "Sr Director, Clinical Execution Optimisation",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Søborg",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Clinical Development",
+          "value": "Clinical Development"
+        },
+        "jobSubCategory": {
+          "label": "General Clinical Development Leadership",
+          "value": "General Clinical Development Leadership"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Søborg",
+          "value": "Søborg"
+        }
+      },
+      {
+        "jobId": "345635.en_GB",
+        "jobTitle": "Senior Project Manager, Secondary Packaging Design",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Hillerød",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Project Management \u0026 Agile",
+          "value": "Project Management \u0026 Agile"
+        },
+        "jobSubCategory": {
+          "label": "General Project Management",
+          "value": "General Project Management"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Hillerød",
+          "value": "Hillerød"
+        }
+      },
+      {
+        "jobId": "347791.en_GB",
+        "jobTitle": "Automation Engineer",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Gentofte",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Digital \u0026 IT",
+          "value": "Digital \u0026 IT"
+        },
+        "jobSubCategory": {
+          "label": "Automation Engineering",
+          "value": "Automation Engineering"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Gentofte",
+          "value": "Gentofte"
+        }
+      },
+      {
+        "jobId": "347997.en_GB",
+        "jobTitle": "Laboratory Technician",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Høje-Taastrup",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Manufacturing",
+          "value": "Manufacturing"
+        },
+        "jobSubCategory": {
+          "label": "Manufacturing Development",
+          "value": "Manufacturing Development"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Høje-Taastrup",
+          "value": "Høje-Taastrup"
+        }
+      },
+      {
+        "jobId": "348293.en_GB",
+        "jobTitle": "Production Accounting",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Hillerød",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Finance",
+          "value": "Finance"
+        },
+        "jobSubCategory": {
+          "label": "Financial Planning \u0026 Analysis",
+          "value": "Financial Planning \u0026 Analysis"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Hillerød",
+          "value": "Hillerød"
+        }
+      },
+      {
+        "jobId": "347366.en_GB",
+        "jobTitle": "Advanced Mechanical Engineering Professional",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Kalundborg",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Engineering \u0026 Technical",
+          "value": "Engineering \u0026 Technical"
+        },
+        "jobSubCategory": {
+          "label": "Process Engineering",
+          "value": "Process Engineering"
+        },
+        "jobState": {
+          "label": "Region Zealand",
+          "value": "Region Zealand"
+        },
+        "jobCity": {
+          "label": "Kalundborg",
+          "value": "Kalundborg"
+        }
+      },
+      {
+        "jobId": "349789.en_GB",
+        "jobTitle": "Laboratory Technicians for CMC Analytical Development",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Måløv",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Research",
+          "value": "Research"
+        },
+        "jobSubCategory": {
+          "label": "Drug Screening, A\u0026C",
+          "value": "Drug Screening, A\u0026C"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Måløv",
+          "value": "Måløv"
+        }
+      },
+      {
+        "jobId": "347577.en_GB",
+        "jobTitle": "Adv AI \u0026 ML Professional",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Kalundborg",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Data \u0026 AI",
+          "value": "Data \u0026 AI"
+        },
+        "jobSubCategory": {
+          "label": "AI \u0026 ML",
+          "value": "AI \u0026 ML"
+        },
+        "jobState": {
+          "label": "Region Zealand",
+          "value": "Region Zealand"
+        },
+        "jobCity": {
+          "label": "Kalundborg",
+          "value": "Kalundborg"
+        }
+      },
+      {
+        "jobId": "349702.en_GB",
+        "jobTitle": "Senior Corporate Counsel - EIT Legal",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Bagsværd",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Legal, Compliance \u0026 Audit",
+          "value": "Legal, Compliance \u0026 Audit"
+        },
+        "jobSubCategory": {
+          "label": "Legal Counsel",
+          "value": "Legal Counsel"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Bagsværd",
+          "value": "Bagsværd"
+        }
+      },
+      {
+        "jobId": "349692.en_GB",
+        "jobTitle": "Driftoperatør på prøvehold i Kalundborg",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Kalundborg",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Manufacturing",
+          "value": "Manufacturing"
+        },
+        "jobSubCategory": {
+          "label": "API Manufacturing",
+          "value": "API Manufacturing"
+        },
+        "jobState": {
+          "label": "Region Zealand",
+          "value": "Region Zealand"
+        },
+        "jobCity": {
+          "label": "Kalundborg",
+          "value": "Kalundborg"
+        }
+      },
+      {
+        "jobId": "349620.en_GB",
+        "jobTitle": "Source-to-Pay Process Governance Professional",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Bagsværd",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Engineering \u0026 Technical",
+          "value": "Engineering \u0026 Technical"
+        },
+        "jobSubCategory": {
+          "label": "Process Engineering",
+          "value": "Process Engineering"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Bagsværd",
+          "value": "Bagsværd"
+        }
+      },
+      {
+        "jobId": "347794.en_GB",
+        "jobTitle": "Driftoperatør på prøvehold, vikar",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Kalundborg",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Manufacturing",
+          "value": "Manufacturing"
+        },
+        "jobSubCategory": {
+          "label": "API Manufacturing",
+          "value": "API Manufacturing"
+        },
+        "jobState": {
+          "label": "Region Zealand",
+          "value": "Region Zealand"
+        },
+        "jobCity": {
+          "label": "Kalundborg",
+          "value": "Kalundborg"
+        }
+      },
+      {
+        "jobId": "348866.en_GB",
+        "jobTitle": "Operatør",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Kalundborg",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Manufacturing",
+          "value": "Manufacturing"
+        },
+        "jobSubCategory": {
+          "label": "API Manufacturing",
+          "value": "API Manufacturing"
+        },
+        "jobState": {
+          "label": "Region Zealand",
+          "value": "Region Zealand"
+        },
+        "jobCity": {
+          "label": "Kalundborg",
+          "value": "Kalundborg"
+        }
+      },
+      {
+        "jobId": "348229.en_GB",
+        "jobTitle": "Visual Inspection Operator",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Hillerød",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Manufacturing",
+          "value": "Manufacturing"
+        },
+        "jobSubCategory": {
+          "label": "Visual Inspection",
+          "value": "Visual Inspection"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Hillerød",
+          "value": "Hillerød"
+        }
+      },
+      {
+        "jobId": "348404.en_GB",
+        "jobTitle": "Compliance Counsel",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Høje-Taastrup",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Legal, Compliance \u0026 Audit",
+          "value": "Legal, Compliance \u0026 Audit"
+        },
+        "jobSubCategory": {
+          "label": "Compliance \u0026 Ethics",
+          "value": "Compliance \u0026 Ethics"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Høje-Taastrup",
+          "value": "Høje-Taastrup"
+        }
+      },
+      {
+        "jobId": "348523.en_GB",
+        "jobTitle": "Senior Manager, Finance \u0026 Procurement",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Kirke Værløse",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Finance",
+          "value": "Finance"
+        },
+        "jobSubCategory": {
+          "label": "General Finance Leadership",
+          "value": "General Finance Leadership"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Kirke Værløse",
+          "value": "Kirke Værløse"
+        }
+      },
+      {
+        "jobId": "348593.en_GB",
+        "jobTitle": "Senior Utilities Professional i Hillerød",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Hillerød",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Engineering \u0026 Technical",
+          "value": "Engineering \u0026 Technical"
+        },
+        "jobSubCategory": {
+          "label": "Utilities",
+          "value": "Utilities"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Hillerød",
+          "value": "Hillerød"
+        }
+      },
+      {
+        "jobId": "348701.en_GB",
+        "jobTitle": "Adv API Manufacturing Professional",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Hillerød",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Manufacturing",
+          "value": "Manufacturing"
+        },
+        "jobSubCategory": {
+          "label": "API Manufacturing",
+          "value": "API Manufacturing"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Hillerød",
+          "value": "Hillerød"
+        }
+      },
+      {
+        "jobId": "348109.en_GB",
+        "jobTitle": "IT/OT Supporter",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Kalundborg",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Digital \u0026 IT",
+          "value": "Digital \u0026 IT"
+        },
+        "jobSubCategory": {
+          "label": "IT User Support",
+          "value": "IT User Support"
+        },
+        "jobState": {
+          "label": "Region Zealand",
+          "value": "Region Zealand"
+        },
+        "jobCity": {
+          "label": "Kalundborg",
+          "value": "Kalundborg"
+        }
+      },
+      {
+        "jobId": "347475.en_GB",
+        "jobTitle": "IT Solution Manager",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Måløv",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Digital \u0026 IT",
+          "value": "Digital \u0026 IT"
+        },
+        "jobSubCategory": {
+          "label": "IT System Management",
+          "value": "IT System Management"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Måløv",
+          "value": "Måløv"
+        }
+      },
+      {
+        "jobId": "348600.en_GB",
+        "jobTitle": "Safety Surveillance Principal Specialist",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Søborg",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Reg Affairs \u0026 Safety Pharmacovigilance",
+          "value": "Reg Affairs \u0026 Safety Pharmacovigilance"
+        },
+        "jobSubCategory": {
+          "label": "",
+          "value": ""
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Søborg",
+          "value": "Søborg"
+        }
+      },
+      {
+        "jobId": "348535.en_GB",
+        "jobTitle": "P\u0026O Student Assistant",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Ørestad",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Education",
+          "value": "Education"
+        },
+        "jobSubCategory": {
+          "label": "Students \u0026 Interns",
+          "value": "Students \u0026 Interns"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Ørestad",
+          "value": "Ørestad"
+        }
+      },
+      {
+        "jobId": "347745.en_GB",
+        "jobTitle": "Investment Cost Lead",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Gentofte",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Finance",
+          "value": "Finance"
+        },
+        "jobSubCategory": {
+          "label": "Financial Planning \u0026 Analysis",
+          "value": "Financial Planning \u0026 Analysis"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Gentofte",
+          "value": "Gentofte"
+        }
+      },
+      {
+        "jobId": "348557.en_GB",
+        "jobTitle": "Sr Procurement Strategy Partner",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Høje-Taastrup",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Procurement",
+          "value": "Procurement"
+        },
+        "jobSubCategory": {
+          "label": "Sourcing",
+          "value": "Sourcing"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Høje-Taastrup",
+          "value": "Høje-Taastrup"
+        }
+      },
+      {
+        "jobId": "349403.en_GB",
+        "jobTitle": "QA Specialist for API QA MSAT, Taastrup, Denmark",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Høje-Taastrup",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Quality",
+          "value": "Quality"
+        },
+        "jobSubCategory": {
+          "label": "Quality Assurance",
+          "value": "Quality Assurance"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Høje-Taastrup",
+          "value": "Høje-Taastrup"
+        }
+      },
+      {
+        "jobId": "349507.en_GB",
+        "jobTitle": "Advanced Test Engineer",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Hillerød",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Engineering \u0026 Technical",
+          "value": "Engineering \u0026 Technical"
+        },
+        "jobSubCategory": {
+          "label": "Test \u0026 Validation Engineering",
+          "value": "Test \u0026 Validation Engineering"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Hillerød",
+          "value": "Hillerød"
+        }
+      },
+      {
+        "jobId": "348156.en_GB",
+        "jobTitle": "Health and safety supporter til M3 i Kalundborg",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Kalundborg",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Project Management \u0026 Agile",
+          "value": "Project Management \u0026 Agile"
+        },
+        "jobSubCategory": {
+          "label": "Manufacturing Project Management",
+          "value": "Manufacturing Project Management"
+        },
+        "jobState": {
+          "label": "Region Zealand",
+          "value": "Region Zealand"
+        },
+        "jobCity": {
+          "label": "Kalundborg",
+          "value": "Kalundborg"
+        }
+      },
+      {
+        "jobId": "350181.en_GB",
+        "jobTitle": "Director, Head of RQC Business Development",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Søborg",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Reg Affairs \u0026 Safety Pharmacovigilance",
+          "value": "Reg Affairs \u0026 Safety Pharmacovigilance"
+        },
+        "jobSubCategory": {
+          "label": "Regulatory Affairs",
+          "value": "Regulatory Affairs"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Søborg",
+          "value": "Søborg"
+        }
+      },
+      {
+        "jobId": "348538.en_GB",
+        "jobTitle": "Adv Maintenance \u0026 Repair Professional",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Hillerød",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Engineering \u0026 Technical",
+          "value": "Engineering \u0026 Technical"
+        },
+        "jobSubCategory": {
+          "label": "Maintenance \u0026 Repair",
+          "value": "Maintenance \u0026 Repair"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Hillerød",
+          "value": "Hillerød"
+        }
+      },
+      {
+        "jobId": "347813.en_GB",
+        "jobTitle": "Training Coordinator / Editor",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Kalundborg",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Business Support \u0026 Administration",
+          "value": "Business Support \u0026 Administration"
+        },
+        "jobSubCategory": {
+          "label": "General Administration",
+          "value": "General Administration"
+        },
+        "jobState": {
+          "label": "Region Zealand",
+          "value": "Region Zealand"
+        },
+        "jobCity": {
+          "label": "Kalundborg",
+          "value": "Kalundborg"
+        }
+      },
+      {
+        "jobId": "349855.en_GB",
+        "jobTitle": "Global BMS01 Business Analyst",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Høje-Taastrup",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Digital \u0026 IT",
+          "value": "Digital \u0026 IT"
+        },
+        "jobSubCategory": {
+          "label": "Software \u0026 Electronic Engineering",
+          "value": "Software \u0026 Electronic Engineering"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Høje-Taastrup",
+          "value": "Høje-Taastrup"
+        }
+      },
+      {
+        "jobId": "347824.en_GB",
+        "jobTitle": "Senior Manager - Utility \u0026 EHS",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Kalundborg",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Manufacturing",
+          "value": "Manufacturing"
+        },
+        "jobSubCategory": {
+          "label": "API Manufacturing",
+          "value": "API Manufacturing"
+        },
+        "jobState": {
+          "label": "Region Zealand",
+          "value": "Region Zealand"
+        },
+        "jobCity": {
+          "label": "Kalundborg",
+          "value": "Kalundborg"
+        }
+      },
+      {
+        "jobId": "348816.en_GB",
+        "jobTitle": "Regulatory Professional",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Søborg",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Reg Affairs \u0026 Safety Pharmacovigilance",
+          "value": "Reg Affairs \u0026 Safety Pharmacovigilance"
+        },
+        "jobSubCategory": {
+          "label": "Regulatory Affairs",
+          "value": "Regulatory Affairs"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Søborg",
+          "value": "Søborg"
+        }
+      },
+      {
+        "jobId": "348210.en_GB",
+        "jobTitle": "Senior Manager, Technical Support",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Kalundborg",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Manufacturing",
+          "value": "Manufacturing"
+        },
+        "jobSubCategory": {
+          "label": "API Manufacturing",
+          "value": "API Manufacturing"
+        },
+        "jobState": {
+          "label": "Region Zealand",
+          "value": "Region Zealand"
+        },
+        "jobCity": {
+          "label": "Kalundborg",
+          "value": "Kalundborg"
+        }
+      },
+      {
+        "jobId": "348296.en_GB",
+        "jobTitle": "Senior Environmental Monitoring Process Scientist",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Kalundborg",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Manufacturing",
+          "value": "Manufacturing"
+        },
+        "jobSubCategory": {
+          "label": "API Manufacturing",
+          "value": "API Manufacturing"
+        },
+        "jobState": {
+          "label": "Region Zealand",
+          "value": "Region Zealand"
+        },
+        "jobCity": {
+          "label": "Kalundborg",
+          "value": "Kalundborg"
+        }
+      },
+      {
+        "jobId": "350027.en_GB",
+        "jobTitle": "Global Media Lead - Maternity Cover",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Bagsværd",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Business Support \u0026 Administration",
+          "value": "Business Support \u0026 Administration"
+        },
+        "jobSubCategory": {
+          "label": "Executive \u0026 Business Support",
+          "value": "Executive \u0026 Business Support"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Bagsværd",
+          "value": "Bagsværd"
+        }
+      },
+      {
+        "jobId": "349874.en_GB",
+        "jobTitle": "Associate Regional Consumer Engagement Director",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Ørestad",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Commercial Marketing",
+          "value": "Commercial Marketing"
+        },
+        "jobSubCategory": {
+          "label": "Consumer Marketing",
+          "value": "Consumer Marketing"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Ørestad",
+          "value": "Ørestad"
+        }
+      },
+      {
+        "jobId": "347495.en_GB",
+        "jobTitle": "Senior Manager, QC DK Microbiology \u0026 Stability QA, Bagsværd \u0026 Kalundborg",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Kalundborg",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Quality",
+          "value": "Quality"
+        },
+        "jobSubCategory": {
+          "label": "Quality Assurance",
+          "value": "Quality Assurance"
+        },
+        "jobState": {
+          "label": "Region Zealand",
+          "value": "Region Zealand"
+        },
+        "jobCity": {
+          "label": "Kalundborg",
+          "value": "Kalundborg"
+        }
+      },
+      {
+        "jobId": "349653.en_GB",
+        "jobTitle": "Senior Project Manager, QMS Improvements \u0026 Strategy",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Ballerup",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Project Management \u0026 Agile",
+          "value": "Project Management \u0026 Agile"
+        },
+        "jobSubCategory": {
+          "label": "General Project Management",
+          "value": "General Project Management"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Ballerup",
+          "value": "Ballerup"
+        }
+      },
+      {
+        "jobId": "349651.en_GB",
+        "jobTitle": "Senior Change Manager",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Bagsværd",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Project Management \u0026 Agile",
+          "value": "Project Management \u0026 Agile"
+        },
+        "jobSubCategory": {
+          "label": "General Project Management",
+          "value": "General Project Management"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Bagsværd",
+          "value": "Bagsværd"
+        }
+      },
+      {
+        "jobId": "349585.en_GB",
+        "jobTitle": "Global Trial Lead",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Søborg",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Clinical Development",
+          "value": "Clinical Development"
+        },
+        "jobSubCategory": {
+          "label": "Trial Management",
+          "value": "Trial Management"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Søborg",
+          "value": "Søborg"
+        }
+      },
+      {
+        "jobId": "349419.en_GB",
+        "jobTitle": "Director, Global Start-Up, Global Trial Management",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Søborg",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Clinical Development",
+          "value": "Clinical Development"
+        },
+        "jobSubCategory": {
+          "label": "Trial Management",
+          "value": "Trial Management"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Søborg",
+          "value": "Søborg"
+        }
+      },
+      {
+        "jobId": "349600.en_GB",
+        "jobTitle": "Director, Citizen AI Experience",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Ballerup",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Data \u0026 AI",
+          "value": "Data \u0026 AI"
+        },
+        "jobSubCategory": {
+          "label": "AI \u0026 ML",
+          "value": "AI \u0026 ML"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Ballerup",
+          "value": "Ballerup"
+        }
+      },
+      {
+        "jobId": "349447.en_GB",
+        "jobTitle": "Data Privacy Consultant",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Bagsværd",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Legal, Compliance \u0026 Audit",
+          "value": "Legal, Compliance \u0026 Audit"
+        },
+        "jobSubCategory": {
+          "label": "Compliance \u0026 Ethics",
+          "value": "Compliance \u0026 Ethics"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Bagsværd",
+          "value": "Bagsværd"
+        }
+      },
+      {
+        "jobId": "348017.en_GB",
+        "jobTitle": "Kalibreringstekniker til Kalundborg",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Kalundborg",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Engineering \u0026 Technical",
+          "value": "Engineering \u0026 Technical"
+        },
+        "jobSubCategory": {
+          "label": "Metrology",
+          "value": "Metrology"
+        },
+        "jobState": {
+          "label": "Region Zealand",
+          "value": "Region Zealand"
+        },
+        "jobCity": {
+          "label": "Kalundborg",
+          "value": "Kalundborg"
+        }
+      },
+      {
+        "jobId": "347792.en_GB",
+        "jobTitle": "H\u0026S Supporter",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Kalundborg",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Manufacturing",
+          "value": "Manufacturing"
+        },
+        "jobSubCategory": {
+          "label": "API Manufacturing",
+          "value": "API Manufacturing"
+        },
+        "jobState": {
+          "label": "Region Zealand",
+          "value": "Region Zealand"
+        },
+        "jobCity": {
+          "label": "Kalundborg",
+          "value": "Kalundborg"
+        }
+      },
+      {
+        "jobId": "349334.en_GB",
+        "jobTitle": "Senior Platform Engineer, Ballerup, Denmark",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Ballerup",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Digital \u0026 IT",
+          "value": "Digital \u0026 IT"
+        },
+        "jobSubCategory": {
+          "label": "Software \u0026 Electronic Engineering",
+          "value": "Software \u0026 Electronic Engineering"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Ballerup",
+          "value": "Ballerup"
+        }
+      },
+      {
+        "jobId": "349646.en_GB",
+        "jobTitle": "QC Chemist (Maternity Cover)",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Hillerød",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Quality",
+          "value": "Quality"
+        },
+        "jobSubCategory": {
+          "label": "Quality Control",
+          "value": "Quality Control"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Hillerød",
+          "value": "Hillerød"
+        }
+      },
+      {
+        "jobId": "349388.en_GB",
+        "jobTitle": "IT Responsible",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Kalundborg",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Digital \u0026 IT",
+          "value": "Digital \u0026 IT"
+        },
+        "jobSubCategory": {
+          "label": "IT System Management",
+          "value": "IT System Management"
+        },
+        "jobState": {
+          "label": "Region Zealand",
+          "value": "Region Zealand"
+        },
+        "jobCity": {
+          "label": "Kalundborg",
+          "value": "Kalundborg"
+        }
+      },
+      {
+        "jobId": "349728.en_GB",
+        "jobTitle": "Medical Specialists - Diabetes and Obesity",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Søborg",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Clinical Development",
+          "value": "Clinical Development"
+        },
+        "jobSubCategory": {
+          "label": "Medical Development",
+          "value": "Medical Development"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Søborg",
+          "value": "Søborg"
+        }
+      },
+      {
+        "jobId": "349552.en_GB",
+        "jobTitle": "Director, Executive Assistant to Global Research",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Måløv",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Business Support \u0026 Administration",
+          "value": "Business Support \u0026 Administration"
+        },
+        "jobSubCategory": {
+          "label": "Executive \u0026 Business Support",
+          "value": "Executive \u0026 Business Support"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Måløv",
+          "value": "Måløv"
+        }
+      },
+      {
+        "jobId": "349395.en_GB",
+        "jobTitle": "Director, Safety Surveillance Development - Rare Disease",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Søborg",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Reg Affairs \u0026 Safety Pharmacovigilance",
+          "value": "Reg Affairs \u0026 Safety Pharmacovigilance"
+        },
+        "jobSubCategory": {
+          "label": "",
+          "value": ""
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Søborg",
+          "value": "Søborg"
+        }
+      },
+      {
+        "jobId": "349796.en_GB",
+        "jobTitle": "Lead Data Platform Engineer",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Ballerup",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Digital \u0026 IT",
+          "value": "Digital \u0026 IT"
+        },
+        "jobSubCategory": {
+          "label": "Software \u0026 Electronic Engineering",
+          "value": "Software \u0026 Electronic Engineering"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Ballerup",
+          "value": "Ballerup"
+        }
+      },
+      {
+        "jobId": "347150.en_GB",
+        "jobTitle": "Ventilationstekniker til service og vedligehold i ny fabrik",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Kalundborg",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Engineering \u0026 Technical",
+          "value": "Engineering \u0026 Technical"
+        },
+        "jobSubCategory": {
+          "label": "Material Engineering",
+          "value": "Material Engineering"
+        },
+        "jobState": {
+          "label": "Region Zealand",
+          "value": "Region Zealand"
+        },
+        "jobCity": {
+          "label": "Kalundborg",
+          "value": "Kalundborg"
+        }
+      },
+      {
+        "jobId": "347151.en_GB",
+        "jobTitle": "Smed/Reparatør til ny fabrik",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Kalundborg",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Engineering \u0026 Technical",
+          "value": "Engineering \u0026 Technical"
+        },
+        "jobSubCategory": {
+          "label": "Material Engineering",
+          "value": "Material Engineering"
+        },
+        "jobState": {
+          "label": "Region Zealand",
+          "value": "Region Zealand"
+        },
+        "jobCity": {
+          "label": "Kalundborg",
+          "value": "Kalundborg"
+        }
+      },
+      {
+        "jobId": "347413.en_GB",
+        "jobTitle": "PLC System Engineer with a Quality Mindset",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Kalundborg",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Digital \u0026 IT",
+          "value": "Digital \u0026 IT"
+        },
+        "jobSubCategory": {
+          "label": "IT/OT Operation \u0026 Infrastructure",
+          "value": "IT/OT Operation \u0026 Infrastructure"
+        },
+        "jobState": {
+          "label": "Region Zealand",
+          "value": "Region Zealand"
+        },
+        "jobCity": {
+          "label": "Kalundborg",
+          "value": "Kalundborg"
+        }
+      },
+      {
+        "jobId": "347490.en_GB",
+        "jobTitle": "Warehouse Operations Professional",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Hillerød",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Supply Chain",
+          "value": "Supply Chain"
+        },
+        "jobSubCategory": {
+          "label": "",
+          "value": ""
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Hillerød",
+          "value": "Hillerød"
+        }
+      },
+      {
+        "jobId": "349252.en_GB",
+        "jobTitle": "Health \u0026 Safety Partner for CMC Clinical Supplies",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Måløv",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Human Resource Management",
+          "value": "Human Resource Management"
+        },
+        "jobSubCategory": {
+          "label": "Health \u0026 Safety",
+          "value": "Health \u0026 Safety"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Måløv",
+          "value": "Måløv"
+        }
+      },
+      {
+        "jobId": "349784.en_GB",
+        "jobTitle": "Senior PKI Architect",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Ballerup",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Digital \u0026 IT",
+          "value": "Digital \u0026 IT"
+        },
+        "jobSubCategory": {
+          "label": "IT/OT Operation \u0026 Infrastructure",
+          "value": "IT/OT Operation \u0026 Infrastructure"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Ballerup",
+          "value": "Ballerup"
+        }
+      },
+      {
+        "jobId": "347699.en_GB",
+        "jobTitle": "Student Assistant",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Hillerød",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Education",
+          "value": "Education"
+        },
+        "jobSubCategory": {
+          "label": "Students \u0026 Interns",
+          "value": "Students \u0026 Interns"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Hillerød",
+          "value": "Hillerød"
+        }
+      },
+      {
+        "jobId": "349331.en_GB",
+        "jobTitle": "Finance Compliance Partner",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Gentofte",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Finance",
+          "value": "Finance"
+        },
+        "jobSubCategory": {
+          "label": "Accounting",
+          "value": "Accounting"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Gentofte",
+          "value": "Gentofte"
+        }
+      },
+      {
+        "jobId": "349486.en_GB",
+        "jobTitle": "Safety Surveillance Scientific Director",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Søborg",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Reg Affairs \u0026 Safety Pharmacovigilance",
+          "value": "Reg Affairs \u0026 Safety Pharmacovigilance"
+        },
+        "jobSubCategory": {
+          "label": "",
+          "value": ""
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Søborg",
+          "value": "Søborg"
+        }
+      },
+      {
+        "jobId": "345521.en_GB",
+        "jobTitle": "VP of Infrastructure, Enterprise IT",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Ballerup",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Digital \u0026 IT",
+          "value": "Digital \u0026 IT"
+        },
+        "jobSubCategory": {
+          "label": "IT/OT Operation \u0026 Infrastructure",
+          "value": "IT/OT Operation \u0026 Infrastructure"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Ballerup",
+          "value": "Ballerup"
+        }
+      },
+      {
+        "jobId": "349431.en_GB",
+        "jobTitle": "Student assistant for Protein Research",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Måløv",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Education",
+          "value": "Education"
+        },
+        "jobSubCategory": {
+          "label": "Students \u0026 Interns",
+          "value": "Students \u0026 Interns"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Måløv",
+          "value": "Måløv"
+        }
+      },
+      {
+        "jobId": "348479.en_GB",
+        "jobTitle": "Vendor Manager",
+        "jobLocale": "en_GB",
+        "jobLocationLabel": "Denmark, Ørestad",
+        "jobCountry": {
+          "label": "Denmark",
+          "value": "Denmark"
+        },
+        "jobCategory": {
+          "label": "Clinical Development",
+          "value": "Clinical Development"
+        },
+        "jobSubCategory": {
+          "label": "Trial Management",
+          "value": "Trial Management"
+        },
+        "jobState": {
+          "label": "Capital Region of Denmark",
+          "value": "Capital Region of Denmark"
+        },
+        "jobCity": {
+          "label": "Ørestad",
+          "value": "Ørestad"
+        }
+      }
+    ]
+  },
+  "status": 200,
+  "message": "success"
+}

@@ -12,7 +12,7 @@ from dataclasses import dataclass
 
 from collector.shared.title_norm import _GENDER_SUFFIX_RE
 
-LABELS_VERSION = "labels-v1.0.0"
+LABELS_VERSION = "labels-v1.1.0"
 
 
 @dataclass(frozen=True)
@@ -335,7 +335,7 @@ _TEXT_STUDENT_RE = re.compile(
     re.IGNORECASE,
 )
 _TEXT_GRADUATE_RE = re.compile(
-    r"\b(?:graduate\s+program(?:me)?|nyuddannet)\b",
+    r"\bgraduate\s+program(?:me)?\b",
     re.IGNORECASE,
 )
 
@@ -361,6 +361,10 @@ def detect_level(
         return "graduate"
     if _TITLE_JUNIOR_RE.search(t):
         return "junior"
+    # A3: "Lead" as the first word or last word of a title -> lead (unless senior/junior already matched,
+    # e.g. "Lead Data Engineer", "Lead System Engineer", "Technical Defense Systems Lead").
+    if re.search(r"^\s*lead\b|\blead\s*$", t, re.IGNORECASE):
+        return "lead"
     if _TITLE_SENIOR_RE.search(t):
         return "senior"
     if _TITLE_LEAD_RE.search(t):
@@ -449,7 +453,6 @@ _NON_IT_TITLE_RE = _compile_terms(
         "program manager",
         "contract manager",
         "lean director",
-        "technical lead",
         "teknikker",
         "tekniker",
         "maintenance",
@@ -532,15 +535,17 @@ _TEST_RE = _compile_terms(
     (
         "test engineer",
         "testingeniør",
+        "test development",
         "test automation",
         "testautomatisering",
         "automation tester",
+        "software tester",
+        "tester",
         "test systems",
         "test manager",
         "testmanager",
         "testleder",
         "test lead",
-        "software tester",
         "qa engineer",
         "verification engineer",
         "validation engineer",
@@ -577,6 +582,10 @@ _CYBER_PHYSICAL_RE = _compile_terms(
         "system engineer",
         "systems engineering",
         "system engineering",
+        "system architect",
+        "systems architect",
+        "defense systems",
+        "defence systems",
         "cyber physical",
         "robotics",
         "robotik",
@@ -709,6 +718,20 @@ _OTHER_IT_RE = _compile_terms(
     )
 )
 
+_BUSINESS_SYSTEMS_RE = _compile_terms(
+    (
+        "finance systems",
+        "business systems",
+        "hr systems",
+        "erp systems",
+    )
+)
+_QA_APP_CONTEXT_RE = re.compile(
+    r"(?=.*\b(?:qa|quality\s+assurance)\b)(?=.*\b(?:software|application|applications|app|apps|tester)\b)",
+    re.IGNORECASE,
+)
+_STANDALONE_IT_RE = re.compile(r"\b(?:it|digital\s+it)\b")
+
 _FAMILY_MATCHERS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("embedded", _EMBEDDED_RE),
     ("test", _TEST_RE),
@@ -731,11 +754,19 @@ def detect_role_family(title: str, text: str | None) -> str:
     if not norm_title:
         return "non-IT"
 
+    # A2: Business-systems roles (e.g. "Finance Systems Engineer") -> other IT before cyber-physical.
+    if _BUSINESS_SYSTEMS_RE.search(norm_title):
+        return "other IT"
+
+    # A2: QA / "quality assurance" paired with software/application/app/tester -> test.
+    if _QA_APP_CONTEXT_RE.search(norm_title):
+        return "test"
+
     # Explicit software/QA/IT-systems phrases override generic non-IT exclusions
-    # (e.g. "Finance Systems Engineer" -> other IT, "Software Quality Engineer" -> test).
+    # (e.g. "IT Finance & Analytics Graduate" -> other IT, "Software Quality Engineer" -> test).
     has_explicit_sw_qa = bool(
         re.search(
-            r"\b(?:software|qa\s+automation|test\s+automation|finance\s+systems|business\s+systems|it\s+security|information\s+security)\b",
+            r"\b(?:software|qa\s+automation|test\s+automation|finance\s+systems|business\s+systems|it\s+security|information\s+security|it)\b",
             norm_title,
         )
     )
@@ -745,6 +776,10 @@ def detect_role_family(title: str, text: str | None) -> str:
     for family, pattern in _FAMILY_MATCHERS:
         if pattern.search(norm_title):
             return family
+
+    # A2: Standalone "IT" or "Digital, IT" in title -> other IT if no more specific family matched.
+    if _STANDALONE_IT_RE.search(norm_title):
+        return "other IT"
 
     # Text fallback only when the title itself is generic/ambiguous (never override clear
     # commercial/executive/manufacturing titles from company boilerplate).

@@ -52,6 +52,13 @@ VENDOR_FIELD_MAPS: dict[str, dict[str, str]] = {
         "url_key": "apply_url",
         "date_key": "posted_date",
     },
+    "novonordisk_aem": {
+        "list_key": "data.jobs",
+        "id_key": "jobId",
+        "title_key": "jobTitle",
+        "url_key": "jobId",
+        "date_key": "",
+    },
 }
 
 
@@ -332,6 +339,48 @@ def _parse_jibe(data: dict[str, Any]) -> tuple[int, list[NormalizedPosting]]:
     return len(jobs), postings
 
 
+def _parse_novonordisk_aem(data: dict[str, Any]) -> tuple[int, list[NormalizedPosting]]:
+    inner = data.get("data")
+    if not isinstance(inner, dict) or not isinstance(inner.get("jobs"), list):
+        raise FormatChangeError("Missing 'data.jobs' list in novonordisk_aem")
+    jobs = inner["jobs"]
+    total = int(inner.get("totalMatches") or len(jobs))
+    postings: list[NormalizedPosting] = []
+    for job in jobs:
+        if not isinstance(job, dict):
+            raise FormatChangeError("Non-object item in novonordisk_aem 'data.jobs'")
+        _require_keys(job, ("jobId", "jobTitle"), "novonordisk_aem")
+        country_obj = job.get("jobCountry") or {}
+        country_val = (
+            country_obj.get("value") or country_obj.get("label")
+            if isinstance(country_obj, dict)
+            else str(country_obj)
+        )
+        if not is_denmark_country(country_val):
+            continue
+        job_id = str(job["jobId"]).strip()
+        city_obj = job.get("jobCity") or {}
+        city = (
+            str(city_obj.get("value") or city_obj.get("label") or "").strip()
+            if isinstance(city_obj, dict)
+            else ""
+        )
+        postings.append(
+            NormalizedPosting(
+                source_job_id=job_id,
+                title=html.unescape(str(job["jobTitle"]).strip()),
+                url=f"https://www.novonordisk.com/careers/find-a-job/job-ad.{job_id}.html",
+                city=city,
+                country="Denmark",
+                published_date=None,
+                work_mode="no text",
+                work_mode_source=None,
+                text=None,
+            )
+        )
+    return total, postings
+
+
 def parse_json_api(
     json_bytes: bytes, company: CompanyConfig
 ) -> tuple[int, list[NormalizedPosting]]:
@@ -343,6 +392,8 @@ def parse_json_api(
         return _parse_ashby(data)
     if company.vendor == "jibe":
         return _parse_jibe(data)
+    if company.vendor == "novonordisk_aem":
+        return _parse_novonordisk_aem(data)
     if company.vendor == "smartrecruiters":
         total, items = _parse_smartrecruiters_list(data, company.source["url"])
         postings = [
