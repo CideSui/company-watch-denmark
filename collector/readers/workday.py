@@ -11,9 +11,13 @@ from typing import Any
 from collector.readers.base import FormatChangeError, NormalizedPosting, ReadResult
 from collector.readers.common import (
     clean_ad_text,
+    extract_apply_deadline,
+    extract_employment_type,
     infer_work_mode_from_text,
     is_denmark_country,
+    is_foreign_based_in_title,
     lookup_danish_city,
+    sanitize_source_extra,
 )
 from collector.shared.config import CompanyConfig
 from collector.shared.http import PoliteFetcher
@@ -139,6 +143,13 @@ def parse_workday_list(
                 "locations_text": str(loc_text).strip() if loc_text else "",
                 "is_denmark": is_dk,
                 "needs_location_detail": needs_loc_detail,
+                "source_extra": sanitize_source_extra(
+                    {
+                        "bulletFields": bullets,
+                        "locationsText": loc_text,
+                        "postedOn": raw.get("postedOn"),
+                    }
+                ),
             }
         )
 
@@ -198,7 +209,35 @@ def parse_workday_detail(json_bytes: bytes) -> dict[str, Any]:
         "text": text,
         "work_mode": work_mode,
         "work_mode_source": work_mode_source,
+        "source_extra": sanitize_source_extra(
+            {
+                "timeType": info.get("timeType"),
+                "jobReqId": info.get("jobReqId"),
+                "location": info.get("location"),
+                "additionalLocations": info.get("additionalLocations"),
+                "startDate": info.get("startDate"),
+            }
+        ),
+        "time_type": str(info.get("timeType") or "").strip() or None,
     }
+
+
+def _find_facet_count_by_id(facets: list[dict[str, Any]], target_id: str) -> int | None:
+    """Return the facet's reported count for target_id if present in facets."""
+    for facet in facets:
+        if not isinstance(facet, dict):
+            continue
+        for val in facet.get("values") or []:
+            if not isinstance(val, dict):
+                continue
+            if str(val.get("id") or "") == target_id and val.get("count") is not None:
+                return int(val["count"])
+            nested = val.get("values") or []
+            if nested:
+                found = _find_facet_count_by_id([{"values": nested}], target_id)
+                if found is not None:
+                    return found
+    return None
 
 
 def _find_facet_ids(
@@ -301,10 +340,13 @@ def read(
         applied_facets: dict[str, list[str]] = {}
         search_text = ""
 
+        expected_dk_facet_id: str | None = None
         if isinstance(configured_filter, dict):
             applied_facets, search_text = _resolve_configured_filter(configured_filter, [])
-            if any("49ab063f422741e2aef271de00efeac8" in v for v in applied_facets.values()):
-                site_used_dk_facet = True
+            for vals in applied_facets.values():
+                if "49ab063f422741e2aef271de00efeac8" in vals:
+                    site_used_dk_facet = True
+                    expected_dk_facet_id = "49ab063f422741e2aef271de00efeac8"
 
         res0 = fetcher.post(
             list_url,
@@ -399,9 +441,26 @@ def read(
                     total_requests += 1
                     total_bytes += len(res_dk.body or b"")
                     if res_dk.status == "ok" and res_dk.body is not None:
-                        site_total, _, page_items = parse_workday_list(
+                        site_total, facets, page_items = parse_workday_list(
                             res_dk.body, host=host, site=site, require_total=True
                         )
+                        expected_dk_facet_id = ids[0] if ids else None
+
+        # A3 safety check: if a Denmark facet is active and total > facet's own count,
+        # the server ignored the filter — fail loudly as error and collect nothing.
+        if site_used_dk_facet and expected_dk_facet_id and not getattr(fetcher, "skip_facet_total_check", False):
+            facet_dk_count = _find_facet_count_by_id(facets, expected_dk_facet_id)
+            if facet_dk_count is not None and site_total > facet_dk_count:
+                return ReadResult(
+                    status="error",
+                    requests=total_requests,
+                    bytes=total_bytes,
+                    seconds=time.monotonic() - started,
+                    http_status=first_status,
+                    error=f"format_change: Denmark facet ignored (total={site_total} > facet_count={facet_dk_count})",
+                    primary_raw_body=first_raw_body,
+                    primary_raw_ext="json",
+                )
 
         raw_total += site_total
         site_items = list(page_items)
@@ -445,6 +504,12 @@ def read(
             if ext_path in seen_paths:
                 continue
             seen_paths.add(ext_path)
+
+            if is_foreign_based_in_title(item["title"]):
+                warnings.append(
+                    f"{company.id}: dropped foreign 'based in' title {item['title']!r}"
+                )
+                continue
 
             loc_txt = item["locations_text"]
             dk_by_filter = bool(configured_filter and "bronshoj" in str(configured_filter).lower())
@@ -509,6 +574,8 @@ def read(
 
         should_fetch_detail = (wants_text or verify_dk) and (job_id in fetch_ids)
 
+        extra_payload = dict(item.get("source_extra") or {})
+        time_type: str | None = None
         if should_fetch_detail:
             detail_url = f"https://{host}/wday/cxs/{tenant}/{site}{item['external_path']}"
             d_res = fetcher.get(detail_url, headers={"Accept": "application/json"})
@@ -530,6 +597,9 @@ def read(
                             )
                     if detail["city"] and not city:
                         city = detail["city"]
+                    if detail.get("source_extra"):
+                        extra_payload.update(detail["source_extra"])
+                    time_type = detail.get("time_type")
                     if wants_text:
                         text = detail["text"]
                         work_mode = detail["work_mode"]
@@ -572,6 +642,9 @@ def read(
                 text=text,
                 external_path=item["external_path"],
                 text_pending=text_pending,
+                source_extra=sanitize_source_extra(extra_payload),
+                apply_deadline=extract_apply_deadline(text),
+                employment_type=extract_employment_type(item["title"], text, feed_value=time_type),
             )
         )
 

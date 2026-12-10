@@ -8,7 +8,14 @@ import time
 import xml.etree.ElementTree as ET
 
 from collector.readers.base import FormatChangeError, NormalizedPosting, ReadResult
-from collector.readers.common import clean_ad_text, infer_work_mode_from_text, is_denmark_country
+from collector.readers.common import (
+    clean_ad_text,
+    extract_apply_deadline,
+    extract_employment_type,
+    infer_work_mode_from_text,
+    is_denmark_country,
+    sanitize_source_extra,
+)
 from collector.shared.config import CompanyConfig
 from collector.shared.http import PoliteFetcher
 
@@ -133,6 +140,15 @@ def parse_sap_xml(xml_bytes: bytes, company: CompanyConfig) -> tuple[int, list[N
 
         text = clean_ad_text("".join(desc_el.itertext()))
         work_mode, work_mode_source = infer_work_mode_from_text(text)
+        filters_extra: dict[str, str] = {}
+        for child in job_el:
+            if child.tag.startswith("filter"):
+                lbl_el = child.find("label")
+                lbl = "".join(lbl_el.itertext()).strip() if lbl_el is not None else child.tag
+                val = _read_filter_value(child)
+                if lbl and val:
+                    filters_extra[lbl] = val
+        emp_feed = filters_extra.get("Part Time / Full Time") or filters_extra.get("Employment Type")
 
         postings.append(
             NormalizedPosting(
@@ -146,6 +162,9 @@ def parse_sap_xml(xml_bytes: bytes, company: CompanyConfig) -> tuple[int, list[N
                 work_mode_source=work_mode_source,
                 text=text,
                 seniority_hint=_extract_seniority_hint(job_el),
+                source_extra=sanitize_source_extra(filters_extra),
+                apply_deadline=extract_apply_deadline(text),
+                employment_type=extract_employment_type(title, text, feed_value=emp_feed),
             )
         )
 

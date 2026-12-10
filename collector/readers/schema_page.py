@@ -12,9 +12,12 @@ from urllib.parse import urljoin, urlparse
 from collector.readers.base import FormatChangeError, NormalizedPosting, ReadResult
 from collector.readers.common import (
     clean_ad_text,
+    extract_apply_deadline,
+    extract_employment_type,
     infer_work_mode_from_text,
     is_denmark_country,
     lookup_danish_city,
+    sanitize_source_extra,
 )
 from collector.shared.config import CompanyConfig
 from collector.shared.http import PoliteFetcher
@@ -122,6 +125,16 @@ def parse_schema_job_page(html_text: str, *, page_url: str = "") -> list[Normali
         text = quill_text if (quill_text and len(quill_text) > len(ld_text or "")) else ld_text
         work_mode, work_mode_source = infer_work_mode_from_text(text)
 
+        emp_raw = str(jp.get("employmentType") or "").strip() or None
+        valid_through = str(jp.get("validThrough") or "").strip() or None
+        extra = sanitize_source_extra(
+            {
+                "employmentType": emp_raw,
+                "validThrough": valid_through,
+                "industry": jp.get("industry"),
+                "occupationalCategory": jp.get("occupationalCategory"),
+            }
+        )
         results.append(
             NormalizedPosting(
                 source_job_id=source_job_id,
@@ -133,6 +146,9 @@ def parse_schema_job_page(html_text: str, *, page_url: str = "") -> list[Normali
                 work_mode=work_mode,
                 work_mode_source=work_mode_source,
                 text=text,
+                source_extra=extra,
+                apply_deadline=extract_apply_deadline(text, valid_through),
+                employment_type=extract_employment_type(title, text, feed_value=emp_raw),
             )
         )
 

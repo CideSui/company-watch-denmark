@@ -20,7 +20,15 @@ def test_init_db_creates_contract_tables(tmp_path: Path) -> None:
                 "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'"
             ).fetchall()
         }
-        assert tables == {"companies", "postings", "snapshots", "labels", "events"}
+        assert tables == {
+            "companies",
+            "postings",
+            "snapshots",
+            "labels",
+            "events",
+            "posting_texts",
+            "meta",
+        }
 
         company_cols = {
             row["name"] for row in conn.execute("PRAGMA table_info(companies)").fetchall()

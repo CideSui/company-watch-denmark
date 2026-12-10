@@ -114,7 +114,7 @@ def test_graduate_level_and_no_text_and_unsolicited() -> None:
     unsol = label_posting("Uopfordret ansøgning", None)
     assert unsol.is_unsolicited is True
     assert unsol.level == "n/a"
-    assert LABELS_VERSION == "labels-v1.1.0"
+    assert LABELS_VERSION == "labels-v1.1.1"
 
 
 def test_round4_a2_and_a3_general_rules() -> None:
@@ -145,6 +145,9 @@ def test_round4_a2_and_a3_general_rules() -> None:
     assert label_posting("Lead Back End Developer 6000", None).level == "lead"
     assert label_posting("Lead System Engineer, Self-Protection Systems", None).level == "lead"
     assert label_posting("Technical Defense Systems Lead", None).level == "lead"
+
+    # B2: Graduate before associate (including compounds like Graduateprogram)
+    assert label_posting("Graduateprogram: Associate, Strategic Finance", None).level == "graduate"
 
     # A3: "nyuddannet" in text does NOT trigger graduate
     assert (

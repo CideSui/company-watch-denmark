@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import sqlite3
 from dataclasses import asdict, dataclass
@@ -9,6 +10,13 @@ from datetime import date, datetime, timezone
 
 from collector.labels import LABELS_VERSION, is_unsolicited, label_posting
 from collector.readers.base import NormalizedPosting, ReadResult
+from collector.readers.common import (
+    extract_apply_deadline,
+    extract_employment_type,
+    is_foreign_based_in_title,
+    normalize_city_and_region,
+    sanitize_source_extra,
+)
 from collector.shared.config import CompanyConfig
 from collector.shared.db import make_uid
 from collector.shared.repost import REPOST_WINDOW_DAYS, PriorPosting, find_repost_of
@@ -181,10 +189,66 @@ def _dedupe_postings(postings: list[NormalizedPosting]) -> list[NormalizedPostin
     seen: set[str] = set()
     unique: list[NormalizedPosting] = []
     for p in postings:
+        if is_foreign_based_in_title(p.title):
+            continue
         if p.source_job_id not in seen:
             seen.add(p.source_job_id)
             unique.append(p)
     return unique
+
+
+def _record_posting_text_version(
+    conn: sqlite3.Connection,
+    uid: str,
+    text: str | None,
+    captured_on: str,
+) -> None:
+    """Insert a new posting_texts row on first text capture or when text_hash changes."""
+    if not text or not text.strip():
+        return
+    digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
+    latest = conn.execute(
+        "SELECT version, text_hash FROM posting_texts WHERE uid = ? ORDER BY version DESC LIMIT 1",
+        (uid,),
+    ).fetchone()
+    if latest is not None and latest["text_hash"] == digest:
+        return
+    next_version = (int(latest["version"]) + 1) if latest is not None else 1
+    conn.execute(
+        """
+        INSERT INTO posting_texts (uid, version, captured_on, text_hash, text)
+        VALUES (?, ?, ?, ?, ?)
+        """,
+        (uid, next_version, captured_on, digest, text),
+    )
+
+
+def _compute_v3_fields(
+    p: NormalizedPosting, text: str | None
+) -> tuple[str, str, str, str | None, str | None, str]:
+    """Return (city_norm, region, cities_json, source_extra_json, apply_deadline, employment_type)."""
+    city_norm, region, cities_list = normalize_city_and_region(
+        p.city,
+        title=p.title,
+        text=text,
+        extra_cities=p.cities,
+    )
+    cleaned_extra = sanitize_source_extra(p.source_extra)
+    extra_json = json.dumps(cleaned_extra, ensure_ascii=False, sort_keys=True) if cleaned_extra else None
+    deadline = p.apply_deadline or extract_apply_deadline(text)
+    emp_type = (
+        p.employment_type
+        if p.employment_type != "unknown"
+        else extract_employment_type(p.title, text)
+    )
+    return (
+        city_norm,
+        region,
+        json.dumps(cities_list, ensure_ascii=False),
+        extra_json,
+        deadline,
+        emp_type,
+    )
 
 
 def _recompute_company_health(conn: sqlite3.Connection, company_id: str) -> tuple[str, int]:
@@ -323,12 +387,20 @@ def _apply_complete_snapshot_postings(
                 or (int(row["text_pending"]) == 1 and new_text_pending == 0)
                 or row["title"] != p.title
             )
+            c_norm, reg, c_json, extra_json, deadline, emp_type = _compute_v3_fields(p, new_text)
+            deadline = deadline or row["apply_deadline"]
+            if emp_type == "unknown":
+                emp_type = row["employment_type"]
+            if extra_json is None:
+                extra_json = row["source_extra"]
 
             if row["status"] == "open":
                 conn.execute(
                     """
                     UPDATE postings
                     SET title = ?, title_norm = ?, url = ?, city = ?,
+                        city_norm = ?, region = ?, cities = ?,
+                        source_extra = ?, apply_deadline = ?, employment_type = ?,
                         last_seen = ?, missing_streak = 0,
                         text = ?, text_pending = ?,
                         work_mode = ?, work_mode_source = ?, published_date = ?
@@ -339,6 +411,12 @@ def _apply_complete_snapshot_postings(
                         norm_title,
                         p.url,
                         p.city,
+                        c_norm,
+                        reg,
+                        c_json,
+                        extra_json,
+                        deadline,
+                        emp_type,
                         snapshot_date,
                         new_text,
                         new_text_pending,
@@ -355,6 +433,8 @@ def _apply_complete_snapshot_postings(
                         UPDATE postings
                         SET status = 'open', closed_date = NULL, missing_streak = 0,
                             last_seen = ?, title = ?, title_norm = ?, url = ?, city = ?,
+                            city_norm = ?, region = ?, cities = ?,
+                            source_extra = ?, apply_deadline = ?, employment_type = ?,
                             text = ?, text_pending = ?, work_mode = ?, work_mode_source = ?
                         WHERE uid = ?
                         """,
@@ -364,6 +444,12 @@ def _apply_complete_snapshot_postings(
                             norm_title,
                             p.url,
                             p.city,
+                            c_norm,
+                            reg,
+                            c_json,
+                            extra_json,
+                            deadline,
+                            emp_type,
                             new_text,
                             new_text_pending,
                             new_work_mode,
@@ -383,6 +469,8 @@ def _apply_complete_snapshot_postings(
                             UPDATE postings
                             SET status = 'open', closed_date = NULL, missing_streak = 0,
                                 last_seen = ?, title = ?, title_norm = ?, url = ?, city = ?,
+                                city_norm = ?, region = ?, cities = ?,
+                                source_extra = ?, apply_deadline = ?, employment_type = ?,
                                 text = ?, text_pending = ?, work_mode = ?, work_mode_source = ?
                             WHERE uid = ?
                             """,
@@ -392,6 +480,12 @@ def _apply_complete_snapshot_postings(
                                 norm_title,
                                 p.url,
                                 p.city,
+                                c_norm,
+                                reg,
+                                c_json,
+                                extra_json,
+                                deadline,
+                                emp_type,
                                 new_text,
                                 new_text_pending,
                                 new_work_mode,
@@ -414,6 +508,8 @@ def _apply_complete_snapshot_postings(
                             SET status = 'open', closed_date = NULL, missing_streak = 0,
                                 first_seen = ?, last_seen = ?, is_initial = 0, repost_of = NULL,
                                 title = ?, title_norm = ?, url = ?, city = ?,
+                                city_norm = ?, region = ?, cities = ?,
+                                source_extra = ?, apply_deadline = ?, employment_type = ?,
                                 text = ?, text_pending = ?, work_mode = ?, work_mode_source = ?,
                                 published_date = ?
                             WHERE uid = ?
@@ -425,6 +521,12 @@ def _apply_complete_snapshot_postings(
                                 norm_title,
                                 p.url,
                                 p.city,
+                                c_norm,
+                                reg,
+                                c_json,
+                                extra_json,
+                                deadline,
+                                emp_type,
                                 new_text,
                                 new_text_pending,
                                 new_work_mode,
@@ -441,6 +543,7 @@ def _apply_complete_snapshot_postings(
                             (uid, company.id, snapshot_id, snapshot_date),
                         )
                         opened_count += 1
+            _record_posting_text_version(conn, uid, new_text, snapshot_date)
             if needs_relabel:
                 _upsert_labels(
                     conn,
@@ -454,16 +557,18 @@ def _apply_complete_snapshot_postings(
                 )
         else:
             text_pending_val = 1 if (p.text is None and p.text_pending) else 0
+            c_norm, reg, c_json, extra_json, deadline, emp_type = _compute_v3_fields(p, p.text)
             if unsolicited:
                 conn.execute(
                     """
                     INSERT INTO postings (
                         uid, company_id, source_job_id, title, title_norm, url, city,
+                        city_norm, region, cities, source_extra, apply_deadline, employment_type,
                         work_mode, work_mode_source, published_date,
                         first_seen, last_seen, missing_streak, status, is_initial,
                         repost_of, text, text_pending
                     )
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 'open', ?, NULL, ?, ?)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 'open', ?, NULL, ?, ?)
                     """,
                     (
                         uid,
@@ -473,6 +578,12 @@ def _apply_complete_snapshot_postings(
                         norm_title,
                         p.url,
                         p.city,
+                        c_norm,
+                        reg,
+                        c_json,
+                        extra_json,
+                        deadline,
+                        emp_type,
                         p.work_mode,
                         p.work_mode_source,
                         p.published_date,
@@ -488,11 +599,12 @@ def _apply_complete_snapshot_postings(
                     """
                     INSERT INTO postings (
                         uid, company_id, source_job_id, title, title_norm, url, city,
+                        city_norm, region, cities, source_extra, apply_deadline, employment_type,
                         work_mode, work_mode_source, published_date,
                         first_seen, last_seen, missing_streak, status, is_initial,
                         repost_of, text, text_pending
                     )
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 'open', 1, NULL, ?, ?)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 'open', 1, NULL, ?, ?)
                     """,
                     (
                         uid,
@@ -502,6 +614,12 @@ def _apply_complete_snapshot_postings(
                         norm_title,
                         p.url,
                         p.city,
+                        c_norm,
+                        reg,
+                        c_json,
+                        extra_json,
+                        deadline,
+                        emp_type,
                         p.work_mode,
                         p.work_mode_source,
                         p.published_date,
@@ -540,11 +658,12 @@ def _apply_complete_snapshot_postings(
                         """
                         INSERT INTO postings (
                             uid, company_id, source_job_id, title, title_norm, url, city,
+                            city_norm, region, cities, source_extra, apply_deadline, employment_type,
                             work_mode, work_mode_source, published_date,
                             first_seen, last_seen, missing_streak, status, is_initial,
                             repost_of, text, text_pending
                         )
-                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 'open', 0, ?, ?, ?)
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 'open', 0, ?, ?, ?)
                         """,
                         (
                             uid,
@@ -554,6 +673,12 @@ def _apply_complete_snapshot_postings(
                             norm_title,
                             p.url,
                             p.city,
+                            c_norm,
+                            reg,
+                            c_json,
+                            extra_json,
+                            deadline,
+                            emp_type,
                             p.work_mode,
                             p.work_mode_source,
                             p.published_date,
@@ -579,11 +704,12 @@ def _apply_complete_snapshot_postings(
                         """
                         INSERT INTO postings (
                             uid, company_id, source_job_id, title, title_norm, url, city,
+                            city_norm, region, cities, source_extra, apply_deadline, employment_type,
                             work_mode, work_mode_source, published_date,
                             first_seen, last_seen, missing_streak, status, is_initial,
                             repost_of, text, text_pending
                         )
-                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 'open', 0, NULL, ?, ?)
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 'open', 0, NULL, ?, ?)
                         """,
                         (
                             uid,
@@ -593,6 +719,12 @@ def _apply_complete_snapshot_postings(
                             norm_title,
                             p.url,
                             p.city,
+                            c_norm,
+                            reg,
+                            c_json,
+                            extra_json,
+                            deadline,
+                            emp_type,
                             p.work_mode,
                             p.work_mode_source,
                             p.published_date,
@@ -620,6 +752,7 @@ def _apply_complete_snapshot_postings(
                             last_seen=snapshot_date,
                         )
                     )
+            _record_posting_text_version(conn, uid, p.text, snapshot_date)
             _upsert_labels(
                 conn,
                 uid,
@@ -681,11 +814,20 @@ def apply_company_read(
     timestamp: str | None = None,
 ) -> SnapshotSummary:
     """Persist one company's ReadResult atomically and emit contract events."""
-    ts = timestamp or f"{snapshot_date}T00:00:00Z"
+    ts = timestamp or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     deduped = _dedupe_postings(read_result.postings)
 
     with conn:
         upsert_company(conn, company)
+        if read_result.requests > 0:
+            conn.execute(
+                "UPDATE companies SET last_request_at = ? WHERE id = ?",
+                (ts, company.id),
+            )
+        if snapshot_date < "2027-01-01":
+            conn.execute(
+                "INSERT OR IGNORE INTO meta (key, value) VALUES ('is_dryrun', '1')"
+            )
 
         prev_snap = conn.execute(
             "SELECT * FROM snapshots WHERE company_id = ? ORDER BY id DESC LIMIT 1",

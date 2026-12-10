@@ -21,7 +21,8 @@ CREATE TABLE IF NOT EXISTS companies (
     evidence_url TEXT,
     tracking_started TEXT,
     health_status TEXT NOT NULL DEFAULT 'ok' CHECK (health_status IN ('ok', 'red')),
-    consecutive_failures INTEGER NOT NULL DEFAULT 0
+    consecutive_failures INTEGER NOT NULL DEFAULT 0,
+    last_request_at TEXT
 );
 
 CREATE TABLE IF NOT EXISTS postings (
@@ -32,6 +33,11 @@ CREATE TABLE IF NOT EXISTS postings (
     title_norm TEXT NOT NULL,
     url TEXT NOT NULL,
     city TEXT NOT NULL DEFAULT '',
+    city_norm TEXT NOT NULL DEFAULT '',
+    region TEXT NOT NULL DEFAULT 'unknown' CHECK (
+        region IN ('Hovedstaden', 'Sjælland', 'Syddanmark', 'Midtjylland', 'Nordjylland', 'unknown')
+    ),
+    cities TEXT NOT NULL DEFAULT '[]',
     ad_language TEXT NOT NULL DEFAULT 'no text' CHECK (ad_language IN ('da', 'en', 'no text')),
     work_mode TEXT NOT NULL DEFAULT 'no text' CHECK (
         work_mode IN ('remote', 'hybrid', 'on-site', 'not stated', 'no text')
@@ -47,6 +53,11 @@ CREATE TABLE IF NOT EXISTS postings (
     repost_of TEXT REFERENCES postings(uid),
     text TEXT,
     text_pending INTEGER NOT NULL DEFAULT 0 CHECK (text_pending IN (0, 1)),
+    source_extra TEXT,
+    apply_deadline TEXT,
+    employment_type TEXT NOT NULL DEFAULT 'unknown' CHECK (
+        employment_type IN ('full-time', 'part-time', 'temporary', 'student', 'unknown')
+    ),
     salary_text TEXT,
     labels_version TEXT,
     UNIQUE (company_id, source_job_id)
@@ -122,6 +133,20 @@ CREATE TABLE IF NOT EXISTS events (
     note TEXT
 );
 
+CREATE TABLE IF NOT EXISTS posting_texts (
+    uid TEXT NOT NULL REFERENCES postings(uid) ON DELETE CASCADE,
+    version INTEGER NOT NULL,
+    captured_on TEXT NOT NULL,
+    text_hash TEXT NOT NULL,
+    text TEXT NOT NULL,
+    PRIMARY KEY (uid, version)
+);
+
+CREATE TABLE IF NOT EXISTS meta (
+    key TEXT PRIMARY KEY,
+    value TEXT NOT NULL
+);
+
 CREATE INDEX IF NOT EXISTS idx_postings_company_status ON postings(company_id, status);
 CREATE INDEX IF NOT EXISTS idx_postings_company_title_norm ON postings(company_id, title_norm);
 CREATE INDEX IF NOT EXISTS idx_snapshots_company_date ON snapshots(company_id, snapshot_date);
@@ -152,9 +177,16 @@ def ensure_schema_migrations(conn: sqlite3.Connection) -> None:
         "companies": {
             "health_status": "TEXT NOT NULL DEFAULT 'ok' CHECK (health_status IN ('ok', 'red'))",
             "consecutive_failures": "INTEGER NOT NULL DEFAULT 0",
+            "last_request_at": "TEXT",
         },
         "postings": {
             "text_pending": "INTEGER NOT NULL DEFAULT 0 CHECK (text_pending IN (0, 1))",
+            "city_norm": "TEXT NOT NULL DEFAULT ''",
+            "region": "TEXT NOT NULL DEFAULT 'unknown'",
+            "cities": "TEXT NOT NULL DEFAULT '[]'",
+            "source_extra": "TEXT",
+            "apply_deadline": "TEXT",
+            "employment_type": "TEXT NOT NULL DEFAULT 'unknown'",
         },
         "snapshots": {
             "pending_postings_json": "TEXT",

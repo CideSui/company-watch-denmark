@@ -1,0 +1,89 @@
+name: Reset for Go-Live
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Type RESET to archive dryrun-2026 and create an empty live database"
+        required: true
+        type: string
+
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  reset:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Verify RESET confirmation
+        run: |
+          if [ "${{ inputs.confirm }}" != "RESET" ]; then
+            echo "::error::Confirmation input must be exactly RESET."
+            exit 1
+          fi
+
+      - name: Checkout main
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -q requests PyYAML
+
+      - name: Restore database from data-state branch
+        run: |
+          mkdir -p data
+          git fetch origin data-state
+          git show origin/data-state:watch.sqlite > data/watch.sqlite
+
+      - name: Archive dryrun-2026 and reset live database
+        run: |
+          python -m collector.reset --confirm --db data/watch.sqlite --archive data/watch.dryrun-2026.sqlite
+          python -m collector.publish --db data/watch.sqlite --out site/dist
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Push archive and empty live DB to data-state
+        run: |
+          mkdir -p state_push
+          cp data/watch.sqlite state_push/watch.sqlite
+          cp data/watch.dryrun-2026.sqlite state_push/watch.dryrun-2026.sqlite
+          cd state_push
+          git init -b data-state
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -m "Reset for 1 Jan go-live (archived watch.dryrun-2026.sqlite)"
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git push --force origin data-state
+
+      - name: Publish dryrun-2026 GitHub Release asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create dryrun-2026 data/watch.dryrun-2026.sqlite \
+            --title "dryrun-2026" \
+            --notes "Archived December 2026 dry-run database (re-labelled before reset)." \
+            || gh release upload dryrun-2026 data/watch.dryrun-2026.sqlite --clobber

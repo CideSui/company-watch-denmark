@@ -167,6 +167,9 @@ def test_publish_site_acceptance_weight_links_and_sections(tmp_path: Path) -> No
     assert "require a Danish security clearance" not in gn_html
     assert "Terma careers page" in terma_html
     assert "<details>" in terma_html
+    assert "Test data" in index_html
+    assert "8 Dec 2026" in index_html
+    assert '<span class="seen-tag">seen</span>' in index_html
 
     # Unsolicited postings must never appear on main page or company IT/CP list
     assert "Uopfordret" not in index_html

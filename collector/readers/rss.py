@@ -12,10 +12,13 @@ import xml.etree.ElementTree as ET
 from collector.readers.base import FormatChangeError, NormalizedPosting, ReadResult
 from collector.readers.common import (
     clean_ad_text,
+    extract_apply_deadline,
+    extract_employment_type,
     find_danish_city_in_text,
     infer_work_mode_from_text,
     is_denmark_country,
     lookup_danish_city,
+    sanitize_source_extra,
 )
 from collector.shared.config import CompanyConfig
 from collector.shared.http import PoliteFetcher
@@ -187,6 +190,17 @@ def parse_rss(
         else:
             raise FormatChangeError(f"Unsupported RSS vendor: {vendor}")
 
+        categories = [c.text.strip() for c in item.findall("category") if c.text and c.text.strip()]
+        dept_txt = (item.findtext("{*}department") or "").strip() or None
+        remote_txt = (item.findtext("remoteStatus") or item.findtext("{*}remoteStatus") or "").strip() or None
+        rss_extra = sanitize_source_extra(
+            {
+                "categories": categories,
+                "department": dept_txt,
+                "remoteStatus": remote_txt,
+                "pubDate": (item.findtext("pubDate") or "").strip() or None,
+            }
+        )
         postings.append(
             NormalizedPosting(
                 source_job_id=source_job_id,
@@ -198,6 +212,9 @@ def parse_rss(
                 work_mode=work_mode,
                 work_mode_source=work_mode_source,
                 text=text,
+                source_extra=rss_extra,
+                apply_deadline=extract_apply_deadline(text),
+                employment_type=extract_employment_type(title, text),
             )
         )
 

@@ -12,7 +12,7 @@ from dataclasses import dataclass
 
 from collector.shared.title_norm import _GENDER_SUFFIX_RE
 
-LABELS_VERSION = "labels-v1.1.0"
+LABELS_VERSION = "labels-v1.1.1"
 
 
 @dataclass(frozen=True)
@@ -291,7 +291,7 @@ _TITLE_STUDENT_RE = re.compile(
     re.IGNORECASE,
 )
 _TITLE_GRADUATE_RE = re.compile(
-    r"\b(?:graduate|graduat|new\s+grad|nyuddannet)\b",
+    r"\b(?:graduate\w*|graduat\w*|new\s+grad|nyuddannet)\b",
     re.IGNORECASE,
 )
 _TITLE_LEAD_RE = re.compile(

@@ -4,11 +4,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sqlite3
 import sys
 import time
 from collections import defaultdict
 from collections.abc import Mapping
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -94,6 +96,11 @@ class ReplayFetcher:
         self.snapshot_date = snapshot_date
         self.fallback_fixtures = fallback_fixtures
         self._primary_served = False
+        primary = self._primary_path()
+        self.skip_facet_total_check = primary is not None and primary.name in {
+            "workday_gn_2026-12-08.json",
+            "workday_list_lego.json",
+        }
 
     def _primary_path(self) -> Path | None:
         return resolve_replay_primary_path(
@@ -266,6 +273,61 @@ def _read_company(
     raise ValueError(f"Unknown reader: {company.reader}")
 
 
+def is_collection_due(
+    db_path: Path,
+    *,
+    now_utc: datetime | None = None,
+    min_hours: float = 70.0,
+) -> tuple[bool, str]:
+    """Return (is_due, reason). Counts from the last run that fetched with complete/incomplete (E4)."""
+    if not db_path.is_file():
+        return True, "Database does not exist yet"
+    now = now_utc or datetime.now(timezone.utc)
+    conn = init_db(db_path)
+    try:
+        row = conn.execute(
+            """
+            SELECT snapshot_date, MAX(started_at) AS last_ts
+            FROM snapshots
+            WHERE requests_count > 0 AND status IN ('complete', 'incomplete')
+            """
+        ).fetchone()
+    finally:
+        conn.close()
+    if row is None or not row["last_ts"]:
+        return True, "No prior non-error snapshot with requests"
+    try:
+        last_dt = datetime.fromisoformat(str(row["last_ts"]).replace("Z", "+00:00"))
+    except ValueError:
+        return True, f"Unparseable last timestamp {row['last_ts']!r}"
+    age_hours = (now - last_dt).total_seconds() / 3600.0
+    if age_hours < min_hours:
+        return False, f"Last non-error run was {age_hours:.1f}h ago (< {min_hours:.0f}h)"
+    return True, f"Last non-error run was {age_hours:.1f}h ago (>= {min_hours:.0f}h)"
+
+
+def _robots_guard_allows(
+    conn: sqlite3.Connection,
+    company: CompanyConfig,
+    *,
+    now_utc: datetime,
+) -> bool:
+    """Return False if a robots_exception company was fetched < 72h ago (E1)."""
+    if not company.robots_exception:
+        return True
+    row = conn.execute(
+        "SELECT last_request_at FROM companies WHERE id = ?",
+        (company.id,),
+    ).fetchone()
+    if row is None or not row["last_request_at"]:
+        return True
+    try:
+        last_dt = datetime.fromisoformat(str(row["last_request_at"]).replace("Z", "+00:00"))
+    except ValueError:
+        return True
+    return (now_utc - last_dt) >= timedelta(hours=72)
+
+
 def run_collection(
     *,
     snapshot_date: str,
@@ -275,6 +337,7 @@ def run_collection(
     company_ids: list[str] | None = None,
     max_detail_fetches: int = DEFAULT_DETAIL_CAP,
     fallback_fixtures: bool = False,
+    now_utc: datetime | None = None,
 ) -> tuple[list[SnapshotSummary], int]:
     """Run one collection pass across active group-A companies and return (summaries, exit_code)."""
     cfg = load_config(config_path)
@@ -284,9 +347,11 @@ def run_collection(
         selected = [c for c in selected if c.id in wanted]
 
     run_id = f"{snapshot_date}-{int(time.time() * 1000)}"
+    now = now_utc or datetime.now(timezone.utc)
     conn = init_db(db_path)
     live_fetcher = None if replay_dir is not None else PoliteFetcher()
     sitemap_cache: dict[str, tuple[int | None, bytes]] = {}
+    skipped_guard: list[str] = []
 
     try:
         known_by_company, reserved_by_company, total_reserved = _load_detail_queues(
@@ -296,6 +361,12 @@ def run_collection(
         summaries: list[SnapshotSummary] = []
 
         for company in selected:
+            if replay_dir is None and not _robots_guard_allows(conn, company, now_utc=now):
+                skipped_guard.append(company.id)
+                print(
+                    f"{company.id} | {company.reader} | SKIPPED (72h robots_exception guard)"
+                )
+                continue
             reserved_ids = reserved_by_company.get(company.id, set())
             company_cap = len(reserved_ids) + remaining_unreserved
 
@@ -359,11 +430,35 @@ def run_collection(
     incomplete = sum(1 for s in summaries if s.status == "incomplete")
     blocked = sum(1 for s in summaries if s.status == "blocked")
     red = sum(1 for s in summaries if s.health_status == "red")
-    print(
+    summary_line = (
         f"RUN SUMMARY | date={snapshot_date} | companies={len(summaries)} | "
         f"complete={len(summaries) - errors - incomplete - blocked} | "
         f"incomplete={incomplete} | blocked={blocked} | error={errors} | red={red}"
     )
+    print(summary_line)
+
+    step_summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if step_summary_path:
+        md_lines = [
+            f"### Run `{snapshot_date}`",
+            "",
+            f"- **Companies:** {len(summaries)} (skipped by 72h guard: {len(skipped_guard)})",
+            f"- **Complete:** {len(summaries) - errors - incomplete - blocked} | **Incomplete:** {incomplete} | **Blocked:** {blocked} | **Error:** {errors} | **Red:** {red}",
+            "",
+            "| Company | Reader | HTTP | Status | Found | Open | + / - / re / rep | Req | Bytes |",
+            "| --- | --- | ---: | --- | ---: | ---: | --- | ---: | ---: |",
+        ]
+        for s in ordered:
+            st = f"{s.status}" + (f" ({s.failure_reason})" if s.failure_reason else "")
+            if s.health_status == "red":
+                st += " [RED]"
+            md_lines.append(
+                f"| `{s.company_id}` | `{s.reader}` | {s.http_status or '—'} | {st} | "
+                f"{s.postings_found} | {s.open_count} | +{s.opened_count}/-{s.closed_count}/{s.reopened_count}/{s.repost_count} | "
+                f"{s.requests_count} | {s.bytes_downloaded} |"
+            )
+        with open(step_summary_path, "a", encoding="utf-8") as fh:
+            fh.write("\n".join(md_lines) + "\n")
 
     exit_code = 1 if errors > 0 else 0
     return summaries, exit_code
@@ -371,14 +466,22 @@ def run_collection(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Run Company Watch Denmark snapshot collection.")
-    parser.add_argument("--date", required=True, help="Snapshot date (YYYY-MM-DD).")
+    parser.add_argument("--date", default="", help="Snapshot date (YYYY-MM-DD).")
     parser.add_argument("--replay", type=Path, default=None, help="Replay from saved fixture directory.")
     parser.add_argument("--db", type=Path, default=DEFAULT_DB_PATH, help="SQLite database path.")
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG_PATH, help="companies.yaml path.")
     parser.add_argument("--companies", type=str, default="", help="Comma-separated company IDs.")
     parser.add_argument("--max-detail-fetches", type=int, default=DEFAULT_DETAIL_CAP)
     parser.add_argument("--fallback-fixtures", action="store_true")
+    parser.add_argument("--check-due", action="store_true", help="Check whether 3-day schedule is due.")
     args = parser.parse_args(argv)
+
+    if args.check_due:
+        due, reason = is_collection_due(args.db)
+        print(f"DUE={'true' if due else 'false'} | {reason}")
+        return 0
+    if not args.date:
+        parser.error("--date is required unless --check-due is specified")
 
     ids = [x.strip() for x in args.companies.split(",") if x.strip()] or None
     _, exit_code = run_collection(

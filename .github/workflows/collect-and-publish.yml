@@ -1,0 +1,126 @@
+name: Collect and Publish
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+    inputs:
+      force_run:
+        description: "Run even if < 3 days since last non-error run (72h robots guard still applies)"
+        required: false
+        type: boolean
+        default: false
+
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  collect-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Check COMPANY_WATCH_CONTACT variable
+        run: |
+          if [ -z "${{ vars.COMPANY_WATCH_CONTACT }}" ]; then
+            echo "::error::Repository variable COMPANY_WATCH_CONTACT is not set."
+            exit 1
+          fi
+
+      - name: Checkout main
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -q requests PyYAML
+
+      - name: Restore database from data-state branch
+        run: |
+          mkdir -p data state_tmp
+          if git ls-remote --exit-code --heads origin data-state >/dev/null 2>&1; then
+            git fetch origin data-state
+            git checkout origin/data-state -- . || true
+            [ -f watch.sqlite ] && cp watch.sqlite data/watch.sqlite && cp watch.sqlite data/watch.prev.sqlite
+            [ -f watch.dryrun-2026.sqlite ] && cp watch.dryrun-2026.sqlite state_tmp/watch.dryrun-2026.sqlite
+          else
+            echo "data-state branch not found yet; starting fresh."
+          fi
+
+      - name: Check 3-day schedule due
+        id: due
+        run: |
+          if [ "${{ inputs.force_run }}" = "true" ]; then
+            echo "run_due=true" >> "$GITHUB_OUTPUT"
+            echo "Forced manual run."
+            exit 0
+          fi
+          OUT=$(python -m collector.run --check-due --db data/watch.sqlite)
+          echo "$OUT"
+          if echo "$OUT" | grep -q "DUE=true"; then
+            echo "run_due=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run_due=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run collector
+        if: steps.due.outputs.run_due == 'true'
+        id: collect
+        continue-on-error: true
+        env:
+          COMPANY_WATCH_CONTACT: ${{ vars.COMPANY_WATCH_CONTACT }}
+        run: |
+          TODAY=$(date -u +%Y-%m-%d)
+          python -m collector.run --date "$TODAY" --db data/watch.sqlite
+
+      - name: Build static site
+        if: steps.due.outputs.run_due == 'true'
+        run: python -m collector.publish --db data/watch.sqlite --out site/dist
+
+      - name: Setup Pages
+        if: steps.due.outputs.run_due == 'true'
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        if: steps.due.outputs.run_due == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/dist
+
+      - name: Deploy to GitHub Pages
+        if: steps.due.outputs.run_due == 'true'
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Push updated state to data-state branch
+        if: steps.due.outputs.run_due == 'true'
+        run: |
+          mkdir -p state_push
+          cp data/watch.sqlite state_push/watch.sqlite
+          [ -f data/watch.prev.sqlite ] && cp data/watch.prev.sqlite state_push/watch.prev.sqlite
+          [ -f state_tmp/watch.dryrun-2026.sqlite ] && cp state_tmp/watch.dryrun-2026.sqlite state_push/watch.dryrun-2026.sqlite
+          cd state_push
+          git init -b data-state
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -m "Update state $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git push --force origin data-state
+
+      - name: Fail job if collector reported any error
+        if: steps.due.outputs.run_due == 'true' && steps.collect.outcome == 'failure'
+        run: exit 1

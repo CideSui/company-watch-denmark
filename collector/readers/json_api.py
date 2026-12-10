@@ -12,9 +12,12 @@ from typing import Any
 from collector.readers.base import FormatChangeError, NormalizedPosting, ReadResult
 from collector.readers.common import (
     clean_ad_text,
+    extract_apply_deadline,
+    extract_employment_type,
     infer_work_mode_from_text,
     is_denmark_country,
     lookup_danish_city,
+    sanitize_source_extra,
 )
 from collector.shared.config import CompanyConfig
 from collector.shared.http import PoliteFetcher
@@ -125,10 +128,22 @@ def _parse_recruitee(data: dict[str, Any]) -> tuple[int, list[NormalizedPosting]
             work_mode, work_mode_source = infer_work_mode_from_text(text)
 
         exp_hint = str(offer.get("experience_code") or "").strip() or None
+        title_s = html.unescape(str(offer["title"]).strip())
+        extra = sanitize_source_extra(
+            {
+                "department": offer.get("department"),
+                "category": offer.get("category"),
+                "employment_type_code": offer.get("employment_type_code"),
+                "experience_code": offer.get("experience_code"),
+                "tags": offer.get("tags"),
+                "close_at": offer.get("close_at"),
+                "location": offer.get("location"),
+            }
+        )
         postings.append(
             NormalizedPosting(
                 source_job_id=str(offer["id"]),
-                title=html.unescape(str(offer["title"]).strip()),
+                title=title_s,
                 url=str(offer["careers_url"]).strip(),
                 city=str(offer.get("city") or "").strip(),
                 country="Denmark",
@@ -137,6 +152,11 @@ def _parse_recruitee(data: dict[str, Any]) -> tuple[int, list[NormalizedPosting]
                 work_mode_source=work_mode_source,
                 text=text,
                 seniority_hint=exp_hint,
+                source_extra=extra,
+                apply_deadline=extract_apply_deadline(text, str(offer.get("close_at") or "") or None),
+                employment_type=extract_employment_type(
+                    title_s, text, feed_value=str(offer.get("employment_type_code") or "") or None
+                ),
             )
         )
     return len(offers), postings
@@ -199,10 +219,21 @@ def _parse_ashby(data: dict[str, Any]) -> tuple[int, list[NormalizedPosting]]:
         else:
             work_mode, work_mode_source = infer_work_mode_from_text(text)
 
+        title_s = html.unescape(str(job["title"]).strip())
+        extra = sanitize_source_extra(
+            {
+                "department": job.get("department"),
+                "team": job.get("team"),
+                "employmentType": job.get("employmentType"),
+                "workplaceType": job.get("workplaceType"),
+                "location": job.get("location"),
+                "secondaryLocations": job.get("secondaryLocations"),
+            }
+        )
         postings.append(
             NormalizedPosting(
                 source_job_id=str(job["id"]),
-                title=html.unescape(str(job["title"]).strip()),
+                title=title_s,
                 url=str(job["jobUrl"]).strip(),
                 city=city,
                 country="Denmark",
@@ -210,6 +241,11 @@ def _parse_ashby(data: dict[str, Any]) -> tuple[int, list[NormalizedPosting]]:
                 work_mode=work_mode,
                 work_mode_source=work_mode_source,
                 text=text,
+                source_extra=extra,
+                apply_deadline=extract_apply_deadline(text),
+                employment_type=extract_employment_type(
+                    title_s, text, feed_value=str(job.get("employmentType") or "") or None
+                ),
             )
         )
     return len(jobs), postings
@@ -322,10 +358,20 @@ def _parse_jibe(data: dict[str, Any]) -> tuple[int, list[NormalizedPosting]]:
         )
         work_mode, work_mode_source = infer_work_mode_from_text(text)
 
+        title_s = html.unescape(str(payload["title"]).strip())
+        extra = sanitize_source_extra(
+            {
+                "categories": payload.get("categories"),
+                "department": payload.get("department"),
+                "employment_type": payload.get("employment_type"),
+                "location_name": payload.get("location_name"),
+                "tags": payload.get("tags"),
+            }
+        )
         postings.append(
             NormalizedPosting(
                 source_job_id=req_id,
-                title=html.unescape(str(payload["title"]).strip()),
+                title=title_s,
                 url=f"https://careers.se.com/jobs/{req_id}",
                 city=str(payload.get("city") or "").strip(),
                 country="Denmark",
@@ -334,6 +380,11 @@ def _parse_jibe(data: dict[str, Any]) -> tuple[int, list[NormalizedPosting]]:
                 work_mode_source=work_mode_source,
                 text=text,
                 external_path=str(payload.get("apply_url") or "") or None,
+                source_extra=extra,
+                apply_deadline=extract_apply_deadline(text),
+                employment_type=extract_employment_type(
+                    title_s, text, feed_value=str(payload.get("employment_type") or "") or None
+                ),
             )
         )
     return len(jobs), postings
@@ -365,10 +416,20 @@ def _parse_novonordisk_aem(data: dict[str, Any]) -> tuple[int, list[NormalizedPo
             if isinstance(city_obj, dict)
             else ""
         )
+        title_s = html.unescape(str(job["jobTitle"]).strip())
+        extra = sanitize_source_extra(
+            {
+                "jobLocationLabel": job.get("jobLocationLabel"),
+                "jobCategory": job.get("jobCategory"),
+                "jobSubCategory": job.get("jobSubCategory"),
+                "jobState": job.get("jobState"),
+                "jobCity": job.get("jobCity"),
+            }
+        )
         postings.append(
             NormalizedPosting(
                 source_job_id=job_id,
-                title=html.unescape(str(job["jobTitle"]).strip()),
+                title=title_s,
                 url=f"https://www.novonordisk.com/careers/find-a-job/job-ad.{job_id}.html",
                 city=city,
                 country="Denmark",
@@ -376,6 +437,8 @@ def _parse_novonordisk_aem(data: dict[str, Any]) -> tuple[int, list[NormalizedPo
                 work_mode="no text",
                 work_mode_source=None,
                 text=None,
+                source_extra=extra,
+                employment_type=extract_employment_type(title_s, None),
             )
         )
     return total, postings
@@ -415,6 +478,19 @@ def parse_json_api(
     raise FormatChangeError(f"Unsupported json_api vendor: {company.vendor}")
 
 
+def _extract_novonordisk_html_text(html_bytes: bytes) -> str | None:
+    """Extract clean ad text from a Novo Nordisk job-ad.<id>.html page."""
+    raw_html = html_bytes.decode("utf-8", errors="replace")
+    # Narrow to main job-ad container if present, otherwise full body
+    m = re.search(
+        r"<main\b[^>]*>(.*?)</main>",
+        raw_html,
+        re.IGNORECASE | re.DOTALL,
+    )
+    chunk = m.group(1) if m else raw_html
+    return clean_ad_text(chunk)
+
+
 def read(
     company: CompanyConfig,
     fetcher: PoliteFetcher,
@@ -423,7 +499,7 @@ def read(
     known_text_ids: set[str] | None = None,
     priority_detail_ids: set[str] | None = None,
 ) -> ReadResult:
-    """Fetch and parse a JSON API source (plus C3 detail calls for SmartRecruiters)."""
+    """Fetch and parse a JSON API source (plus C3 detail calls for SmartRecruiters & Novo Nordisk)."""
     started = time.monotonic()
     url = company.source["url"]
     res = fetcher.get(url, headers={"Accept": "application/json"})
@@ -441,7 +517,7 @@ def read(
             error=res.error,
         )
 
-    if company.vendor != "smartrecruiters":
+    if company.vendor not in {"smartrecruiters", "novonordisk_aem"}:
         try:
             raw_count, postings = parse_json_api(res.body, company)
         except FormatChangeError as exc:
@@ -464,6 +540,105 @@ def read(
             warnings=warnings,
             raw_count=raw_count,
             http_status=res.http_status,
+            primary_raw_body=res.body,
+            primary_raw_ext="json",
+        )
+
+    if company.vendor == "novonordisk_aem":
+        try:
+            raw_count, list_postings = parse_json_api(res.body, company)
+        except FormatChangeError as exc:
+            return ReadResult(
+                status="error",
+                requests=total_requests,
+                bytes=total_bytes,
+                seconds=time.monotonic() - started,
+                http_status=res.http_status,
+                error=f"format_change: {exc}",
+                primary_raw_body=res.body,
+                primary_raw_ext="json",
+            )
+
+        known_ids = known_text_ids or set()
+        priority_ids = priority_detail_ids or set()
+        it_items = [
+            p
+            for p in list_postings
+            if is_it_cp_title(p.title) and p.source_job_id not in known_ids
+        ]
+        detail_eligible = len(it_items)
+        ordered_it = sorted(
+            it_items,
+            key=lambda p: (0 if p.source_job_id in priority_ids else 1),
+        )
+        fetch_ids: set[str] = set()
+        for p in ordered_it:
+            if max_detail_fetches is None or len(fetch_ids) < max_detail_fetches:
+                fetch_ids.add(p.source_job_id)
+
+        detail_performed = 0
+        out_postings: list[NormalizedPosting] = []
+        for p in list_postings:
+            text = p.text
+            work_mode = p.work_mode
+            work_mode_source = p.work_mode_source
+            text_pending = False
+            deadline = p.apply_deadline
+            emp_type = p.employment_type
+
+            if is_it_cp_title(p.title) and p.source_job_id not in known_ids:
+                if p.source_job_id in fetch_ids:
+                    d_res = fetcher.get(p.url)
+                    total_requests += 1
+                    total_bytes += len(d_res.body or b"")
+                    detail_performed += 1
+                    if d_res.status == "ok" and d_res.body is not None:
+                        parsed_text = _extract_novonordisk_html_text(d_res.body)
+                        if parsed_text:
+                            text = parsed_text
+                            work_mode, work_mode_source = infer_work_mode_from_text(text)
+                            deadline = extract_apply_deadline(text)
+                            emp_type = extract_employment_type(p.title, text)
+                        else:
+                            warnings.append(f"{company.id}: empty text on {p.source_job_id}")
+                            text_pending = True
+                    else:
+                        warnings.append(
+                            f"{company.id}: detail fetch failed ({d_res.http_status}) for {p.source_job_id}"
+                        )
+                        text_pending = True
+                else:
+                    text_pending = True
+
+            out_postings.append(
+                NormalizedPosting(
+                    source_job_id=p.source_job_id,
+                    title=p.title,
+                    url=p.url,
+                    city=p.city,
+                    country=p.country,
+                    published_date=p.published_date,
+                    work_mode=work_mode,
+                    work_mode_source=work_mode_source,
+                    text=text,
+                    text_pending=text_pending,
+                    source_extra=p.source_extra,
+                    apply_deadline=deadline,
+                    employment_type=emp_type,
+                )
+            )
+
+        return ReadResult(
+            status="complete",
+            postings=out_postings,
+            requests=total_requests,
+            bytes=total_bytes,
+            seconds=time.monotonic() - started,
+            warnings=warnings,
+            raw_count=raw_count,
+            http_status=res.http_status,
+            detail_fetches_eligible=detail_eligible,
+            detail_fetches_performed=detail_performed,
             primary_raw_body=res.body,
             primary_raw_ext="json",
         )

@@ -231,6 +231,8 @@ def test_workday_gn_2026_12_08_filters_out_foreign_postings() -> None:
     raw_bytes = (FIXTURES_DIR / "workday_gn_2026-12-08.json").read_bytes()
 
     class _GNReplayFetcher:
+        skip_facet_total_check = True
+
         def post(self, url: str, **kwargs) -> FetchResult:
             return FetchResult(status="ok", http_status=200, body=raw_bytes, url=url, attempts=1)
 
@@ -255,6 +257,62 @@ def test_novonordisk_aem_fixture() -> None:
     assert postings[0].title == "Senior PV Technology Professional"
     assert postings[0].city == "Søborg"
     assert postings[0].url == "https://www.novonordisk.com/careers/find-a-job/job-ad.349559.en_GB.html"
+
+
+def test_lego_facet_fixture_and_safety_check_on_ignored_filter() -> None:
+    import json
+    from collector.shared.http import FetchResult
+
+    lego = _company_by_id("lego")
+    good_bytes = (FIXTURES_DIR / "workday_lego_2026-12-10.json").read_bytes()
+
+    class _GoodLegoFetcher:
+        def post(self, url: str, **kwargs) -> FetchResult:
+            return FetchResult(status="ok", http_status=200, body=good_bytes, url=url, attempts=1)
+
+        def get(self, url: str, **kwargs) -> FetchResult:
+            return FetchResult(status="error", http_status=404, body=None, url=url, attempts=1)
+
+    res_ok = workday.read(lego, _GoodLegoFetcher(), max_detail_fetches=0)
+    assert res_ok.status == "complete"
+    assert len(res_ok.postings) == 19
+
+    # A3 safety check: if server ignores the Denmark facet (total > facet count), status must be error
+    bad_payload = json.loads(good_bytes.decode("utf-8"))
+    bad_payload["total"] = 342
+    bad_bytes = json.dumps(bad_payload).encode("utf-8")
+
+    class _BadLegoFetcher:
+        def post(self, url: str, **kwargs) -> FetchResult:
+            return FetchResult(status="ok", http_status=200, body=bad_bytes, url=url, attempts=1)
+
+        def get(self, url: str, **kwargs) -> FetchResult:
+            return FetchResult(status="error", http_status=404, body=None, url=url, attempts=1)
+
+    res_err = workday.read(lego, _BadLegoFetcher(), max_detail_fetches=0)
+    assert res_err.status == "error"
+    assert res_err.postings == []
+    assert "Denmark facet ignored" in (res_err.error or "")
+
+
+def test_novonordisk_c3_detail_fetch_under_cap() -> None:
+    from collector.shared.http import FetchResult
+
+    nn = _company_by_id("novo-nordisk")
+    list_bytes = (FIXTURES_DIR / "json_api_novo-nordisk_2026-12-09.json").read_bytes()
+    ad_html = b"<html><body><main><h1>Software Engineer</h1><p>Hybrid work. Apply by 15 Jan 2027.</p></main></body></html>"
+
+    class _NNFetcher:
+        def get(self, url: str, **kwargs) -> FetchResult:
+            if "careersearch" in url:
+                return FetchResult(status="ok", http_status=200, body=list_bytes, url=url, attempts=1)
+            return FetchResult(status="ok", http_status=200, body=ad_html, url=url, attempts=1)
+
+    res = json_api.read(nn, _NNFetcher(), max_detail_fetches=2)
+    assert res.status == "complete"
+    assert res.detail_fetches_performed == 2
+    assert any(p.text and "Hybrid work" in p.text for p in res.postings)
+    assert any(p.text_pending for p in res.postings)
 
 
 def test_schema_page_gatehouse_fixture() -> None:

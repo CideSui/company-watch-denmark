@@ -2,6 +2,22 @@
 
 All notable changes to `companies.yaml`, label rules, and the database schema are recorded here.
 
+## 2026-12-10 — Round 5 (Part 1: Data Contract v3, Schedule, GitHub Pages, Reset)
+- **Docs (`docs/`):** Committed `data_contract_v3.md`, `data_contract_v2.md`, `wireframe_v2_main.png`, and `wireframe_v2_company.png`.
+- **Owner confirmations (A1–A3, E2):**
+  - Confirmed `novo-nordisk` `important: true` and `robots_exception: false` (allowed by `novonordisk.com/robots.txt`).
+  - Added C3 IT/CP detail-page fetching (`job-ad.<jobId>.html`) for `novonordisk_aem` under the shared 40-per-run cap.
+  - Recorded facet-filtered LEGO fixture `fixtures/workday_lego_2026-12-10.json` (`total=69`, `20` items) and added Workday safety check failing loudly as `error` if a Denmark facet's `total > facet_count`.
+- **Data Contract v3 schema (`collector/shared/db.py`, `collector/engine.py`, readers):**
+  - Added `posting_texts` (versioned scrubbed text history on hash change), `meta` (`is_dryrun`), `companies.last_request_at`, and `postings.{city_norm, region, cities, source_extra, apply_deadline, employment_type}`.
+  - Stored feed text for all role families when present without extra requests; dropped contact-person keys and scrubbed emails/phones from `source_extra`, `text`, and `posting_texts`.
+  - Dropped `"based in <non-Danish place>"` titles across all readers (`collector/readers/common.py`, `collector/engine.py`).
+- **Labels (`collector/labels.py`, `LABELS_VERSION = "labels-v1.1.1"`):**
+  - Matched compound `graduate*` titles (e.g. `Graduateprogram: Associate`) before `associate`/`junior`.
+- **Site & Workflows (`collector/publish.py`, `site/assets/style.css`, `collector/reset.py`, `collector/run.py`, `.github/workflows/`):**
+  - Consolidated `:root` CSS variables, added `<600px` 4-line compact mobile posting layout, `4 Dec 2026` + `seen` date formatting, `apply by <date>` deadlines, `city_norm` display, and dry-run banner.
+  - Added E1 72-hour `robots_exception` guard, E4 non-error due-check (`--check-due`), `collector/reset.py` (preserving 72h guards across reset), `collect-and-publish.yml` (daily 05:17 UTC + `data-state` branch + Pages deploy), and `reset-for-go-live.yml` (`dryrun-2026` Release + `data-state` archive).
+
 ## 2026-12-09 — Round 4 (Fixes + Static Site)
 - **A1 (Workday Denmark filter & facets):**
   - Added `præstø` / `praesto` / `praestoe` to `DANISH_CITIES_MAP` in `collector/readers/common.py`.

@@ -79,6 +79,16 @@ def _fmt_date_short(iso_date: str | None) -> str:
         return iso_date
 
 
+def _fmt_day_month(iso_date: str | None) -> str:
+    if not iso_date:
+        return ""
+    try:
+        d = date.fromisoformat(iso_date[:10])
+        return f"{d.day} {MONTH_ABBRS[d.month - 1]}"
+    except ValueError:
+        return iso_date
+
+
 def _lang_switch_html() -> str:
     return (
         '<div class="lang-switch" role="group" aria-label="Danish language filter">'
@@ -109,29 +119,43 @@ def _posting_row_html(
     company_link_prefix: str = "companies/",
     date_field: str = "published",
 ) -> str:
-    city_html = f'<span class="city">{_e(row["city"])}</span>' if row.get("city") else ""
-    date_val = (
-        (row.get("published_date") or row.get("first_seen"))
-        if date_field == "published"
-        else row.get("first_seen")
+    city_display = row.get("city_norm") or row.get("city") or ""
+    city_html = f'<span class="city">{_e(city_display)}</span>' if city_display else ""
+    deadline_str = _fmt_day_month(row.get("apply_deadline"))
+    deadline_html = (
+        f'<span class="deadline-tag">apply by {_e(deadline_str)}</span>' if deadline_str else ""
     )
-    comp_cell = ""
+    pub_dt = row.get("published_date")
+    seen_dt = row.get("first_seen")
+    if date_field == "published" and pub_dt:
+        date_html = _e(_fmt_date_short(pub_dt))
+    elif seen_dt:
+        date_html = f'<span class="seen-tag">seen</span> {_e(_fmt_date_short(seen_dt))}'
+    else:
+        date_html = "—"
+
     if show_company:
         cls = ' class="imp"' if row.get("company_important") else ""
         comp_cell = (
-            f'<td><a{cls} href="{_e(company_link_prefix + row["company_id"] + ".html")}">'
+            f'<td class="col-company"><a{cls} href="{_e(company_link_prefix + row["company_id"] + ".html")}">'
             f'{_e(row["company_name"])}</a></td>'
         )
+    else:
+        comp_cell = '<td class="col-company"></td>'
+
+    badges_html = _label_badges_html(row)
+    labels_inner = "" if badges_html == "—" else badges_html
     return (
-        f'<tr data-danish="{_e(row.get("danish") or "not stated")}">'
-        f'<td class="num">{rank}</td>'
-        f'<td><a href="{_e(row["url"])}" target="_blank" rel="noopener">{_e(row["title"])}</a>{city_html}</td>'
+        f'<tr class="posting-row" data-danish="{_e(row.get("danish") or "not stated")}">'
+        f'<td class="num col-rank">{rank}</td>'
+        f'<td class="col-role"><a href="{_e(row["url"])}" target="_blank" rel="noopener">{_e(row["title"])}</a>{deadline_html}{city_html}</td>'
         f"{comp_cell}"
-        f'<td>{_e(row["role_family"])}</td>'
-        f'<td><strong>{_e(row["level"])}</strong></td>'
-        f'<td>{_e(row["work_mode"])}</td>'
-        f'<td class="num">{_e(date_val or "—")}</td>'
-        f'<td>{_label_badges_html(row)}</td>'
+        f'<td class="col-city-mobile">{_e(city_display)}</td>'
+        f'<td class="col-family">{_e(row["role_family"])}</td>'
+        f'<td class="col-level"><strong>{_e(row["level"])}</strong></td>'
+        f'<td class="col-mode">{_e(row["work_mode"])}</td>'
+        f'<td class="num col-date">{date_html}</td>'
+        f'<td class="col-labels">{labels_inner or "—"}</td>'
         f"</tr>"
     )
 
@@ -169,7 +193,7 @@ def _render_posting_table(
 ) -> str:
     if not rows:
         return f'<div class="card"><p class="empty-msg">{_e(empty_msg)}</p></div>'
-    comp_th = "<th>COMPANY</th>" if show_company else ""
+    comp_th = '<th class="col-company">COMPANY</th>' if show_company else '<th class="col-company" style="display:none"></th>'
     trs = "".join(
         _posting_row_html(
             idx,
@@ -181,8 +205,8 @@ def _render_posting_table(
         for idx, r in enumerate(rows, 1)
     )
     return (
-        '<div class="card"><div class="table-wrap"><table><thead><tr>'
-        f'<th class="num">#</th><th>ROLE</th>{comp_th}'
+        '<div class="card"><div class="table-wrap"><table class="posting-table"><thead><tr>'
+        f'<th class="num">#</th><th>ROLE</th>{comp_th}<th class="col-city-mobile">CITY</th>'
         f'<th>FAMILY</th><th>LEVEL</th><th>WORK MODE</th><th class="num">{_e(date_header)}</th><th>LABELS</th>'
         f"</tr></thead><tbody>{trs}</tbody></table></div></div>"
     )
@@ -218,6 +242,19 @@ def publish_site(
             latest_snap_row["max_dt"]
             if latest_snap_row and latest_snap_row["max_dt"]
             else date.today().isoformat()
+        )
+        dryrun_row = conn.execute(
+            "SELECT value FROM meta WHERE key = 'is_dryrun'"
+        ).fetchone()
+        is_dryrun = (
+            dryrun_row["value"] == "1"
+            if dryrun_row is not None
+            else (updated_iso < "2027-01-01")
+        )
+        dryrun_banner_html = (
+            '<div class="dryrun-banner">Test data &mdash; collection starts 1 January 2027</div>'
+            if is_dryrun
+            else ""
         )
         updated_day = date.fromisoformat(updated_iso)
         next_iso = (updated_day + timedelta(days=3)).isoformat()
@@ -389,14 +426,14 @@ def publish_site(
         co_open = open_by_co.get(cid, [])
         open_it = sum(1 for r in co_open if r["role_family"] != "non-IT")
         entry_open = sum(1 for r in co_open if r["level"] in ENTRY_LEVELS)
-        last_new = last_new_by_co.get(cid) or "—"
+        last_new = _fmt_date_short(last_new_by_co.get(cid))
         last_s = last_snap_by_co.get(cid)
         if c["health_status"] == "red":
             status_html = '<span class="badge badge-red">red</span>'
         elif last_s is not None and last_s["status"] != "complete":
             lg = last_good_by_co.get(cid)
             status_html = (
-                f'<span class="badge badge-warn">data from {_e(lg)}</span>'
+                f'<span class="badge badge-warn">data from {_e(_fmt_date_short(lg))}</span>'
                 if lg
                 else '<span class="badge badge-warn">no complete data</span>'
             )
@@ -441,7 +478,7 @@ def publish_site(
             f'<td><a{comp_cls} href="companies/{_e(r["company_id"])}.html">{_e(r["company_name"])}</a></td>'
             f'<td>{_e(r["level"])}</td>'
             f'<td class="num">was open {max(days_open, 0)} days</td>'
-            f'<td class="num">{_e(r["closed_date"])}</td>'
+            f'<td class="num">{_e(_fmt_date_short(r["closed_date"]))}</td>'
             f"</tr>"
         )
     closed_section = (
@@ -453,6 +490,7 @@ def publish_site(
     )
 
     main_body = f"""
+{dryrun_banner_html}
 <header>
   <h1>Company Watch Denmark</h1>
   <p class="subtitle">Who is hiring at {len(companies)} Danish tech employers, read from their own career pages.</p>
@@ -537,7 +575,7 @@ def publish_site(
         co_open = open_by_co.get(cid, [])
         co_it = [r for r in co_open if r["role_family"] != "non-IT"]
         co_it_entry = [r for r in co_it if r["level"] in ENTRY_LEVELS]
-        co_last_new = last_new_by_co.get(cid) or "—"
+        co_last_new = _fmt_date_short(last_new_by_co.get(cid))
         clearance_yes = sum(1 for r in co_open if r.get("security_clearance") == "yes")
         show_clearance_banner = bool(co_open) and (clearance_yes * 2 > len(co_open))
 
@@ -578,6 +616,7 @@ def publish_site(
         )
 
         co_body = f"""
+{dryrun_banner_html}
 <header>
   <a href="../index.html">&larr; All companies</a>
   <div class="company-top">

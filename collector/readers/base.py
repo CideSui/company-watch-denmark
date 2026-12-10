@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Literal
+from typing import Any, Literal
 
 
 class FormatChangeError(ValueError):
@@ -26,6 +26,10 @@ class NormalizedPosting:
     external_path: str | None = None
     text_pending: bool = False
     seniority_hint: str | None = None
+    source_extra: dict[str, Any] | None = None
+    apply_deadline: str | None = None
+    employment_type: str = "unknown"
+    cities: list[str] | None = None
 
 
 @dataclass
