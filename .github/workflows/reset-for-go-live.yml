@@ -1,6 +1,9 @@
 name: Reset for Go-Live
 
 on:
+  schedule:
+    - cron: "43 19 31 12 *"
+    - cron: "43 21 31 12 *"
   workflow_dispatch:
     inputs:
       confirm:
@@ -27,6 +30,7 @@ jobs:
 
     steps:
       - name: Verify RESET confirmation
+        if: github.event_name == 'workflow_dispatch'
         run: |
           if [ "${{ inputs.confirm }}" != "RESET" ]; then
             echo "::error::Confirmation input must be exactly RESET."
@@ -50,22 +54,43 @@ jobs:
           mkdir -p data
           git fetch origin data-state
           git show origin/data-state:watch.sqlite > data/watch.sqlite
+          if git ls-tree --name-only origin/data-state | grep -qx "watch.dryrun-2026.sqlite"; then
+            git show origin/data-state:watch.dryrun-2026.sqlite > data/watch.dryrun-2026.sqlite
+          fi
 
       - name: Archive dryrun-2026 and reset live database
+        id: reset
         run: |
-          python -m collector.reset --confirm --db data/watch.sqlite --archive data/watch.dryrun-2026.sqlite
-          python -m collector.publish --db data/watch.sqlite --out site/dist
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            MODE="--confirm"
+          else
+            MODE="--scheduled"
+          fi
+          OUT=$(python -m collector.reset "$MODE" --db data/watch.sqlite --archive data/watch.dryrun-2026.sqlite)
+          echo "$OUT"
+          if echo "$OUT" | grep -q "DID_RESET=true"; then
+            echo "did_reset=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "did_reset=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build empty live site
+        if: steps.reset.outputs.did_reset == 'true'
+        run: python -m collector.publish --db data/watch.sqlite --out site/dist
 
       - name: Upload Pages artifact
+        if: steps.reset.outputs.did_reset == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: site/dist
 
       - name: Deploy to GitHub Pages
+        if: steps.reset.outputs.did_reset == 'true'
         id: deployment
         uses: actions/deploy-pages@v4
 
       - name: Push archive and empty live DB to data-state
+        if: steps.reset.outputs.did_reset == 'true'
         run: |
           mkdir -p state_push
           cp data/watch.sqlite state_push/watch.sqlite
@@ -80,10 +105,14 @@ jobs:
           git push --force origin data-state
 
       - name: Publish dryrun-2026 GitHub Release asset
+        if: steps.reset.outputs.did_reset == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create dryrun-2026 data/watch.dryrun-2026.sqlite \
-            --title "dryrun-2026" \
-            --notes "Archived December 2026 dry-run database (re-labelled before reset)." \
-            || gh release upload dryrun-2026 data/watch.dryrun-2026.sqlite --clobber
+          if ! gh release view dryrun-2026 >/dev/null 2>&1; then
+            gh release create dryrun-2026 data/watch.dryrun-2026.sqlite \
+              --title "dryrun-2026" \
+              --notes "Archived December 2026 dry-run database (re-labelled before reset)."
+          else
+            echo "Release dryrun-2026 already exists; leaving archive untouched."
+          fi

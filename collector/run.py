@@ -307,6 +307,38 @@ def is_collection_due(
     return True, f"Last non-error run was {age_hours:.1f}h ago (>= {min_hours:.0f}h)"
 
 
+def can_force_run(
+    db_path: Path,
+    *,
+    now_utc: datetime | None = None,
+    min_hours: float = 24.0,
+) -> tuple[bool, str]:
+    """Return (allowed, reason). Refuses forced runs < 24h after the previous run started."""
+    if not db_path.is_file():
+        return True, "Database does not exist yet"
+    now = now_utc or datetime.now(timezone.utc)
+    conn = init_db(db_path)
+    try:
+        row = conn.execute(
+            "SELECT MAX(started_at) AS last_ts FROM snapshots"
+        ).fetchone()
+    finally:
+        conn.close()
+    if row is None or not row["last_ts"]:
+        return True, "No prior run recorded"
+    try:
+        last_dt = datetime.fromisoformat(str(row["last_ts"]).replace("Z", "+00:00"))
+    except ValueError:
+        return True, f"Unparseable last timestamp {row['last_ts']!r}"
+    age_hours = (now - last_dt).total_seconds() / 3600.0
+    if age_hours < min_hours:
+        return (
+            False,
+            f"Forced run refused: previous run started {age_hours:.1f}h ago (< {min_hours:.0f}h)",
+        )
+    return True, f"Previous run started {age_hours:.1f}h ago (>= {min_hours:.0f}h)"
+
+
 def _robots_guard_allows(
     conn: sqlite3.Connection,
     company: CompanyConfig,
@@ -480,12 +512,17 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--fallback-fixtures", action="store_true")
     parser.add_argument("--workday-inbox", type=Path, default=None, help="Directory of local Workday inbox JSONs.")
     parser.add_argument("--check-due", action="store_true", help="Check whether 3-day schedule is due.")
+    parser.add_argument("--check-force", action="store_true", help="Check whether a forced run is allowed (24h guard).")
     args = parser.parse_args(argv)
 
     if args.check_due:
         due, reason = is_collection_due(args.db)
         print(f"DUE={'true' if due else 'false'} | {reason}")
         return 0
+    if args.check_force:
+        allowed, reason = can_force_run(args.db)
+        print(f"ALLOW_FORCE={'true' if allowed else 'false'} | {reason}")
+        return 0 if allowed else 1
     if not args.date:
         parser.error("--date is required unless --check-due is specified")
 
