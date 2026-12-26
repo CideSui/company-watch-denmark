@@ -1,0 +1,1765 @@
+{
+  "company_id": "lego",
+  "snapshot_date": "2026-12-10",
+  "status": "complete",
+  "http_status": 200,
+  "error": null,
+  "requests": 10,
+  "bytes": 110635,
+  "seconds": 22.421,
+  "raw_count": 70,
+  "warnings": [
+    "lego: dropped non-DK/unknown Workday location 'United Kingdom; Denmark' (0000040798)",
+    "lego: dropped non-DK/unknown Workday location 'Hungary' (0000038517)"
+  ],
+  "detail_fetches_eligible": 6,
+  "detail_fetches_performed": 6,
+  "postings": [
+    {
+      "source_job_id": "0000040255",
+      "title": "Marketing Manager, Entertainment IP (12-month contract)",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund/Marketing-Manager--Entertainment-IP--12-month-contract-_0000040255",
+      "city": "Billund",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund/Marketing-Manager--Entertainment-IP--12-month-contract-_0000040255",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund",
+          ""
+        ],
+        "postedOn": "Posted 3 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000040491",
+      "title": "Senior Innovation Marketing Manager",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund-Project-House/Senior-Innovation-Marketing-Manager_0000040491",
+      "city": "Billund Project House",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund-Project-House/Senior-Innovation-Marketing-Manager_0000040491",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund Project House",
+          ""
+        ],
+        "locationsText": "Denmark",
+        "postedOn": "Posted 9 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000040230",
+      "title": "Business Process Senior Manager",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund/Business-Process-Senior-Manager_0000040230",
+      "city": "Billund",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund/Business-Process-Senior-Manager_0000040230",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund",
+          ""
+        ],
+        "postedOn": "Posted 15 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000038633",
+      "title": "Senior Director, Adult Consumer Group Portfolio & Marketing Strategy",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund/Senior-Director--Adult-Consumer-Group-Portfolio---Marketing-Strategy_0000038633",
+      "city": "Billund",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund/Senior-Director--Adult-Consumer-Group-Portfolio---Marketing-Strategy_0000038633",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund",
+          ""
+        ],
+        "postedOn": "Posted 30+ Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000035257",
+      "title": "Head of Franchise – LEGO® Head of Franchise - LEGO Art & LEGO Botanicals",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund/Adult-Portfolio---Marketing-Senior-Director_0000035257",
+      "city": "Billund",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund/Adult-Portfolio---Marketing-Senior-Director_0000035257",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund",
+          ""
+        ],
+        "postedOn": "Posted 30+ Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000040468",
+      "title": "Sr. Equipment Technology Introduction Manager",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund/Sr-Equipment-Technology-Introduction-Manager_0000040468-1",
+      "city": "Billund",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund/Sr-Equipment-Technology-Introduction-Manager_0000040468-1",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund",
+          ""
+        ],
+        "postedOn": "Posted Today"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000040646",
+      "title": "Data Foundations Migration Manager",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund/Data-Foundations-Migration-Manager_0000040646",
+      "city": "Billund",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund/Data-Foundations-Migration-Manager_0000040646",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund",
+          ""
+        ],
+        "locationsText": "Denmark",
+        "postedOn": "Posted Today"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000040390",
+      "title": "Sr. BI Analyst (Data Engineering)",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund/Sr-BI-Analyst--Data-Engineering-_0000040390",
+      "city": "Billund",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund/Sr-BI-Analyst--Data-Engineering-_0000040390",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund",
+          ""
+        ],
+        "postedOn": "Posted Yesterday"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000039324",
+      "title": "Sr. Quality Manager, Electronic Manufacturing & Transformation",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund-Kornmarken/Sr-Quality-Manager--Electronic-Manufacturing---Transformation_0000039324",
+      "city": "Billund Kornmarken",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund-Kornmarken/Sr-Quality-Manager--Electronic-Manufacturing---Transformation_0000039324",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund Kornmarken",
+          ""
+        ],
+        "locationsText": "Denmark",
+        "postedOn": "Posted Yesterday"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000040743",
+      "title": "Student Worker - Sustainable Packaging",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund/Student-Worker---Sustainable-Packaging_0000040743",
+      "city": "Billund",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund/Student-Worker---Sustainable-Packaging_0000040743",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund",
+          ""
+        ],
+        "postedOn": "Posted Yesterday"
+      },
+      "apply_deadline": null,
+      "employment_type": "student",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000038401",
+      "title": "Director Operations / MST - Data",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund/Director-Operations---MST---Data_0000038401",
+      "city": "Billund",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund/Director-Operations---MST---Data_0000038401",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund",
+          ""
+        ],
+        "postedOn": "Posted 2 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000040838",
+      "title": "CAE Engineer (2 year contract)",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund/CAE-Engineer--2-year-contract-_0000040838",
+      "city": "Billund",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund/CAE-Engineer--2-year-contract-_0000040838",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund",
+          ""
+        ],
+        "postedOn": "Posted 2 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000038927",
+      "title": "Sound Design Manager - LEGO DESiGN",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund-Project-House/Sound-Design-Manager---LEGO-DESiGN_0000038927",
+      "city": "Billund Project House",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund-Project-House/Sound-Design-Manager---LEGO-DESiGN_0000038927",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund Project House",
+          ""
+        ],
+        "locationsText": "Denmark",
+        "postedOn": "Posted 2 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000040337",
+      "title": "Senior Marketing Manager, Entertainment IP (12-month contract)",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund/Senior-Marketing-Manager--Entertainment-IP--12-month-contract-_0000040337",
+      "city": "Billund",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund/Senior-Marketing-Manager--Entertainment-IP--12-month-contract-_0000040337",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund",
+          ""
+        ],
+        "postedOn": "Posted 3 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000040278",
+      "title": "Student Worker - Cost Management",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund/Student-Worker---Cost-Management_0000040278-1",
+      "city": "Billund",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund/Student-Worker---Cost-Management_0000040278-1",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund",
+          ""
+        ],
+        "postedOn": "Posted 3 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "student",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000040742",
+      "title": "Senior Manager, Mould Maintenance",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund-Kornmarken/Senior-Manager--Mould-Maintenance_0000040742",
+      "city": "Billund Kornmarken",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund-Kornmarken/Senior-Manager--Mould-Maintenance_0000040742",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund Kornmarken",
+          ""
+        ],
+        "locationsText": "Denmark",
+        "postedOn": "Posted 6 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000040708",
+      "title": "Governance Service Owner",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund/Lead-Cyber-Security-Specialist_0000040708",
+      "city": "Billund",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "hybrid",
+      "work_mode_source": "text",
+      "text": "Job Description\nLI-KO1\nJust imagine turning complex security obligations into a Governance service that makes delivery simpler. Then make it real.\nAbout the role\nAs our Governance Service Owner, you’ll set the direction for Governance in Digital Security and turn it into practical, scalable ways of working. You’ll own the service as an individual contributor and coordinate delivery through two Governance colleagues. And you’ll work closely with Risk, Compliance and Awareness Service Owners to make the four services operate as one coherent system rather than separate disciplines.\nYou’ll be accountable for the Governance strategy, mandate, roadmap, performance and continuous improvement. You’ll translate external obligations, internal requirements and security risks into clear standards, controls, decision rights and practical expectations that teams can understand and apply.\nThis isn’t a role about writing policies that sit on a shelf. It’s about building a Governance service that teams choose to use because it makes their work simpler. You’ll engage product and service teams to understand how requirements affect their work, prioritise what matters most and remove conflicting or unnecessary requests. You’ll build adoption and capability.\nRequired Qualifications\nService ownership: Defined and operated a Governance service with a clear mandate, scope, roadmap and measurable outcomes.\nResults: Delivered measurable improvements to Governance processes and kept improving them based on data and feedback, not just producing frameworks or documentation.\nTranslation and implementation: Translated complex legal, regulatory, risk or security obligations into clear, workable requirements, and implemented the resulting changes in processes, products or technology.\nSimplification: Simplified complex governance requirements or processes, making it easier for teams to do the right thing without weakening the control.\nOwnership models: Designed ownership, decision rights, exception handling and escalation models for Governance processes.\nLeading through influence: Coordinated delivery through colleagues and stakeholders without being their formal people leader, including senior stakeholders and teams with differing priorities.\nAdoption: Built adoption of new governance processes or ways of working and demonstrated how these changed outcomes in practice.\nSystems thinking and judgement: Connected obligations, risks, standards, controls, evidence and accountability into one picture, and set a clear direction while adapting the implementation to delivery realities, without compromising the outcome.\nPreferred Qualifications\nImplemented or improved an Information Security Management System using ISO/IEC 27001, NIST Cybersecurity Framework or comparable control frameworks.\nDesigned data structures connecting obligations, requirements, standards, controls, risks, owners and evidence.\nBuilt or reshaped a Governance capability and embedded it into digital product, engineering or delivery processes and tools.\nApplied or championed automation, policy as code or continuous control monitoring to improve assurance, traceability or efficiency.\nWhat you'll build\nA clear mandate, scope, operating model and prioritised roadmap for the Governance service.\nAn integrated system connecting requirements, standards, controls, ownership and evidence.\nClear decision rights and escalation paths that strengthen accountability without adding unnecessary bureaucracy.\nPractical ways to embed Governance into existing products, processes and technology.\nA pilot using automation or policy as code, with agreed success criteria.\nA transparent way to receive, assess and prioritise governance requirements, so teams get coherent, risk-based expectations instead of fragmented requests.\nMeasures that show whether Governance is adopted and whether it improves risk, compliance and delivery outcomes.\nA continuous improvement rhythm for the Governance service: regular review of performance, feedback from teams and clear ownership, so the capability keeps developing beyond individual projects.\nIf you’ve turned a fragmented Governance area into a service people can understand and use, you’ll feel at home here. What matters most is showing what changed in practice, how you handled resistance and how you measured the outcome.\nLife on the team\nYou’ll join the Governance, Risk, Compliance and Awareness team in Digital Security and report to the Head of Governance, Risk, Compliance and Awareness. Each Service Owner leads their area while contributing to shared planning, joint solutions and clear handovers. We value thoughtful judgement, straightforward communication and the confidence to challenge constructively. The role is based in Billund or Copenhagen.\nWhat success looks like\nYou’ll simplify how security obligations become practical requirements while maintaining effective controls. Over the next 12–18 months, you’ll help embed the service operating model, mature the Information Security Management System and pilot continuous control monitoring. You’ll work closely with Digital Security leaders, product and service owners, engineering teams, Legal, Enterprise Risk and Internal Audit.\nSuccess means teams know what is expected of them, requirements are prioritised and traceable, ownership and decision rights are clear, and governance is built into the processes and tools through which work is delivered. The Governance service is used, trusted and able to show its impact.\nApplications are reviewed on an ongoing basis. However, please note we do amend or withdraw our jobs and reserve the right to do so at any time, including prior to any advertised closing date. So, if you're interested in this role we encourage you to apply as soon as possible.\nWhat’s in it for you?\nHere is what you can expect:\nFamily Care Leave - We offer enhanced paid leave options for those important times.\nInsurances – All colleagues are covered by our life and disability insurance which provides protection and peace of mind.\nWellbeing - We want our people to feel well and thrive. We offer resources and benefits to nurture physical and mental wellbeing along with opportunities to build community and inspire creativity.\nColleague Discount – We know you'll love to build, so from day 1 you will qualify for our generous colleague discount.\nBonus - We do our best work to succeed together. When goals are reached and if eligible, you'll be rewarded through our bonus scheme.\nYour workplace: Your workplace will be the office, store or factory specified in this advert.\nHybrid Working: Our hybrid work model, Best of Both offers you the option of flexibility to work from home up to two days per week. Your People Leader will discuss the principles of the model, including how this option applies to your role and team.\nLearn more about our benefits, culture and workplace experience here\nChildren are our role models. Their curiosity, creativity and imagination inspire everything we do. We strive to create a diverse, dynamic and inclusive culture of play at the LEGO Group, where everyone feels safe, valued and they belong.\nThe LEGO Group is highly committed to equal employment opportunity and equal pay and seeks to encourage applicants from all backgrounds (eg. sex, gender identity or expression, race/ethnicity, national origin, sexual orientation, disability, age and religion) to apply for roles in our team.\nThe LEGO Group is fully committed to Children’s Rights and Child Wellbeing across the globe. Candidates offered positions with high engagement with children are required to take part in Child Safeguarding Background Screening, as a condition of the offer.\nThank you for sharing our global commitment to Children’s Rights.\nJust imagine building your dream career.\nThen make it real.\nJoin the LEGO® team today.",
+      "external_path": "/job/Billund/Lead-Cyber-Security-Specialist_0000040708",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund",
+          ""
+        ],
+        "postedOn": "Posted 6 Days Ago",
+        "timeType": "Full time",
+        "location": "Billund",
+        "additionalLocations": [
+          "Copenhagen"
+        ],
+        "startDate": "2026-12-04"
+      },
+      "apply_deadline": null,
+      "employment_type": "full-time",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000040434",
+      "title": "Operations & Planning Engineer (Additive Manufacturing | 2-year contract)",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund/Operations---Planning-Engineer--Additive-Manufacturing---2-year-contract-_0000040434-1",
+      "city": "Billund",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund/Operations---Planning-Engineer--Additive-Manufacturing---2-year-contract-_0000040434-1",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund",
+          ""
+        ],
+        "postedOn": "Posted 7 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000040552",
+      "title": "Data Science Manager Specialist",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund/Data-Science-Manager-Specialist_0000040552",
+      "city": "Billund",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund/Data-Science-Manager-Specialist_0000040552",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund",
+          ""
+        ],
+        "postedOn": "Posted 7 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000040529",
+      "title": "OT Automation Engineer",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund/OT-Automation-Engineer_0000040529",
+      "city": "Billund",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "hybrid",
+      "work_mode_source": "text",
+      "text": "Job Description\nJust imagine turning new automation ideas into proof-of-concept solutions that can shape the next generation of LEGO® production equipment. Then make it real.\nAbout the role\nAs our OT Automation Engineer, you'll help develop automation and software solutions for production equipment, from early ideation and proof-of-concept testing through technical guidance on architecture and design. You'll work across automation, sensors, mechatronics and IT to create modular, robust solutions ready for a more connected future. This role combines technical knowledge with soft skills for enabling the future software defined automation.\nRequired Qualifications\nProgrammed and commissioned Rockwell/Allen-Bradley, Beckhoff and/or B&R PLC systems, with 3+ years of automation experience spanning development, installation and troubleshooting.\nSelected and applied sensor technologies in automation or mechatronics solutions for production equipment.\nCompared PLC and automation architectures to recommend technical solutions for production equipment, using experience across automation platforms.\nTested automation technologies through proof-of-concept activities for production equipment, turning ideas into solutions that can be evaluated.\nDesigned or troubleshot functional safety solutions, including safety controllers and electrical diagrams.\nConfigured automation communications using Ethernet/IP and/or OPC UA, with experience using Studio 5000, TwinCAT and/or B&R Automation Studio.\nAbility to travel 30-40 days/yearly\nPreferred Qualifications\nWritten equipment design requirements for automation or production equipment.\nWorked across international teams, including collaboration across time zones.\nWhat you'll build\nExplore automation ideas and turn promising technologies into proof-of-concept solutions.\nShape technical architecture for automation and software used in production equipment.\nDevelop modular, robust approaches across automation, sensors and mechatronics.\nBring IT perspectives into automation architecture to support more connected production environments.\nWork with stakeholders during and after the ramp-up of new automation equipment.\nIf you've worked in a role where you developed, programmed and troubleshot automation solutions, you'll feel at home here. What matters most is your ability to connect hands-on automation experience with thoughtful technical choices and curiosity about what's possible next.\nLife on the team\nYou'll join Operational Technology Innovation, where automation helps bring LEGO bricks into the hands of children around the world. The work connects people across cultures, disciplines and time zones, so you'll thrive here if you enjoy sharing ideas, taking an agile approach and looking at technical challenges from more than one perspective.\nWhat success looks like\nYou'll become a trusted technical contributor to the development of new automation concepts, helping the team move confidently from ideas to workable solutions. You'll connect automation, mechatronics and IT perspectives while working closely with suppliers, mechanical designers, stakeholders and colleagues across the wider organisation.\nThe position is based in Billund, DK and relocation support is not offered for this role.\n#LI-RR1\nApplications are reviewed on an ongoing basis. However, please note we do amend or withdraw our jobs and reserve the right to do so at any time, including prior to any advertised closing date. So, if you're interested in this role we encourage you to apply as soon as possible.\nWhat’s in it for you?\nHere is what you can expect:\nFamily Care Leave - We offer enhanced paid leave options for those important times.\nInsurances – All colleagues are covered by our life and disability insurance which provides protection and peace of mind.\nWellbeing - We want our people to feel well and thrive. We offer resources and benefits to nurture physical and mental wellbeing along with opportunities to build community and inspire creativity.\nColleague Discount – We know you'll love to build, so from day 1 you will qualify for our generous colleague discount.\nBonus - We do our best work to succeed together. When goals are reached and if eligible, you'll be rewarded through our bonus scheme.\nYour workplace: Your workplace will be the office, store or factory specified in this advert.\nHybrid Working: Our hybrid work model, Best of Both offers you the option of flexibility to work from home up to two days per week. Your People Leader will discuss the principles of the model, including how this option applies to your role and team.\nLearn more about our benefits, culture and workplace experience here\nChildren are our role models. Their curiosity, creativity and imagination inspire everything we do. We strive to create a diverse, dynamic and inclusive culture of play at the LEGO Group, where everyone feels safe, valued and they belong.\nThe LEGO Group is highly committed to equal employment opportunity and equal pay and seeks to encourage applicants from all backgrounds (eg. sex, gender identity or expression, race/ethnicity, national origin, sexual orientation, disability, age and religion) to apply for roles in our team.\nThe LEGO Group is fully committed to Children’s Rights and Child Wellbeing across the globe. Candidates offered positions with high engagement with children are required to take part in Child Safeguarding Background Screening, as a condition of the offer.\nThank you for sharing our global commitment to Children’s Rights.\nJust imagine building your dream career.\nThen make it real.\nJoin the LEGO® team today.",
+      "external_path": "/job/Billund/OT-Automation-Engineer_0000040529",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund",
+          ""
+        ],
+        "postedOn": "Posted 7 Days Ago",
+        "timeType": "Full time",
+        "location": "Billund",
+        "startDate": "2026-12-03"
+      },
+      "apply_deadline": null,
+      "employment_type": "full-time",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000040716",
+      "title": "Student Worker - Sales Support for LEGO Education",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund/Student-Worker---Sales-Support-for-LEGO-Education_0000040716",
+      "city": "Billund",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund/Student-Worker---Sales-Support-for-LEGO-Education_0000040716",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund",
+          ""
+        ],
+        "postedOn": "Posted 8 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "student",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000040353",
+      "title": "Executive Assistant",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund/Executive-Assistant_0000040353",
+      "city": "Billund",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund/Executive-Assistant_0000040353",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund",
+          ""
+        ],
+        "postedOn": "Posted 8 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000040186",
+      "title": "Auxillary Equipment Cleaner - Daghold",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund-Kornmarken/Auxillary-Equipment-Cleaner---Daghold_0000040186-1",
+      "city": "Billund Kornmarken",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund-Kornmarken/Auxillary-Equipment-Cleaner---Daghold_0000040186-1",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund Kornmarken",
+          ""
+        ],
+        "locationsText": "Denmark",
+        "postedOn": "Posted 8 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000040679",
+      "title": "Auxiliary Equipment Cleaner - Aftenhold",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund-Kornmarken/Auxiliary-Equipment-Cleaner---Aftenhold_0000040679",
+      "city": "Billund Kornmarken",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund-Kornmarken/Auxiliary-Equipment-Cleaner---Aftenhold_0000040679",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund Kornmarken",
+          ""
+        ],
+        "locationsText": "Denmark",
+        "postedOn": "Posted 8 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000040683",
+      "title": "Processing Technician - Daghold",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund-Kornmarken/Processing-Technician---Daghold_0000040683-1",
+      "city": "Billund Kornmarken",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund-Kornmarken/Processing-Technician---Daghold_0000040683-1",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund Kornmarken",
+          ""
+        ],
+        "locationsText": "Denmark",
+        "postedOn": "Posted 8 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000040217",
+      "title": "Director Process Solutions",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund/Director-Process-Solutions_0000040217",
+      "city": "Billund",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund/Director-Process-Solutions_0000040217",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund",
+          ""
+        ],
+        "postedOn": "Posted 9 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000040291",
+      "title": "Global Insights Manager",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund/Global-Insights-Manager_0000040291",
+      "city": "Billund",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund/Global-Insights-Manager_0000040291",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund",
+          ""
+        ],
+        "postedOn": "Posted 10 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000040056",
+      "title": "Senior Strategy Manager, Product & Marketing Development (PMD)",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund/Senior-Strategy-Manager--Product---Marketing-Development--PMD-_0000040056",
+      "city": "Billund",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund/Senior-Strategy-Manager--Product---Marketing-Development--PMD-_0000040056",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund",
+          ""
+        ],
+        "postedOn": "Posted 10 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000040225",
+      "title": "Global Executive Recruitment Manager (12-Month Contract)",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Copenhagen-Hub---Lvstrde/Global-Executive-Recruitment-Manager---Fixed-Contract_0000040225-1",
+      "city": "Copenhagen Hub - Løvstræde",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Copenhagen-Hub---Lvstrde/Global-Executive-Recruitment-Manager---Fixed-Contract_0000040225-1",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Copenhagen Hub - Løvstræde",
+          ""
+        ],
+        "locationsText": "Denmark",
+        "postedOn": "Posted 11 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000038623",
+      "title": "Senior Business Partner (Senior Account Director) – Our LEGO Agency",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund/Senior-Business-Partner--Senior-Account-Director----Our-LEGO-Agency_0000038623",
+      "city": "Billund",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund/Senior-Business-Partner--Senior-Account-Director----Our-LEGO-Agency_0000038623",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund",
+          ""
+        ],
+        "postedOn": "Posted 13 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000040294",
+      "title": "Senior Specialist CRM Campaign Planning",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Copenhagen-Hub---Lvstrde/Senior-Specialist-CRM-Campaign-Planning_0000040294",
+      "city": "Copenhagen Hub - Løvstræde",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Copenhagen-Hub---Lvstrde/Senior-Specialist-CRM-Campaign-Planning_0000040294",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Copenhagen Hub - Løvstræde",
+          ""
+        ],
+        "locationsText": "Denmark",
+        "postedOn": "Posted 13 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000040346",
+      "title": "Decoration Engineer - Decoration Solutions",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund/Decoration-Engineer---Decoration-Solutions_0000040346",
+      "city": "Billund",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund/Decoration-Engineer---Decoration-Solutions_0000040346",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund",
+          ""
+        ],
+        "postedOn": "Posted 13 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000039788",
+      "title": "Student Worker - MD&I",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund/Student-Worker---MD-I_0000039788",
+      "city": "Billund",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund/Student-Worker---MD-I_0000039788",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund",
+          ""
+        ],
+        "postedOn": "Posted 14 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "student",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000040479",
+      "title": "Sr. Building Experience Platform Specialist - LEGO® DESiGN",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund/Sr-Building-Experience-Platform-Specialist---LEGO--DESiGN_0000040479",
+      "city": "Billund",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund/Sr-Building-Experience-Platform-Specialist---LEGO--DESiGN_0000040479",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund",
+          ""
+        ],
+        "postedOn": "Posted 14 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000039951",
+      "title": "Mould Repairman til MA&Q - Aftenhold",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund-Kornmarken/Mould-Repairman-til-MA-Q---Aftenhold_0000039951",
+      "city": "Billund Kornmarken",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund-Kornmarken/Mould-Repairman-til-MA-Q---Aftenhold_0000039951",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund Kornmarken",
+          ""
+        ],
+        "locationsText": "Denmark",
+        "postedOn": "Posted 15 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000038246",
+      "title": "Robotics & Intelligent Automation Project Lead",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund/Robotics---Intelligent-Automation-Project-Lead_0000038246-1",
+      "city": "Billund",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "hybrid",
+      "work_mode_source": "text",
+      "text": "Job Description\nAre you excited about turning emerging robotics, AI and intelligent automation technologies into practical solutions that can transform industrial operations?\nJoin the LEGO Group to lead robotics and intelligent automation initiatives from early opportunity assessment through feasibility and pilots, helping identify the right technologies for the right business needs.\nThere is no relocation assistance provided for this role.\nCore Responsibilities\nDrive robotics and intelligent automation initiatives from idea generation to feasibility assessment, pilot definition and implementation recommendation.\nIdentify and evaluate relevant use cases where robotics or intelligent automation can improve productivity, quality, ergonomics, safety and flexibility.\nAssess and compare multiple technology options, including:\nTraditional automation\nIndustrial robots\nCobots\nMobile robots\nMachine vision solutions\nAI-enabled robotic systems\nCognitive robotics\nHumanoid robotics where relevant\nEstablish structured decision foundations covering technology maturity, operational fit, safety, integration requirements, business case and scalability.\nLead cross-functional project workstreams and ensure progress across Engineering, Operations, OT, EHS, Quality, IT, Digital, Procurement and Legal.\nWork closely with OT and Engineering to identify where technologies such as robotics, vision systems and AI-enabled automation can create value in industrial and engineering-related applications.\nCollaborate with Digital to ensure alignment with system architecture, integration requirements, data flows and ownership of relevant system-level capabilities.\nPrepare and define pilot concepts, success criteria, governance models and go / no-go recommendations.\nSupport the development of a broader robotics and intelligent automation roadmap for the business area.\nEngage with external vendors, partners and technology providers to evaluate capabilities and opportunities.\nEnsure that new technologies are assessed and introduced in a responsible, safe and business-relevant way.\nContribute to capability building within robotics, AI-enabled automation and digital production technologies.\nPlay your part in our team succeeding\nYou will be part of the MA&OD team, which is part of MA&Q. You will map operational processes and identify automation and robotics opportunities, conduct feasibility studies and structured technology assessments, and develop recommendations and decision material for leadership review.\nYou will define use cases, scope, assumptions and success criteria for pilot activities, while evaluating technical requirements related to robotics, software, programming, sensors, vision systems, data flows and AI components.\nWorking across Operations, Manufacturing Technology, Production Engineering, OT, Quality, EHS, Digital / AI, IT / Cybersecurity, Procurement, Legal / Compliance, HR / Workforce Planning and external technology partners, you will coordinate internal stakeholders and subject matter experts to ensure robust assessments and alignment.\nYou will also support evaluation of integration needs into existing equipment, workflows, OT environments and digital systems, and contribute to business case development, including value potential, investment needs, risks and scaling considerations.\nThe role covers exploration and project leadership across a broad robotics and intelligent automation landscape and is expected to contribute both strategically and operationally\nDo you have what it takes?\nRelevant academic background within engineering, robotics, automation, mechatronics, manufacturing technology, computer science or similar.\nExperience with robotics, automation or advanced production technologies in an industrial environment.\nSolid understanding of robotics technologies and their strengths, limitations and typical industrial use cases.\nTechnical understanding of programming, control logic or software-related disciplines relevant to robotics and automation.\nUnderstanding of data, sensors, machine vision and AI-related technologies in an industrial context.\nGood understanding of industrial integration principles across equipment, OT and digital/system landscapes.\nExperience driving projects independently across multiple stakeholders and functions.\nAbility to translate technical opportunities into business-relevant decision material.\nAnalytical and structured approach to complex technology topics.\nStrong communication skills with the ability to present complex topics in a clear and decision-oriented way.\nSound judgment in balancing innovation potential with operational risk and business value.\nCurious and proactive mindset combined with a practical and responsible approach to implementation\nNice-to-Haves\nExperience with feasibility studies, pilot planning, technology screening or implementation projects.\nKnowledge of industrial safety, compliance, risk assessment and integration practices.\nApplications are reviewed on an ongoing basis. However, please note we do amend or withdraw our jobs and reserve the right to do so at any time, including prior to any advertised closing date. So, if you're interested in this role we encourage you to apply as soon as possible.\nWhat’s in it for you?\nHere is what you can expect:\nFamily Care Leave - We offer enhanced paid leave options for those important times.\nInsurances – All colleagues are covered by our life and disability insurance which provides protection and peace of mind.\nWellbeing - We want our people to feel well and thrive. We offer resources and benefits to nurture physical and mental wellbeing along with opportunities to build community and inspire creativity.\nColleague Discount – We know you'll love to build, so from day 1 you will qualify for our generous colleague discount.\nBonus - We do our best work to succeed together. When goals are reached and if eligible, you'll be rewarded through our bonus scheme.\nYour workplace: Your workplace will be the office, store or factory specified in this advert.\nHybrid Working: Our hybrid work model, Best of Both offers you the option of flexibility to work from home up to two days per week. Your People Leader will discuss the principles of the model, including how this option applies to your role and team.\nLearn more about our benefits, culture and workplace experience here\nChildren are our role models. Their curiosity, creativity and imagination inspire everything we do. We strive to create a diverse, dynamic and inclusive culture of play at the LEGO Group, where everyone feels safe, valued and they belong.\nThe LEGO Group is highly committed to equal employment opportunity and equal pay and seeks to encourage applicants from all backgrounds (eg. sex, gender identity or expression, race/ethnicity, national origin, sexual orientation, disability, age and religion) to apply for roles in our team.\nThe LEGO Group is fully committed to Children’s Rights and Child Wellbeing across the globe. Candidates offered positions with high engagement with children are required to take part in Child Safeguarding Background Screening, as a condition of the offer.\nThank you for sharing our global commitment to Children’s Rights.\nJust imagine building your dream career.\nThen make it real.\nJoin the LEGO® team today.",
+      "external_path": "/job/Billund/Robotics---Intelligent-Automation-Project-Lead_0000038246-1",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund",
+          ""
+        ],
+        "postedOn": "Posted 15 Days Ago",
+        "timeType": "Full time",
+        "location": "Billund",
+        "startDate": "2026-11-25"
+      },
+      "apply_deadline": null,
+      "employment_type": "full-time",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000040392",
+      "title": "Senior Designer, Build & Play Experience - LEGO® DESiGN",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund-Innovation-House/Senior-Designer--Build---Play-Experience---LEGO--DESiGN_0000040392",
+      "city": "Billund Innovation House",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund-Innovation-House/Senior-Designer--Build---Play-Experience---LEGO--DESiGN_0000040392",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund Innovation House",
+          ""
+        ],
+        "locationsText": "Denmark",
+        "postedOn": "Posted 16 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000040328",
+      "title": "Sr Product Manager, Moulding Technologi",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund/Sr-Product-Manager--Moulding-Technologi_0000040328",
+      "city": "Billund",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund/Sr-Product-Manager--Moulding-Technologi_0000040328",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund",
+          ""
+        ],
+        "postedOn": "Posted 17 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000040330",
+      "title": "Software Engineer (C++/BLE/Native)",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund-Project-House/Software-Engineer--C---BLE-Native-_0000040330",
+      "city": "Billund Project House",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "hybrid",
+      "work_mode_source": "text",
+      "text": "Job Description\nAre you a C++ craftsman whose toolbox is filled with the finest instruments for rock-solid Bluetooth connectivity and seamless data transfers?\nThen keep reading and get your application ready!\nOur team ensures reliable Bluetooth connectivity and robust over-the-air data transfers across multiple platforms, including iOS, Android, macOS, and Windows. We prioritize stability, optimizing communication protocols and state machines to handle real-world conditions like signal interference and packet loss. In this role you will contribute to improving connection reliability, refining data transfer mechanisms, and ensuring seamless integration across our supported platforms.\nResponsibilities\nBuild real things in C++: Work hands-on with C++ to develop software that connects physical and digital experiences, learning the system while contributing production code from the start.\nGrow your engineering craft: Write clean, maintainable code, take part in code reviews, and learn from experienced engineers while bringing your own ideas and perspectives.\nExplore connected technology: Work with communication protocols and connected devices. If you already know Bluetooth Low Energy (BLE), native development, or similar technologies, that's great. If not, an eagerness to learn matters just as much.\nMake complex systems easier to understand: Help document state machines, protocols, system behaviour, and the areas you work on so that the whole team can move faster.\nTest what you build: Create and improve automated and integration tests, investigate problems, and help us make our software more reliable.\nWork together: Pair with other developers, contribute to technical discussions, ask questions, experiment, and share what you discover.\nBring energy and ideas: Look for ways we can improve our code, tools, CI/CD pipelines, and everyday development experience. We value curiosity, initiative, and people who enjoy making things better.\nRequirements\nDeep understanding of C++ is essential, especially for implementing communication protocols and managing state machines.\nExperience developing iOS or Android Apps.\nStrong grasp of software architecture, design patterns, and clean code principles to establish and maintain coding standards.\nUnderstanding of CI/CD processes using YAML or equivalent.\nStrong analytical and debugging skills to tackle complex communication protocol issues.\nNice to have\nFamiliarity with BLE communication protocols and translating binary commands into human-readable formats.\nExperience with network and wireless protocols\nKnowledge of Linux OS.\nApplications are reviewed on an ongoing basis. However, please note we do amend or withdraw our jobs and reserve the right to do so at any time, including prior to any advertised closing date. So, if you're interested in this role we encourage you to apply as soon as possible.\nWhat’s in it for you?\nHere is what you can expect:\nFamily Care Leave - We offer enhanced paid leave options for those important times.\nInsurances – All colleagues are covered by our life and disability insurance which provides protection and peace of mind.\nWellbeing - We want our people to feel well and thrive. We offer resources and benefits to nurture physical and mental wellbeing along with opportunities to build community and inspire creativity.\nColleague Discount – We know you'll love to build, so from day 1 you will qualify for our generous colleague discount.\nBonus - We do our best work to succeed together. When goals are reached and if eligible, you'll be rewarded through our bonus scheme.\nYour workplace: Your workplace will be the office, store or factory specified in this advert.\nHybrid Working: Our hybrid work model, Best of Both offers you the option of flexibility to work from home up to two days per week. Your People Leader will discuss the principles of the model, including how this option applies to your role and team.\nLearn more about our benefits, culture and workplace experience here\nChildren are our role models. Their curiosity, creativity and imagination inspire everything we do. We strive to create a diverse, dynamic and inclusive culture of play at the LEGO Group, where everyone feels safe, valued and they belong.\nThe LEGO Group is highly committed to equal employment opportunity and equal pay and seeks to encourage applicants from all backgrounds (eg. sex, gender identity or expression, race/ethnicity, national origin, sexual orientation, disability, age and religion) to apply for roles in our team.\nThe LEGO Group is fully committed to Children’s Rights and Child Wellbeing across the globe. Candidates offered positions with high engagement with children are required to take part in Child Safeguarding Background Screening, as a condition of the offer.\nThank you for sharing our global commitment to Children’s Rights.\nJust imagine building your dream career.\nThen make it real.\nJoin the LEGO® team today.",
+      "external_path": "/job/Billund-Project-House/Software-Engineer--C---BLE-Native-_0000040330",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund Project House",
+          ""
+        ],
+        "locationsText": "Denmark",
+        "postedOn": "Posted 17 Days Ago",
+        "timeType": "Full time",
+        "location": "Billund Project House",
+        "startDate": "2026-11-23"
+      },
+      "apply_deadline": null,
+      "employment_type": "full-time",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000040332",
+      "title": "Director of Service Design",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Copenhagen/Director-of-Service-Design_0000040332",
+      "city": "Copenhagen",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Copenhagen/Director-of-Service-Design_0000040332",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Copenhagen",
+          ""
+        ],
+        "postedOn": "Posted 17 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000040134",
+      "title": "Senior Agile Coach, Manufactoring & Supply Chain Technology",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund/Senior-Agile-Coach--Manufactoring---Supply-Chain-Technology_0000040134",
+      "city": "Billund",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund/Senior-Agile-Coach--Manufactoring---Supply-Chain-Technology_0000040134",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund",
+          ""
+        ],
+        "postedOn": "Posted 17 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000038553",
+      "title": "Senior Manager Specialist",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund/Senior-Manager-Specialist_0000038553",
+      "city": "Billund",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund/Senior-Manager-Specialist_0000038553",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund",
+          ""
+        ],
+        "postedOn": "Posted 22 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000039757",
+      "title": "Creative Play Lead",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund/Creative-Play-Lead_0000039757",
+      "city": "Billund",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund/Creative-Play-Lead_0000039757",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund",
+          ""
+        ],
+        "postedOn": "Posted 23 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000037810",
+      "title": "Head of Branded Product Partnerships, Director",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Copenhagen-Hub---Lvstrde/Head-of-Branded-Product-Partnerships--Director_0000037810-1",
+      "city": "Copenhagen Hub - Løvstræde",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Copenhagen-Hub---Lvstrde/Head-of-Branded-Product-Partnerships--Director_0000037810-1",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Copenhagen Hub - Løvstræde",
+          ""
+        ],
+        "locationsText": "Denmark",
+        "postedOn": "Posted 24 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000040016",
+      "title": "Art Director of Lifestyle Photography (Fixed Term Contract), Visual Studio, Our LEGO Agency",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund/Art-Director-of-Lifestyle-Photography--Fixed-Term-Contract---Visual-Studio--Our-LEGO-Agency_0000040016-1",
+      "city": "Billund",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund/Art-Director-of-Lifestyle-Photography--Fixed-Term-Contract---Visual-Studio--Our-LEGO-Agency_0000040016-1",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund",
+          ""
+        ],
+        "postedOn": "Posted 24 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000036839",
+      "title": "Senior Manager, B2B Design Experience",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Copenhagen-Hub---Lvstrde/Senior-Manager--B2B-Design-Experience_0000036839",
+      "city": "Copenhagen Hub - Løvstræde",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Copenhagen-Hub---Lvstrde/Senior-Manager--B2B-Design-Experience_0000036839",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Copenhagen Hub - Løvstræde",
+          ""
+        ],
+        "locationsText": "Denmark",
+        "postedOn": "Posted 27 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000040137",
+      "title": "Finance Business Controller",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund/Finance-Business-Controller_0000040137",
+      "city": "Billund",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund/Finance-Business-Controller_0000040137",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund",
+          ""
+        ],
+        "postedOn": "Posted 27 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000039825",
+      "title": "Industrial Architect, Global Workplace Projects – NextGen Factory",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund/Industrial-Architect--Global-Workplace-Projects---NextGen-Factory_0000039825",
+      "city": "Billund",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund/Industrial-Architect--Global-Workplace-Projects---NextGen-Factory_0000039825",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund",
+          ""
+        ],
+        "postedOn": "Posted 28 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000039912",
+      "title": "Senior Digital Product Manager",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund/Senior-Digital-Product-Manager_0000039912",
+      "city": "Billund",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund/Senior-Digital-Product-Manager_0000039912",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund",
+          ""
+        ],
+        "postedOn": "Posted 28 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000039958",
+      "title": "Vice President, LEGOLAND Strategy & Partnership",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund/Vice-President--LEGOLAND-Strategy---Partnership_0000039958",
+      "city": "Billund",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund/Vice-President--LEGOLAND-Strategy---Partnership_0000039958",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund",
+          ""
+        ],
+        "postedOn": "Posted 29 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000039568",
+      "title": "Senior Project Manager - Electronic Process Engineering",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Budapest/Senior-Project-Manager---Electronic-Process-Engineering_0000039568",
+      "city": "Budapest",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Budapest/Senior-Project-Manager---Electronic-Process-Engineering_0000039568",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Budapest",
+          ""
+        ],
+        "locationsText": "Denmark",
+        "postedOn": "Posted 30+ Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000039540",
+      "title": "Fixture Development Manager - LBR & LCS",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Copenhagen-Hub---Lvstrde/Fixture-Development-Manager---LBR---LCS_0000039540",
+      "city": "Copenhagen Hub - Løvstræde",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Copenhagen-Hub---Lvstrde/Fixture-Development-Manager---LBR---LCS_0000039540",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Copenhagen Hub - Løvstræde",
+          ""
+        ],
+        "locationsText": "Denmark",
+        "postedOn": "Posted 30+ Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000039637",
+      "title": "Associate Creative Director, Copy – Social, Our LEGO Agency",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Copenhagen-Hub---Lvstrde/Associate-Creative-Director--Copy---Social--Our-LEGO-Agency_0000039637",
+      "city": "Copenhagen Hub - Løvstræde",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Copenhagen-Hub---Lvstrde/Associate-Creative-Director--Copy---Social--Our-LEGO-Agency_0000039637",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Copenhagen Hub - Løvstræde",
+          ""
+        ],
+        "locationsText": "Denmark",
+        "postedOn": "Posted 30+ Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000038973",
+      "title": "Senior Creative Manager",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund/Senior-Creative-Manager_0000038973",
+      "city": "Billund",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund/Senior-Creative-Manager_0000038973",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund",
+          ""
+        ],
+        "postedOn": "Posted 30+ Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000038974",
+      "title": "Experiences Concept Designer",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund/Experiences-Concept-Designer_0000038974",
+      "city": "Billund",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund/Experiences-Concept-Designer_0000038974",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund",
+          ""
+        ],
+        "postedOn": "Posted 30+ Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000039448",
+      "title": "Plastmager til KOM Change Over, Nathold",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund-Kornmarken/Plastic-Maker---Night-Shift_0000039448",
+      "city": "Billund Kornmarken",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund-Kornmarken/Plastic-Maker---Night-Shift_0000039448",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund Kornmarken",
+          ""
+        ],
+        "locationsText": "Denmark",
+        "postedOn": "Posted 30+ Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000039707",
+      "title": "Head of Passion, Music",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund/Head-of-Passion--Music_0000039707",
+      "city": "Billund",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund/Head-of-Passion--Music_0000039707",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund",
+          ""
+        ],
+        "postedOn": "Posted 30+ Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000039408",
+      "title": "Senior Software Engineer - SAP BTP",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Copenhagen/Senior-Software-Engineer---SAP-BTP_0000039408",
+      "city": "Copenhagen",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "hybrid",
+      "work_mode_source": "text",
+      "text": "Job Description\nJust imagine creating the integration layer that helps products, platforms and business applications work together. Then make it real.\nAbout the role\nAs our Senior Engineer, SAP BTP, you’ll connect source and target applications through SAP Business Technology Platform. You’ll define, document, test and validate business integration logic, turning functional requirements into dependable technical mappings. Working closely with solution architects and product teams, you’ll create and support integrations that help different platforms grow.\nRequired Qualifications\nBuilt integrations between source and target applications using SAP BTP\nTroubleshot SAP BTP integration solutions connecting source and target applications\nTested and validated business integration logic on SAP BTP\nTranslated functional requirements into technical integration mappings with solution architects\nPreferred Qualifications\nDesigned SAP BTP integrations supporting Kinaxis Maestro and enterprise resource planning transformation work\nMapped application data and business requirements into SAP BTP integration logic\nWhat you'll build\nCreate, develop and support integration solutions through SAP Business Technology Platform\nDefine and document the logic connecting source and target applications\nTranslate functional requirements into clear technical integration mappings\nTest and validate integrations before they’re used by product teams\nSupport integration work involving Kinaxis Maestro and enterprise resource planning transformation\nHelp products and platforms exchange information through reliable integration solutions\nIf you’ve worked in a role where you created integrations or developed integration solutions through projects or daily operations, you’ll feel at home here. What matters most is the quality of your delivery and the contribution you make to the team.\nLife on the team\nYou’ll join the Manufacturing and Supply Chain Technology team, helping LEGO® products and platforms interact effectively. Our internal colleagues are based across Billund, Copenhagen and Singapore, working alongside external team members. There’s room to develop within the position and beyond it. You’ll solve problems, take ownership and respond constructively to change. Critical thinking and confidence working with data will help you strengthen our solutions and the way we work together.\nWhat success looks like\nYou’ll become a valued contributor to the team’s integration landscape, delivering high-quality solutions and helping colleagues address technical challenges. Over the next 12–18 months, the team will focus on Kinaxis Maestro integrations and extensive testing and transformation work for the enterprise resource planning programme through 2027 and 2028. You’ll work closely with solution architects, platform colleagues, product teams and the business stakeholders who depend on these integrations.\n#LI-JB1\nApplications are reviewed on an ongoing basis. However, please note we do amend or withdraw our jobs and reserve the right to do so at any time, including prior to any advertised closing date. So, if you're interested in this role we encourage you to apply as soon as possible.\nWhat’s in it for you?\nHere is what you can expect:\nFamily Care Leave - We offer enhanced paid leave options for those important times.\nInsurances – All colleagues are covered by our life and disability insurance which provides protection and peace of mind.\nWellbeing - We want our people to feel well and thrive. We offer resources and benefits to nurture physical and mental wellbeing along with opportunities to build community and inspire creativity.\nColleague Discount – We know you'll love to build, so from day 1 you will qualify for our generous colleague discount.\nBonus - We do our best work to succeed together. When goals are reached and if eligible, you'll be rewarded through our bonus scheme.\nYour workplace: Your workplace will be the office, store or factory specified in this advert.\nHybrid Working: Our hybrid work model, Best of Both offers you the option of flexibility to work from home up to two days per week. Your People Leader will discuss the principles of the model, including how this option applies to your role and team.\nLearn more about our benefits, culture and workplace experience here\nChildren are our role models. Their curiosity, creativity and imagination inspire everything we do. We strive to create a diverse, dynamic and inclusive culture of play at the LEGO Group, where everyone feels safe, valued and they belong.\nThe LEGO Group is highly committed to equal employment opportunity and equal pay and seeks to encourage applicants from all backgrounds (eg. sex, gender identity or expression, race/ethnicity, national origin, sexual orientation, disability, age and religion) to apply for roles in our team.\nThe LEGO Group is fully committed to Children’s Rights and Child Wellbeing across the globe. Candidates offered positions with high engagement with children are required to take part in Child Safeguarding Background Screening, as a condition of the offer.\nThank you for sharing our global commitment to Children’s Rights.\nJust imagine building your dream career.\nThen make it real.\nJoin the LEGO® team today.",
+      "external_path": "/job/Copenhagen/Senior-Software-Engineer---SAP-BTP_0000039408",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Copenhagen",
+          ""
+        ],
+        "postedOn": "Posted 30+ Days Ago",
+        "timeType": "Full time",
+        "location": "Copenhagen",
+        "startDate": "2026-10-30"
+      },
+      "apply_deadline": null,
+      "employment_type": "full-time",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000039277",
+      "title": "Staff Engineer",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Copenhagen/Staff-Solution-Architect_0000039277-1",
+      "city": "Copenhagen",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Copenhagen/Staff-Solution-Architect_0000039277-1",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Copenhagen",
+          ""
+        ],
+        "postedOn": "Posted 30+ Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000037252",
+      "title": "Senior Software Engineer (C++/C)",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund-Project-House/Senior-Software-Engineer--C---C-_0000037252",
+      "city": "Billund Project House",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "hybrid",
+      "work_mode_source": "text",
+      "text": "Job Description\nExpert in building game play features and developing engine tech?\nThen get your application ready, we're looking for you!\nPlay Software drives technology enabled play; where LEGO play sets are combined with electronic hardware and software to build a Play experience.\nAs part of the Play Experience team, you will be a central part of the Play Software organization as we drive to bring advanced technology in-house, working across all technical teams, while always focusing on the experience of LEGO fans of all ages.\nResponsibilities\nWe are looking for a Senior Software Engineer with strong expertise in designing and building high-performance core engines and software platforms. You will design and develop software components that enables the teams to create engaging play experiences using physical capabilities such as motion, sound and colour detection. Through robust and reusable software, you will help bring our tech-enabled toys to life.\nYou will take ownership of key engine components, solve complex challenges in the system. Work closely with Lead Engineer and other stakeholders, you will help establish a robust and maintainable foundation for future capabilities.\nDesign, implement, maintain and optimize core engine through software components.\nTake ownership of complex technical challenges, hands-on in implementation, testing and resolving issues across the platform stack.\nOptimise performance, resource utilisation and reliability in constrained systems, identifying bottlenecks and challenges, and implementing effective solutions.\nContribute to technical design discussions, evaluate implementation trade-offs and recommend improvements to the architecture and software components.\nMaintain high engineering standards through code reviews, automated testing, documentation and continues integration practices.\nCollaborate closely with Engineering Leads and System Architects from the Software and Firmware domains to ensure your work is optimized and efficient on physical platforms.\nIdentify opportunities to improve engineering processes, development workflows to enhance team efficiency and software quality\nRequirements\nStrong software engineering experience in developing complex system, core platforms, frameworks or engines.\nDemonstrated ability to analyse complex technical problems, make engineering trade-offs and communicate decisions clearly.\nStrong software development skills, fluent in C++/C.\nExperience with Domain Specific Languages (DSL).\nDemonstrated track record of successfully delivering engineering projects within team, achieving objectives and milestones.\nDemonstrate ability to balance user experience and technical constraints to deliver effective solutions.\nExperience in using task management software like Jira.\nExperience using GitHub for code management.\nNice to have:\nExperience with connected toys, wearables, IoT or other hardware-software products (BLE, NFC/RFID, sensors, low-power devices).\nExperience with game engines (Unity, Unreal, Godot) and building designer-facing tools and data-driven content pipelines.\nAudio programming or interactive sound design experience.\nExperience designing play for children, including playtesting with kids and working within child safety and privacy regulations.\nA passion for LEGO play and a curiosity for inventing new forms of play.\nApplications are reviewed on an ongoing basis. However, please note we do amend or withdraw our jobs and reserve the right to do so at any time, including prior to any advertised closing date. So, if you're interested in this role we encourage you to apply as soon as possible.\nWhat’s in it for you?\nHere is what you can expect:\nFamily Care Leave - We offer enhanced paid leave options for those important times.\nInsurances – All colleagues are covered by our life and disability insurance which provides protection and peace of mind.\nWellbeing - We want our people to feel well and thrive. We offer resources and benefits to nurture physical and mental wellbeing along with opportunities to build community and inspire creativity.\nColleague Discount – We know you'll love to build, so from day 1 you will qualify for our generous colleague discount.\nBonus - We do our best work to succeed together. When goals are reached and if eligible, you'll be rewarded through our bonus scheme.\nYour workplace: Your workplace will be the office, store or factory specified in this advert.\nHybrid Working: Our hybrid work model, Best of Both offers you the option of flexibility to work from home up to two days per week. Your People Leader will discuss the principles of the model, including how this option applies to your role and team.\nLearn more about our benefits, culture and workplace experience here\nChildren are our role models. Their curiosity, creativity and imagination inspire everything we do. We strive to create a diverse, dynamic and inclusive culture of play at the LEGO Group, where everyone feels safe, valued and they belong.\nThe LEGO Group is highly committed to equal employment opportunity and equal pay and seeks to encourage applicants from all backgrounds (eg. sex, gender identity or expression, race/ethnicity, national origin, sexual orientation, disability, age and religion) to apply for roles in our team.\nThe LEGO Group is fully committed to Children’s Rights and Child Wellbeing across the globe. Candidates offered positions with high engagement with children are required to take part in Child Safeguarding Background Screening, as a condition of the offer.\nThank you for sharing our global commitment to Children’s Rights.\nJust imagine building your dream career.\nThen make it real.\nJoin the LEGO® team today.",
+      "external_path": "/job/Billund-Project-House/Senior-Software-Engineer--C---C-_0000037252",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund Project House",
+          ""
+        ],
+        "locationsText": "United Kingdom; Denmark",
+        "postedOn": "Posted 30+ Days Ago",
+        "timeType": "Full time",
+        "location": "Billund Project House",
+        "additionalLocations": [
+          "London Hub"
+        ],
+        "startDate": "2026-10-28"
+      },
+      "apply_deadline": null,
+      "employment_type": "full-time",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000037405",
+      "title": "Project Manager, Branded Channels Construction",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Copenhagen-Hub---Lvstrde/Project-Manager--Branded-Channels-Construction_0000037405",
+      "city": "Copenhagen Hub - Løvstræde",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Copenhagen-Hub---Lvstrde/Project-Manager--Branded-Channels-Construction_0000037405",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Copenhagen Hub - Løvstræde",
+          ""
+        ],
+        "locationsText": "Denmark",
+        "postedOn": "Posted 30+ Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000038318",
+      "title": "Staff Engineer - Enterprise Integration & APIs",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund/Staff-Engineer---Enterprise-Integration---APIs_0000038318",
+      "city": "Billund",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund/Staff-Engineer---Enterprise-Integration---APIs_0000038318",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund",
+          ""
+        ],
+        "postedOn": "Posted 30+ Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000039024",
+      "title": "Vice President, Head of Global Insights",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund/Vice-President--Head-of-Global-Insights_0000039024-1",
+      "city": "Billund",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund/Vice-President--Head-of-Global-Insights_0000039024-1",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund",
+          ""
+        ],
+        "postedOn": "Posted 30+ Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000037933",
+      "title": "Vice President, Strategy & Transformation",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund/Vice-President--Strategy---Transformation_0000037933-1",
+      "city": "Billund",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund/Vice-President--Strategy---Transformation_0000037933-1",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund",
+          ""
+        ],
+        "postedOn": "Posted 30+ Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000038082",
+      "title": "Head of LEGO Discovery Center Operations",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund/Head-of-LEGO-Discovery-Center-Operations_0000038082-1",
+      "city": "Billund",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund/Head-of-LEGO-Discovery-Center-Operations_0000038082-1",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund",
+          ""
+        ],
+        "postedOn": "Posted 30+ Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000037757",
+      "title": "Senior Vice President, Manufacturing & Supply Chain Technology",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund/Senior-Vice-President--Manufacturing---Supply-Chain-Technology_0000037757-1",
+      "city": "Billund",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund/Senior-Vice-President--Manufacturing---Supply-Chain-Technology_0000037757-1",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund",
+          ""
+        ],
+        "postedOn": "Posted 30+ Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000035544",
+      "title": "Senior Interactive Systems Designer - LEGO® DESiGN",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund/Senior-Interactive-Systems-Designer---LEGO--DESiGN_0000035544",
+      "city": "Billund",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund/Senior-Interactive-Systems-Designer---LEGO--DESiGN_0000035544",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund",
+          ""
+        ],
+        "locationsText": "Denmark",
+        "postedOn": "Posted 30+ Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "0000034976",
+      "title": "VP Product Experience, LEGO Education",
+      "url": "https://lego.wd103.myworkdayjobs.com/LEGO_External/job/Billund/VP-Product-Experience--LEGO-Education_0000034976",
+      "city": "Billund",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Billund/VP-Product-Experience--LEGO-Education_0000034976",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "Billund",
+          ""
+        ],
+        "postedOn": "Posted 30+ Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    }
+  ]
+}

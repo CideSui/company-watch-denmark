@@ -1,0 +1,299 @@
+{
+  "company_id": "gn",
+  "snapshot_date": "2026-12-10",
+  "status": "complete",
+  "http_status": 200,
+  "error": null,
+  "requests": 4,
+  "bytes": 18859,
+  "seconds": 8.466,
+  "raw_count": 11,
+  "warnings": [],
+  "detail_fetches_eligible": 2,
+  "detail_fetches_performed": 2,
+  "postings": [
+    {
+      "source_job_id": "R30967",
+      "title": "Head of Treasury, Hearing",
+      "url": "https://gn.wd3.myworkdayjobs.com/GN-Careers/job/Ballerup/Head-of-Treasury--Hearing_R30967",
+      "city": "Ballerup",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Ballerup/Head-of-Treasury--Hearing_R30967",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "R30967"
+        ],
+        "locationsText": "Ballerup",
+        "postedOn": "Posted Today"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "R30946",
+      "title": "Head of Cybersecurity & Network, Digital Data & Insights, GN Hearing",
+      "url": "https://gn.wd3.myworkdayjobs.com/GN-Careers/job/Ballerup/Head-of-Cybersecurity---Network--Digital-Data---Insights--GN-Hearing_R30946",
+      "city": "Ballerup",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "not stated",
+      "work_mode_source": null,
+      "text": "Are you ready to shape and oversee the security, resilience, and performance of GN Hearing’s global IT infrastructure? We are looking for a Head of Cybersecurity & Network who will set the direction for our network and cybersecurity capabilities while ensuring reliable day-to-day operations, proactive risk management, and high-quality service delivery across GN Hearing.\nIn the role of our new Head of Cybersecurity & Network in Digital Data & Insights (DDI), Enterprise Platforms & Security, you will manage the strategic direction and daily operations of our global network and cybersecurity functions.\nThe team you will be part of:\nYou will join DDI’s Enterprise Platforms & Security function, responsible for enabling secure, reliable, and scalable technology services across GN Hearing. The function works closely with business units, enterprise architecture, IT leadership, and external partners to ensure that technology capabilities support evolving business needs.\nYou will manage the IT Network and IT Security teams and promote a collaborative, accountable, and service-oriented culture. Together, the team aspires to continuously improve how GN Hearing protects its digital environment and connects colleagues, customers, and partners globally.\nYour contribution is appreciated, and you will:\nManage, coach, and develop the IT Network and IT Security teams, creating clarity, collaboration, and accountability\nDefine and deliver an integrated strategy and roadmap for global network infrastructure and cybersecurity capabilities\nEnsure reliable monitoring, availability, performance, and continuous improvement across network and security operations\nDevelop proactive threat prevention practices and coordinate incident response to mitigate cyber threats and security incidents\nUse the CIS-18 framework to assess, improve, and report on GN Hearing’s security maturity across relevant areas\nManage department budgets, resource planning, and targeted infrastructure and security improvement projects\nOversee vendors, managed service providers, and consultants, ensuring contractual commitments, service levels, and delivery quality are met\nTo perform well in the role, we imagine that you:\nBring leadership experience from enterprise network and cybersecurity functions in a complex, international organisation\nHave a solid understanding of enterprise network architecture, including WAN/LAN, cloud networking, and zero-trust principles\nMay have experience with security governance frameworks such as CIS-18, ISO 27001, or NIST\nBring sound judgement in managing risk, priorities, budgets, vendors, and operational improvements\nCommunicate clearly with technical teams, executive stakeholders, business colleagues, and external partners\nWe encourage you to apply\nEven if you don’t match all the above-mentioned skills, we welcome your application if you think you have transferable skills. We highly value a mindset and motivation that align with our core values, to not only ensure growth for you, but for your team and the wider GN Hearing organization as well.\nWe are focused on an inclusive recruitment process\nAll applicants will receive equal consideration for employment. As such, we encourage you to submit your CV without a photo to ensure an equal and fair application process.\nShould you have any special requirements for the interview, please let the Hiring Manager know upon accepting the invitation to the interview.\nHow to apply?\nUse the ‘APPLY’ link no later than 20 December 2026. Applications are assessed continuously, so don’t wait to send yours.\nOn a time crunch? Feel free to only submit your up-to-date CV, including a few sentences outlining your motivation for applying – quick and easy.\nJoin us in bringing people closer\nGN Hearing brings people closer through our advanced intelligent hearing solutions. Inspired by people and motivated by innovation, we deliver technology that enhances the senses of hearing and sight. We enable people with hearing loss to overcome real-life problems, improve communication and collaboration for businesses.\nWe hope you will join us on this journey and look forward to receiving your application.",
+      "external_path": "/job/Ballerup/Head-of-Cybersecurity---Network--Digital-Data---Insights--GN-Hearing_R30946",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "R30946"
+        ],
+        "locationsText": "Ballerup",
+        "postedOn": "Posted 2 Days Ago",
+        "timeType": "Full time",
+        "jobReqId": "R30946",
+        "location": "Ballerup",
+        "startDate": "2026-12-08"
+      },
+      "apply_deadline": null,
+      "employment_type": "full-time",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "R30804",
+      "title": "Quality Engineer, GN Hearing, Præstø",
+      "url": "https://gn.wd3.myworkdayjobs.com/GN-Careers/job/Prst/Quality-Engineer--GN-Hearing--Prst_R30804-1",
+      "city": "Præstø",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Prst/Quality-Engineer--GN-Hearing--Prst_R30804-1",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "R30804"
+        ],
+        "locationsText": "Præstø",
+        "postedOn": "Posted 3 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "R30929",
+      "title": "Business Intelligence Manager – FP&A & BI, GN Hearing",
+      "url": "https://gn.wd3.myworkdayjobs.com/GN-Careers/job/Ballerup/Business-Intelligence-Manager---FP-A---BI--GN-Hearing_R30929-1",
+      "city": "Ballerup",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Ballerup/Business-Intelligence-Manager---FP-A---BI--GN-Hearing_R30929-1",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "R30929"
+        ],
+        "locationsText": "Ballerup",
+        "postedOn": "Posted 6 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "R30840",
+      "title": "Regulatory Product Surveillance Specialist",
+      "url": "https://gn.wd3.myworkdayjobs.com/GN-Careers/job/Ballerup/Regulatory-Product-Surveillance-Specialist_R30840-2",
+      "city": "Ballerup",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Ballerup/Regulatory-Product-Surveillance-Specialist_R30840-2",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "R30840"
+        ],
+        "locationsText": "Ballerup",
+        "postedOn": "Posted 7 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "R30823",
+      "title": "IT Security Specialist, Digital Data & IT (DDI), GN Hearing",
+      "url": "https://gn.wd3.myworkdayjobs.com/GN-Careers/job/Ballerup/IT-Security-Specialist--Digital-Data---IT--DDI---GN-Hearing_R30823",
+      "city": "Ballerup",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "hybrid",
+      "work_mode_source": "text",
+      "text": "Help safeguard GN Hearing’s global IT landscape by identifying, investigating, and reducing cyber risks across cloud, on-premises, and hybrid environments.\nWe are looking for an IT Security Specialist in GNIT, Enterprise Platforms & Security team to act as a technical escalation point for security operations, connecting our external SOC, internal IT teams, and CISO organization to enhance GN Hearing’s cyber resilience.\nThe Team you will be part of:\nThe GNIT, Enterprise Platforms & Security team enables secure, reliable, and scalable technology across GN Hearing. We work across global infrastructure, platforms, and business functions to manage cyber risk while supporting technology that helps people communicate, collaborate, and experience the world through sound.\nYou will join a collaborative team that values knowledge sharing, pragmatic problem-solving, and continuous improvement. Together, we aim to build a secure technology environment where security is integrated into everyday decisions and changes.\nYour contribution is appreciated, and you will:\nInvestigate, contain, and remediate escalated security incidents across Microsoft Sentinel, Microsoft Defender XDR, Entra ID, Azure, Windows, and Linux environments\nCoordinate incident response activities with the external SOC, IT Support, and relevant platform teams, and turn lessons learned into improved workflows and playbooks\nConfigure, tune, and maintain Microsoft Sentinel and Microsoft Defender XDR to improve detection quality and reduce false positives\nDevelop and refine analytic rules, automated response actions, and proactive threat-hunting activities using Kusto Query Language (KQL)\nAssess vulnerability disclosures, threat intelligence, and vendor security advisories, coordinating risk-based remediation with system owners\nReview security implications in projects, solutions, change requests, and exception requests, providing practical recommendations across cloud, on-premises, and hybrid environments\nManage security service requests, support phishing simulation campaigns, and provide clear monthly reporting on incidents, threat trends, and priorities\nTo perform well in the role, we imagine that you:\nBring experience from security operations, incident response, or IT security in an enterprise environment\nHave solid operational knowledge of Microsoft Sentinel, Microsoft Defender XDR, Entra ID, Azure security controls, and KQL\nMay have experience assessing security risks across Windows, Linux, Active Directory, and hybrid cloud architectures\nWork well with others across technical and non-technical teams, including external service providers, and communicate technical findings clearly\nBring a structured, curious, and risk-aware approach with the ability to organize priorities and respond steadily during security incidents\nWe encourage you to apply\nEven if you don’t match all the above-mentioned skills, we welcome your application if you think you have transferable skills. We highly value a mindset and motivation that align with our core values, to not only ensure growth for you, but for your team and the wider GN Hearing organization as well.\nWe are focused on an inclusive recruitment process\nAll applicants will receive equal consideration for employment. As such, we encourage you to submit your CV without a photo to ensure an equal and fair application process.\nShould you have any special requirements for the interview, please let the Hiring Manager know upon accepting the invitation to the interview.\nHow to apply?\nUse the ‘APPLY’ link no later than 20 December 2026. Applications are assessed continuously, so don’t wait to send yours.\nOn a time crunch? Feel free to only submit your up-to-date CV, including a few sentences outlining your motivation for applying – quick and easy.\nJoin us in bringing people closer\nGN Hearing brings people closer through our advanced intelligent hearing, audio, video, and gaming solutions. Inspired by people and motivated by innovation, we deliver technology that enhances the senses of hearing and sight. We enable people with hearing loss to overcome real-life problems, improve communication and collaboration for businesses, and provide great experiences for audio and gaming users.\nGN Store Nord A/S has entered into a definitive agreement for the sale of GN’s Hearing business to Amplifon S.p.A. to create a global leader in audiology. For GN Group, this creates an opportunity to expand our position in the large audio and video peripherals markets. Read more about the announcement here.\nWe hope you will join us on this journey and look forward to receiving your application.",
+      "external_path": "/job/Ballerup/IT-Security-Specialist--Digital-Data---IT--DDI---GN-Hearing_R30823",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "R30823"
+        ],
+        "locationsText": "Ballerup",
+        "postedOn": "Posted 10 Days Ago",
+        "timeType": "Full time",
+        "jobReqId": "R30823",
+        "location": "Ballerup",
+        "startDate": "2026-11-30"
+      },
+      "apply_deadline": null,
+      "employment_type": "full-time",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "R30850",
+      "title": "Regulatory & Lifecycle Compliance Specialist, GN Hearing",
+      "url": "https://gn.wd3.myworkdayjobs.com/ReSoundCareers/job/Ballerup/Regulatory---Lifecycle-Compliance-Specialist--GN-Hearing_R30850",
+      "city": "Ballerup",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Ballerup/Regulatory---Lifecycle-Compliance-Specialist--GN-Hearing_R30850",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "R30850"
+        ],
+        "locationsText": "Ballerup",
+        "postedOn": "Posted Yesterday"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "R30959",
+      "title": "Student Assistant, Test Development, GN Hearing",
+      "url": "https://gn.wd3.myworkdayjobs.com/ReSoundCareers/job/Ballerup/Student-Assistant--Test-Development--GN-Hearing_R30959-2",
+      "city": "Ballerup",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Ballerup/Student-Assistant--Test-Development--GN-Hearing_R30959-2",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "R30959"
+        ],
+        "locationsText": "Ballerup",
+        "postedOn": "Posted Yesterday"
+      },
+      "apply_deadline": null,
+      "employment_type": "student",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "R30958",
+      "title": "Head of HR Technology to GN Hearing",
+      "url": "https://gn.wd3.myworkdayjobs.com/ReSoundCareers/job/Ballerup/Head-of-HR-Technology-to-GN-Hearing_R30958",
+      "city": "Ballerup",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Ballerup/Head-of-HR-Technology-to-GN-Hearing_R30958",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "R30958"
+        ],
+        "locationsText": "Ballerup",
+        "postedOn": "Posted Yesterday"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "R30929",
+      "title": "Business Intelligence Manager – FP&A & BI, GN Hearing",
+      "url": "https://gn.wd3.myworkdayjobs.com/ReSoundCareers/job/Ballerup/Business-Intelligence-Manager---FP-A---BI--GN-Hearing_R30929",
+      "city": "Ballerup",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Ballerup/Business-Intelligence-Manager---FP-A---BI--GN-Hearing_R30929",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "R30929"
+        ],
+        "locationsText": "Ballerup",
+        "postedOn": "Posted 6 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "R30840",
+      "title": "Regulatory Product Surveillance Specialist",
+      "url": "https://gn.wd3.myworkdayjobs.com/ReSoundCareers/job/Ballerup/Regulatory-Product-Surveillance-Specialist_R30840-1",
+      "city": "Ballerup",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Ballerup/Regulatory-Product-Surveillance-Specialist_R30840-1",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "R30840"
+        ],
+        "locationsText": "Ballerup",
+        "postedOn": "Posted 7 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    }
+  ]
+}

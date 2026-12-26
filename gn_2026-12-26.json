@@ -1,0 +1,320 @@
+{
+  "company_id": "gn",
+  "snapshot_date": "2026-12-26",
+  "status": "complete",
+  "http_status": 200,
+  "error": null,
+  "requests": 3,
+  "bytes": 13043,
+  "seconds": 5.868,
+  "raw_count": 12,
+  "warnings": [],
+  "detail_fetches_eligible": 1,
+  "detail_fetches_performed": 1,
+  "postings": [
+    {
+      "source_job_id": "R28822",
+      "title": "Danish Speaking Sales Representative",
+      "url": "https://gn.wd3.myworkdayjobs.com/GN-Careers/job/Ballerup/Danish-Speaking-Sales-Representative_R28822-1",
+      "city": "Ballerup",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Ballerup/Danish-Speaking-Sales-Representative_R28822-1",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "R28822"
+        ],
+        "locationsText": "Ballerup",
+        "postedOn": "Posted 5 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "R31012",
+      "title": "Manager - Salesforce CRM & Pricing, Digital Data & Insights (DDI), Hearing",
+      "url": "https://gn.wd3.myworkdayjobs.com/GN-Careers/job/Ballerup/Manager---Salesforce-CRM---Pricing--Digital-Data---Insights--DDI---Hearing_R31012",
+      "city": "Ballerup",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Ballerup/Manager---Salesforce-CRM---Pricing--Digital-Data---Insights--DDI---Hearing_R31012",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "R31012"
+        ],
+        "locationsText": "Ballerup",
+        "postedOn": "Posted 11 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "R31013",
+      "title": "Manager - Salesforce Service & Platform, Digital Data & Insights (DDI), Hearing",
+      "url": "https://gn.wd3.myworkdayjobs.com/GN-Careers/job/Ballerup/Manager---Salesforce-Service---Platform--Digital-Data---Insights--DDI---Hearing_R31013",
+      "city": "Ballerup",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Ballerup/Manager---Salesforce-Service---Platform--Digital-Data---Insights--DDI---Hearing_R31013",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "R31013"
+        ],
+        "locationsText": "Ballerup",
+        "postedOn": "Posted 11 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "R30840",
+      "title": "Regulatory Product Surveillance Specialist",
+      "url": "https://gn.wd3.myworkdayjobs.com/GN-Careers/job/Ballerup/Regulatory-Product-Surveillance-Specialist_R30840-2",
+      "city": "Ballerup",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Ballerup/Regulatory-Product-Surveillance-Specialist_R30840-2",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "R30840"
+        ],
+        "locationsText": "Ballerup",
+        "postedOn": "Posted 23 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "R31116",
+      "title": "Student Assistant, Platform Development & Delivery, GN Hearing",
+      "url": "https://gn.wd3.myworkdayjobs.com/ReSoundCareers/job/Ballerup/Student-Assistant--Platform-Development---Delivery--GN-Hearing_R31116",
+      "city": "Ballerup",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Ballerup/Student-Assistant--Platform-Development---Delivery--GN-Hearing_R31116",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "R31116"
+        ],
+        "locationsText": "Ballerup",
+        "postedOn": "Posted Yesterday"
+      },
+      "apply_deadline": null,
+      "employment_type": "student",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "R31071",
+      "title": "Global Lean Transformation Manager, GN Hearing",
+      "url": "https://gn.wd3.myworkdayjobs.com/ReSoundCareers/job/Ballerup/Global-Lean-Transformation-Manager--GN-Hearing_R31071",
+      "city": "Ballerup",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Ballerup/Global-Lean-Transformation-Manager--GN-Hearing_R31071",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "R31071"
+        ],
+        "locationsText": "Ballerup",
+        "postedOn": "Posted 5 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "R29479",
+      "title": "Radio Frequency Engineer",
+      "url": "https://gn.wd3.myworkdayjobs.com/ReSoundCareers/job/Ballerup/Senior-RF-Engineer_R29479",
+      "city": "Ballerup",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Ballerup/Senior-RF-Engineer_R29479",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "R29479"
+        ],
+        "locationsText": "Ballerup",
+        "postedOn": "Posted 9 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "R29746",
+      "title": "QA Developer for Embedded Software Solutions",
+      "url": "https://gn.wd3.myworkdayjobs.com/ReSoundCareers/job/Ballerup/QA-Developer-for-Embedded-Software-Solutions_R29746",
+      "city": "Ballerup",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "hybrid",
+      "work_mode_source": "text",
+      "text": "As a QA Developer, you will help optimize and evolve our testing processes for embedded software.\nYou will collaborate closely with development teams to ensure reliable software functionality in our hearing solutions. You will specify and verify embedded software tests, with a particular focus on test automation and the development of tools and test systems for firmware testing.\nWelcome to GN Hearing!\nThe Team you will be part of:\nAt GN Hearing, we combine scientific research with deep expertise in advanced hearing aids and accessories.\nYou will join Test Development, a team of 11 developers working closely with our Agile teams. Together, we develop, specify and verify features and integrated product platforms to ensure robust software functionality in new devices and products.\nWe promote a collaborative environment where colleagues share knowledge, take ownership and continuously improve how we work.\nYour contribution is appreciated, and you will:\nSpecify, plan, execute and evaluate embedded software tests, and communicate findings clearly to development teams\nVerify the behaviour of signal processing algorithms, wireless protocols and operating systems\nReview software requirements and design documentation to support testable, reliable solutions\nFollow up on test results and provide clear reporting and input to developers\nContribute to compliance with internal requirements, relevant standards and regulations\nDevelop and improve test automation, tools and test environments for firmware testing\nCollaborate with Agile teams to improve testing processes and support effective software delivery\nTo perform well in the role, we imagine that you:\nBring an educational background in computer science, engineering or a related field\nHave experience with software testing, verification and test automation using C#, or another object-oriented programming language\nBring a structured and proactive approach to planning work, following through on activities and improving ways of working\nMay have technical knowledge of wireless protocols, hardware and software integration, or DevOps\nCommunicate clearly in proficient written and spoken English and collaborate well with colleagues across the organization\nWe pride ourselves on encouraging flexible work whenever possible. We trust our people to fulfill their responsibilities, to know when in-person collaboration is better than hybrid, and to be present when it's needed most.\nWe are focused on an inclusive recruitment process\nAll applicants will receive equal consideration for employment. As such, we encourage you to submit your CV without a photo to ensure an equal and fair application process.\nShould you have any special requirements for the interview, please let the Hiring Manager know upon accepting the invitation to the interview.\nHow to apply?\nUse the ‘APPLY’ link no later than January 1, 2027. Applications are assessed continuously, so do not wait to send yours.\nFeel free to only submit your up-to-date CV, including a few sentences outlining your motivation for applying.\nGN Hearing is now part of the Amplifon Group, fully focused on hearing care. Our aim is to bring people closer to their loved ones and to the world.\nRead more about us here:\nInnovating for Better Hearing - | GN Hearing International\nGN Hearing Newsroom | News and updates\nWe hope you will join us on this journey and look forward to receiving your application.",
+      "external_path": "/job/Ballerup/QA-Developer-for-Embedded-Software-Solutions_R29746",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "R29746"
+        ],
+        "locationsText": "Ballerup",
+        "postedOn": "Posted 15 Days Ago",
+        "timeType": "Full time",
+        "jobReqId": "R29746",
+        "location": "Ballerup",
+        "startDate": "2026-12-11"
+      },
+      "apply_deadline": null,
+      "employment_type": "full-time",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "R30850",
+      "title": "Regulatory & Lifecycle Compliance Specialist, GN Hearing",
+      "url": "https://gn.wd3.myworkdayjobs.com/ReSoundCareers/job/Ballerup/Regulatory---Lifecycle-Compliance-Specialist--GN-Hearing_R30850",
+      "city": "Ballerup",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Ballerup/Regulatory---Lifecycle-Compliance-Specialist--GN-Hearing_R30850",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "R30850"
+        ],
+        "locationsText": "Ballerup",
+        "postedOn": "Posted 17 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "R30959",
+      "title": "Student Assistant, Test Development, GN Hearing",
+      "url": "https://gn.wd3.myworkdayjobs.com/ReSoundCareers/job/Ballerup/Student-Assistant--Test-Development--GN-Hearing_R30959-2",
+      "city": "Ballerup",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Ballerup/Student-Assistant--Test-Development--GN-Hearing_R30959-2",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "R30959"
+        ],
+        "locationsText": "Ballerup",
+        "postedOn": "Posted 17 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "student",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "R30958",
+      "title": "Head of HR Technology to GN Hearing",
+      "url": "https://gn.wd3.myworkdayjobs.com/ReSoundCareers/job/Ballerup/Head-of-HR-Technology-to-GN-Hearing_R30958",
+      "city": "Ballerup",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Ballerup/Head-of-HR-Technology-to-GN-Hearing_R30958",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "R30958"
+        ],
+        "locationsText": "Ballerup",
+        "postedOn": "Posted 17 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "R30840",
+      "title": "Regulatory Product Surveillance Specialist",
+      "url": "https://gn.wd3.myworkdayjobs.com/ReSoundCareers/job/Ballerup/Regulatory-Product-Surveillance-Specialist_R30840-1",
+      "city": "Ballerup",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Ballerup/Regulatory-Product-Surveillance-Specialist_R30840-1",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "R30840"
+        ],
+        "locationsText": "Ballerup",
+        "postedOn": "Posted 23 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    }
+  ]
+}
