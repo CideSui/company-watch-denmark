@@ -114,6 +114,8 @@ def _lang_switch_html() -> str:
 
 def _label_badges_html(row: Mapping[str, Any]) -> str:
     badges: list[str] = []
+    if row.get("stale_note"):
+        badges.append(f'<span class="badge badge-warn">{_e(row["stale_note"])}</span>')
     if row.get("also_tracked_uid"):
         badges.append('<span class="badge">Also tracked</span>')
     if row.get("security_clearance") == "yes":
@@ -439,13 +441,22 @@ def publish_site(
     finally:
         conn.close()
 
-    # Source health summary
+    # Source health summary & stale-data notes per posting (Round 7 B4)
+    stale_note_by_co: dict[str, str] = {}
     down_count = 0
     for c in companies:
         last_s = last_snap_by_co.get(c["id"])
         is_failed_last = last_s is not None and last_s["status"] != "complete"
         if c["health_status"] == "red" or is_failed_last:
             down_count += 1
+        if is_failed_last:
+            lg = last_good_by_co.get(c["id"])
+            stale_note_by_co[c["id"]] = (
+                f"data from {_fmt_date_short(lg)}" if lg else "no complete data"
+            )
+    for r in open_rows_sorted:
+        if r["company_id"] in stale_note_by_co:
+            r["stale_note"] = stale_note_by_co[r["company_id"]]
     ok_count = len(companies) - down_count
     pill_cls = "pill-ok" if down_count == 0 else "pill-down"
 

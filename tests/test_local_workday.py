@@ -69,12 +69,64 @@ def test_local_workday_inbox_fresh_stale_and_72h_guard(tmp_path: Path) -> None:
 
     # 72h guard on run_local_workday
     state = tmp_path / "state.json"
+    log_file = tmp_path / "local_workday.log"
     now = datetime(2027, 1, 4, 8, 0, tzinfo=timezone.utc)
     state.write_text(json.dumps({"last_fetch_at": now.strftime("%Y-%m-%dT%H:%M:%SZ")}), encoding="utf-8")
     skipped = run_local_workday(
         state_path=state,
         inbox_dir=inbox,
+        log_path=log_file,
         push=False,
         now_utc=now + timedelta(hours=24),
     )
     assert skipped["skipped"] is True
+    assert log_file.is_file()
+    assert "result=skipped" in log_file.read_text(encoding="utf-8")
+
+
+def test_local_workday_prune_log_cap_and_pending_push_retry(tmp_path: Path, monkeypatch) -> None:
+    from collector import local_workday as lw
+
+    inbox = tmp_path / "inbox"
+    inbox.mkdir()
+    for d in ("2027-01-01", "2027-01-04", "2027-01-07", "2027-01-10"):
+        (inbox / f"gn_{d}.json").write_text("{}", encoding="utf-8")
+    removed = lw.prune_inbox_dir(inbox, keep_per_company=2)
+    assert removed == 2
+    assert sorted(p.name for p in inbox.glob("*.json")) == ["gn_2027-01-07.json", "gn_2027-01-10.json"]
+
+    # Log file keeps last 200 lines
+    log_file = tmp_path / "local_workday.log"
+    base = datetime(2027, 1, 1, 0, 0, tzinfo=timezone.utc)
+    for i in range(215):
+        lw._append_log_line(log_file, now=base + timedelta(minutes=i), result="ok", companies_summary=f"i={i}")
+    lines = log_file.read_text(encoding="utf-8").splitlines()
+    assert len(lines) == 200
+    assert "i=214" in lines[-1]
+    assert "i=14" not in lines[0]
+
+    # Pending push retry succeeds inside 72h window
+    state = tmp_path / "state.json"
+    state.write_text(
+        json.dumps(
+            {
+                "last_fetch_at": base.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "snapshot_date": "2027-01-01",
+                "pending_push": True,
+            }
+        ),
+        encoding="utf-8",
+    )
+    pushed: list[Path] = []
+    monkeypatch.setattr(lw, "push_inbox_branch", lambda p: pushed.append(p))
+    res = lw.run_local_workday(
+        state_path=state,
+        inbox_dir=inbox,
+        log_path=log_file,
+        push=True,
+        now_utc=base + timedelta(hours=10),
+    )
+    assert res["skipped"] is True
+    assert res["pushed_pending"] is True
+    assert len(pushed) == 1
+    assert json.loads(state.read_text(encoding="utf-8"))["pending_push"] is False
