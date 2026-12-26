@@ -23,7 +23,7 @@ READER_ALLOWED_VENDORS: dict[str, frozenset[str]] = {
     "sap_sitemap": frozenset({"successfactors_csb"}),
     "workday": frozenset({"workday"}),
     "rss": frozenset({"teamtailor", "talentsoft", "hr_manager"}),
-    "json_api": frozenset({"recruitee", "ashby", "smartrecruiters", "jibe", "novonordisk_aem"}),
+    "json_api": frozenset({"recruitee", "ashby", "smartrecruiters", "jibe", "novonordisk_aem", "lever"}),
     "schema_page": frozenset({"hitalento", "robotic_careers_html"}),
 }
 

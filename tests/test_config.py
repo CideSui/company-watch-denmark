@@ -37,13 +37,13 @@ def test_real_companies_yaml_loads_32_sources_and_candidates_group_c() -> None:
         warnings.simplefilter("always")
         result = load_config(REPO_ROOT / "companies.yaml")
 
-    assert len(result.companies) == 32
-    assert sum(1 for c in result.companies if c.source_kind == "company") == 31
+    assert len(result.companies) == 36
+    assert sum(1 for c in result.companies if c.source_kind == "company") == 35
     assert sum(1 for c in result.companies if c.source_kind == "portal") == 1
     assert sum(1 for c in result.companies if c.important) == 12
     assert result.pending == []
     assert len(result.candidates) == 8
-    assert len(result.group_c) == 14
+    assert len(result.group_c) == 18
     assert result.warnings == []
     assert caught == []
 

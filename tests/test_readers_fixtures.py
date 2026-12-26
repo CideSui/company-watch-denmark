@@ -194,7 +194,7 @@ def test_rss_fixtures_counts_and_skov_japan_drop() -> None:
     )
     assert skov_raw == 8
     assert len(skov_dk) == 6
-    assert skov_warn  # no-location postings kept with empty city produce a warning
+    assert all(p.city for p in skov_dk)  # single_site_city fallback (Glyngøre) fills empty HR-Manager locations
 
 
 def test_json_api_fixtures_counts_and_c3_detail_gate() -> None:
@@ -413,3 +413,42 @@ def test_readers_fail_loudly_on_format_changes() -> None:
 
     with pytest.raises(FormatChangeError, match="JobPosting"):
         schema_page.parse_schema_job_page("<html><body>no json-ld</body></html>")
+
+
+def test_round7_new_company_fixtures() -> None:
+    # Coloplast (SAP CSB sitemap)
+    col_xml = (FIXTURES_DIR / "sap_sitemap_coloplast_2026-12-26.xml").read_bytes()
+    col_total, col_dk = sap_sitemap.parse_sap_sitemap_urls(col_xml)
+    assert col_total == 244
+    assert len(col_dk) == 18
+    assert any(p["city"] == "Humlebæk" for p in col_dk)
+    assert any(p["city"] == "Espergærde" for p in col_dk)
+
+    # Veo Technologies (Lever JSON API with Denmark filtering)
+    veo_raw, veo_dk = json_api.parse_json_api(
+        (FIXTURES_DIR / "json_api_veo_2026-12-26.json").read_bytes(), _company_by_id("veo")
+    )
+    assert veo_raw == 27
+    assert len(veo_dk) == 23
+    assert all(p.country == "Denmark" for p in veo_dk)
+    assert all(p.text for p in veo_dk)
+    assert all("miami" not in p.city.lower() for p in veo_dk)
+
+    # Corti (Ashby JSON API)
+    corti_raw, corti_dk = json_api.parse_json_api(
+        (FIXTURES_DIR / "json_api_corti_2026-12-26.json").read_bytes(), _company_by_id("corti")
+    )
+    assert corti_raw == 6
+    assert len(corti_dk) == 5
+    assert all(p.city == "Copenhagen" for p in corti_dk)
+
+    # NVIDIA (Workday)
+    nv_total, _, nv_items = workday.parse_workday_list(
+        (FIXTURES_DIR / "workday_nvidia_2026-12-26.json").read_bytes(),
+        host="nvidia.wd5.myworkdayjobs.com",
+        site="NVIDIAExternalCareerSite",
+    )
+    assert nv_total == 1
+    assert len(nv_items) == 1
+    assert nv_items[0]["is_denmark"] is True
+    assert "Roskilde" in (nv_items[0]["locations_text"] or "")

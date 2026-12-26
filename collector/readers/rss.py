@@ -181,6 +181,9 @@ def parse_rss(
             keep, city, warn_no_loc = _classify_hrmanager_location(title, text)
             if not keep:
                 continue
+            if not city and company.source.get("single_site_city"):
+                city = str(company.source["single_site_city"]).strip()
+                warn_no_loc = False
             if warn_no_loc:
                 warnings.append(
                     f"{company.id}: posting {source_job_id} ({title!r}) has no location in text; kept with empty city"

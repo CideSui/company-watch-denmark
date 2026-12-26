@@ -70,13 +70,13 @@ companies:
      source: {feed: "https://forcetechnology-career.talent-soft.com/handlers/offerRss.ashx?LCID=2057&Rss_JobCountry=68"},
      careers_url: "https://forcetechnology-career.talent-soft.com"}
   - {id: weibel, name: Weibel Scientific, important: false, reader: rss, vendor: hr_manager, robots_exception: true,
-     source: {feed: "https://api.hr-manager.net/JobPortal.svc/weibel/PositionList/rss/?protype=RecruitmentProject&incads=True&uiculture=en"},
+     source: {feed: "https://api.hr-manager.net/JobPortal.svc/weibel/PositionList/rss/?protype=RecruitmentProject&incads=True&uiculture=en", single_site_city: Allerød},
      careers_url: "https://weibelscientific.com/careers/"}
   - {id: deif, name: DEIF, important: false, reader: rss, vendor: hr_manager, robots_exception: true,
-     source: {feed: "https://api.hr-manager.net/JobPortal.svc/deif_tr/PositionList/rss/?protype=RecruitmentProject&incads=True&uiculture=en"},
+     source: {feed: "https://api.hr-manager.net/JobPortal.svc/deif_tr/PositionList/rss/?protype=RecruitmentProject&incads=True&uiculture=en", single_site_city: Skive},
      careers_url: "https://www.deif.com/about-deif/career/"}
   - {id: skov, name: SKOV, important: false, reader: rss, vendor: hr_manager, robots_exception: true,
-     source: {feed: "https://api.hr-manager.net/JobPortal.svc/skov/PositionList/rss/?protype=RecruitmentProject&incads=True&uiculture=en"},
+     source: {feed: "https://api.hr-manager.net/JobPortal.svc/skov/PositionList/rss/?protype=RecruitmentProject&incads=True&uiculture=en", single_site_city: Glyngøre},
      careers_url: "https://www.skov.com/career/"}
 
   # --- Simple JSON APIs ---
@@ -104,6 +104,24 @@ companies:
   - {id: gatehouse, name: Gatehouse Satcom, important: false, reader: schema_page, vendor: hitalento,
      source: {listing: "https://career.hitalento.com/gatehouse-satcom/"},
      careers_url: "https://career.hitalento.com/gatehouse-satcom/"}
+
+  # --- Round 7 additions (26 Dec 2026, important: false until Owner review) ---
+  - {id: coloplast, name: Coloplast, important: false, reader: sap_sitemap, vendor: successfactors_csb,
+     source: {host: careers.coloplast.com},
+     evidence_url: "https://careers.coloplast.com/sitemap.xml",
+     careers_url: "https://careers.coloplast.com"}
+  - {id: veo, name: Veo Technologies, important: false, reader: json_api, vendor: lever,
+     source: {url: "https://api.lever.co/v0/postings/veo?mode=json"},
+     evidence_url: "https://api.lever.co/v0/postings/veo?mode=json",
+     careers_url: "https://jobs.lever.co/veo"}
+  - {id: corti, name: Corti, important: false, reader: json_api, vendor: ashby,
+     source: {url: "https://api.ashbyhq.com/posting-api/job-board/corti"},
+     evidence_url: "https://api.ashbyhq.com/posting-api/job-board/corti",
+     careers_url: "https://jobs.ashbyhq.com/corti"}
+  - {id: nvidia, name: NVIDIA, important: false, reader: workday, vendor: workday,
+     source: {host: nvidia.wd5.myworkdayjobs.com, tenant: nvidia, sites: [NVIDIAExternalCareerSite], filter: "Denmark"},
+     evidence_url: "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite",
+     careers_url: "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite"}
 
   # --- Portal source (Odense Robotics cluster, never counted in company figures) ---
   - {id: portal-robotic-careers, name: Robotics Cluster Portal, important: false, source_kind: portal,
@@ -138,3 +156,7 @@ group_c:
   - {id: onrobot, name: OnRobot, reason: "Own career page (onrobot.com/en/careers), no supported ATS"}
   - {id: blue-ocean-robotics, name: Blue Ocean Robotics, reason: "Own career page (blue-ocean-robotics.com/career), no supported ATS"}
   - {id: inwatec, name: Inwatec, reason: "Embeds HR-ON iframe via easyXDM (recruit.hr-on.com/robots.txt Disallow: /)"}
+  - {id: silicon-labs, name: Silicon Labs, reason: "silabs.com/about-us/careers returned HTTP 403 on 26 Dec 2026"}
+  - {id: dynatest, name: Dynatest, reason: "Emply (dynatest.career.emply.com) has no JobPosting JSON-LD and no Emply reader"}
+  - {id: newtec-engineering, name: Newtec Engineering, reason: "Own career page (newtec.com/career/jobs) has no JobPosting JSON-LD or supported ATS"}
+  - {id: teknologisk-institut, name: Teknologisk Institut, reason: "Uses HR-Manager (candidate.hr-manager.net); no new robots.txt exception"}

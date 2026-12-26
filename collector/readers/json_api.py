@@ -6,7 +6,7 @@ import html
 import json
 import re
 import time
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Any
 
 from collector.readers.base import FormatChangeError, NormalizedPosting, ReadResult
@@ -61,6 +61,13 @@ VENDOR_FIELD_MAPS: dict[str, dict[str, str]] = {
         "title_key": "jobTitle",
         "url_key": "jobId",
         "date_key": "",
+    },
+    "lever": {
+        "list_key": "",
+        "id_key": "id",
+        "title_key": "text",
+        "url_key": "hostedUrl",
+        "date_key": "createdAt",
     },
 }
 
@@ -444,10 +451,110 @@ def _parse_novonordisk_aem(data: dict[str, Any]) -> tuple[int, list[NormalizedPo
     return total, postings
 
 
+def _parse_lever(items: list[Any]) -> tuple[int, list[NormalizedPosting]]:
+    postings: list[NormalizedPosting] = []
+    for item in items:
+        if not isinstance(item, dict):
+            raise FormatChangeError("Non-object item in lever list")
+        _require_keys(item, ("id", "text", "hostedUrl"), "lever")
+
+        cats = item.get("categories") if isinstance(item.get("categories"), dict) else {}
+        country_val = str(item.get("country") or "").strip()
+        all_locs = cats.get("allLocations") if isinstance(cats.get("allLocations"), list) else []
+        primary_loc = str(cats.get("location") or "").strip()
+
+        is_dk = is_denmark_country(country_val)
+        if not is_dk:
+            for loc_str in [primary_loc, *[str(x) for x in all_locs]]:
+                if "denmark" in loc_str.lower() or "copenhagen" in loc_str.lower() or lookup_danish_city(loc_str):
+                    is_dk = True
+                    break
+        if not is_dk:
+            continue
+
+        text_parts: list[str] = []
+        if item.get("descriptionPlain"):
+            text_parts.append(str(item["descriptionPlain"]))
+        for lst in item.get("lists") or []:
+            if isinstance(lst, dict):
+                if lst.get("text"):
+                    text_parts.append(str(lst["text"]))
+                if lst.get("content"):
+                    text_parts.append(str(lst["content"]))
+        if item.get("additionalPlain"):
+            text_parts.append(str(item["additionalPlain"]))
+        text = clean_ad_text("\n\n".join(text_parts))
+
+        wm_raw = str(item.get("workplaceType") or "").strip().lower()
+        if wm_raw == "remote":
+            work_mode, work_mode_source = "remote", "feed"
+        elif wm_raw == "hybrid":
+            work_mode, work_mode_source = "hybrid", "feed"
+        elif wm_raw in {"onsite", "on-site", "on_site"}:
+            work_mode, work_mode_source = "on-site", "feed"
+        else:
+            work_mode, work_mode_source = infer_work_mode_from_text(text)
+
+        pub_date: str | None = None
+        created_at = item.get("createdAt")
+        if isinstance(created_at, (int, float)) and created_at > 0:
+            pub_date = datetime.fromtimestamp(created_at / 1000.0, timezone.utc).date().isoformat()
+
+        city = ""
+        for cand in [primary_loc, *[str(x) for x in all_locs]]:
+            if not cand:
+                continue
+            cleaned_cand = re.sub(r"\s+office$", "", cand.strip(), flags=re.IGNORECASE)
+            dk_city = lookup_danish_city(cleaned_cand)
+            if dk_city:
+                city = dk_city
+                break
+        if not city and primary_loc:
+            city = re.sub(r"\s+office$", "", primary_loc, flags=re.IGNORECASE).strip()
+
+        title_s = html.unescape(str(item["text"]).strip())
+        extra = sanitize_source_extra(
+            {
+                "team": cats.get("team"),
+                "department": cats.get("department"),
+                "commitment": cats.get("commitment"),
+                "allLocations": all_locs,
+                "workplaceType": item.get("workplaceType"),
+            }
+        )
+        postings.append(
+            NormalizedPosting(
+                source_job_id=str(item["id"]).strip(),
+                title=title_s,
+                url=str(item["hostedUrl"]).strip(),
+                city=city,
+                country="Denmark",
+                published_date=pub_date,
+                work_mode=work_mode,
+                work_mode_source=work_mode_source,
+                text=text,
+                source_extra=extra,
+                apply_deadline=extract_apply_deadline(text),
+                employment_type=extract_employment_type(
+                    title_s, text, feed_value=str(cats.get("commitment") or "") or None
+                ),
+            )
+        )
+    return len(items), postings
+
+
 def parse_json_api(
     json_bytes: bytes, company: CompanyConfig
 ) -> tuple[int, list[NormalizedPosting]]:
     """Parse a single JSON API fixture/response for non-detail-fetching vendors."""
+    if company.vendor == "lever":
+        try:
+            raw_list = json.loads(json_bytes.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise FormatChangeError(f"Unreadable JSON in lever: {exc}") from exc
+        if not isinstance(raw_list, list):
+            raise FormatChangeError("Expected JSON list in lever")
+        return _parse_lever(raw_list)
     data = _load_json_dict(json_bytes, company.vendor)
     if company.vendor == "recruitee":
         return _parse_recruitee(data)
