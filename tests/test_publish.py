@@ -169,7 +169,7 @@ def test_publish_site_acceptance_weight_links_and_sections(tmp_path: Path) -> No
     assert "BlinkTroll Robotics" not in index_html
     assert "[SYNTHETIC] Graduate Embedded Test Engineer" in index_html
     assert "[SYNTHETIC] Junior Software Engineer" in index_html
-    assert "30 sources OK" in index_html and "1 down" in index_html
+    assert "34 sources OK" in index_html and "1 down" in index_html
     assert "Fills from February 2027; a full year from January 2028." in index_html
 
     # Clearance banner shown for Terma (>50% yes) and NOT for GN (0% yes)
@@ -185,6 +185,36 @@ def test_publish_site_acceptance_weight_links_and_sections(tmp_path: Path) -> No
     assert "Uopfordret" not in index_html
 
     # All internal links must be relative (no leading '/')
-    for html_text in (index_html, about_html, robotics_html, terma_html):
+    cities_html = (out_dir / "cities.html").read_text(encoding="utf-8")
+    stack_html = (out_dir / "stack.html").read_text(encoding="utf-8")
+    sources_html = (out_dir / "sources.html").read_text(encoding="utf-8")
+    for html_text in (index_html, about_html, robotics_html, terma_html, cities_html, stack_html, sources_html):
         hrefs = re.findall(r'(?:href|src)="([^"]+)"', html_text)
         assert all(not h.startswith("/") for h in hrefs), f"Absolute-path link found: {hrefs}"
+
+    # Part F & E & G sanity checks
+    assert "Top 10 cities" in index_html
+    assert "A posting listing several cities counts once in each city." in cities_html
+    assert "Top 20 tools" in stack_html
+    assert "General terms" in stack_html
+    assert "Standards" in stack_html
+    assert "Not collected yet" in sources_html
+    assert "Odense Robotics cluster portal" in sources_html
+
+    # G3: Forbidden internal details must never appear on any public page
+    forbidden = (
+        "robots_exception",
+        "robots.txt",
+        "private PC",
+        "local_workday",
+        "workday-inbox",
+        "Disallow: /",
+        "HTTP 429",
+        "HTTP 403",
+        "no new robots",
+        "Claude research",
+    )
+    for html_file in out_dir.rglob("*.html"):
+        text = html_file.read_text(encoding="utf-8")
+        for needle in forbidden:
+            assert needle not in text, f"Forbidden string {needle!r} leaked into {html_file}"

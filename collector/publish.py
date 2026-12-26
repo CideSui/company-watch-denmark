@@ -11,6 +11,15 @@ from datetime import date, timedelta
 from pathlib import Path
 from typing import Any, Mapping
 
+from collector.publish_v5 import (
+    compute_city_rows,
+    load_stack_summary,
+    render_cities_table,
+    render_company_stack_line,
+    render_sources_body,
+    render_stack_body,
+    top_nav_html,
+)
 from collector.shared.config import load_config
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -462,8 +471,12 @@ def publish_site(
                     bucket["opened_entry"] += 1
             elif r["event_type"] == "closed":
                 bucket["closed"] += 1
+
+        stack_summary = load_stack_summary(conn)
     finally:
         conn.close()
+
+    city_rows = compute_city_rows(open_rows_sorted)
 
     # Source health summary & stale-data notes per posting (Round 7 B4)
     stale_note_by_co: dict[str, str] = {}
@@ -566,9 +579,8 @@ def publish_site(
   <div class="meta-bar">
     <span>Updated {_e(_fmt_date_short(updated_iso))} &middot; next {_e(_fmt_date_short(next_iso))}</span>
     <span class="pill {pill_cls}">{ok_count} sources OK &middot; {down_count} down</span>
+    {top_nav_html(active="index")}
     {_lang_switch_html()}
-    <a href="robotics.html">Robotics cluster</a>
-    <a href="about.html">About</a>
   </div>
 </header>
 
@@ -602,6 +614,14 @@ def publish_site(
     </tr></thead>
     <tbody>{"".join(company_rows_html)}</tbody>
   </table></div></div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <h2>Cities</h2>
+    <span class="sec-note">Top 10 cities by open IT/CP roles &middot; <a href="cities.html">all cities</a></span>
+  </div>
+  {render_cities_table(city_rows, limit=10)}
 </section>
 
 <section>
@@ -706,6 +726,7 @@ def publish_site(
 </div>
 
 {banner_html}
+{render_company_stack_line(cid, stack_summary)}
 
 <section>
   <div class="sec-head">
@@ -745,12 +766,73 @@ def publish_site(
             encoding="utf-8",
         )
 
+    # Build cities.html (Round 7 Part F)
+    cities_body = f"""
+{dryrun_banner_html}
+<header>
+  <h1>Cities</h1>
+  <p class="subtitle">Open roles in Denmark by city &middot; portal postings excluded.</p>
+  <div class="meta-bar">
+    <span>Updated {_e(_fmt_date_short(updated_iso))}</span>
+    {top_nav_html(active="cities")}
+  </div>
+</header>
+
+<section>
+  <div class="sec-head"><h2>All cities</h2><span class="sec-note">Sorted by open IT/CP roles</span></div>
+  {render_cities_table(city_rows, limit=None)}
+</section>
+
+<footer>
+  <a href="index.html">&larr; Back to main page</a>
+  <span>Own career pages only &middot; checked every 3 days</span>
+</footer>
+"""
+    (out / "cities.html").write_text(
+        _wrap_html(title="Cities — Company Watch Denmark", body_html=cities_body, css_href="assets/style.css"),
+        encoding="utf-8",
+    )
+
+    # Build stack.html (Round 7 Part E)
+    (out / "stack.html").write_text(
+        _wrap_html(
+            title="Tech stack — Company Watch Denmark",
+            body_html=render_stack_body(
+                stack_summary,
+                dryrun_banner_html=dryrun_banner_html,
+                updated_iso=updated_iso,
+            ),
+            css_href="assets/style.css",
+        ),
+        encoding="utf-8",
+    )
+
+    # Build sources.html (Round 7 Part G)
+    (out / "sources.html").write_text(
+        _wrap_html(
+            title="Sources — Company Watch Denmark",
+            body_html=render_sources_body(
+                companies,
+                cfg,
+                last_snap_by_co,
+                last_good_by_co,
+                careers_map,
+                dryrun_banner_html=dryrun_banner_html,
+                updated_iso=updated_iso,
+            ),
+            css_href="assets/style.css",
+        ),
+        encoding="utf-8",
+    )
+
     # Build about.html
     about_body = f"""
 <header>
-  <a href="index.html">&larr; Back to main page</a>
   <h1>About Company Watch Denmark</h1>
   <p class="subtitle">Methodology and definitions</p>
+  <div class="meta-bar">
+    {top_nav_html(active="about")}
+  </div>
 </header>
 
 <section class="card season-box">
@@ -796,6 +878,7 @@ def publish_site(
   <p class="subtitle">Postings from robotic-careers.com (Odense Robotics) &middot; never counted in company figures.</p>
   <div class="meta-bar">
     <span>Updated {_e(_fmt_date_short(updated_iso))}</span>
+    {top_nav_html(active="robotics")}
     {_lang_switch_html()}
   </div>
 </header>
@@ -857,7 +940,24 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--db", required=True, help="Path to SQLite database")
     parser.add_argument("--out", required=True, help="Output directory (e.g. site/dist)")
     parser.add_argument("--config", default=str(DEFAULT_CONFIG_PATH), help="Path to companies.yaml")
+    parser.add_argument(
+        "--recompute",
+        action="store_true",
+        help="Recompute stale labels (e.g. degree) and posting_stack on stored texts before publishing.",
+    )
     args = parser.parse_args(argv)
+    if args.recompute:
+        from collector.engine import recompute_stale_labels
+        from collector.shared.db import init_db
+        from collector.stack import recompute_posting_stack
+
+        conn = init_db(args.db)
+        try:
+            n_lbl = recompute_stale_labels(conn)
+            n_stk = recompute_posting_stack(conn, force=True)
+            print(f"Recomputed labels={n_lbl}, posting_stack_postings={n_stk}")
+        finally:
+            conn.close()
     stats = publish_site(args.db, args.out, config_path=args.config)
     print(
         f"Published {stats['companies_count']} companies ({stats['open_count']} open, "

@@ -155,6 +155,13 @@ CREATE TABLE IF NOT EXISTS posting_texts (
     PRIMARY KEY (uid, version)
 );
 
+CREATE TABLE IF NOT EXISTS posting_stack (
+    uid TEXT NOT NULL REFERENCES postings(uid) ON DELETE CASCADE,
+    term TEXT NOT NULL,
+    dictionary_version TEXT NOT NULL,
+    PRIMARY KEY (uid, term)
+);
+
 CREATE TABLE IF NOT EXISTS meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -164,6 +171,7 @@ CREATE INDEX IF NOT EXISTS idx_postings_company_status ON postings(company_id, s
 CREATE INDEX IF NOT EXISTS idx_postings_company_title_norm ON postings(company_id, title_norm);
 CREATE INDEX IF NOT EXISTS idx_snapshots_company_date ON snapshots(company_id, snapshot_date);
 CREATE INDEX IF NOT EXISTS idx_events_company_date ON events(company_id, event_date);
+CREATE INDEX IF NOT EXISTS idx_posting_stack_term ON posting_stack(term);
 """
 
 

@@ -263,6 +263,22 @@ details summary {
   font-size: var(--font-size-xs);
   font-family: inherit;
 }
+.top-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+.top-nav a.nav-active { font-weight: 600; text-decoration: underline; }
+.top-nav a.nav-techtide { margin-left: auto; font-weight: 600; }
+.plain-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0;
+  padding-left: 18px;
+  font-size: var(--font-size-sm);
+}
 
 footer {
   margin-top: 32px;
@@ -281,14 +297,13 @@ footer {
   .bars { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
 
-/* B3: Below 600px, show each posting as a compact 4-line block (no sideways scroll). */
+/* B3 & Round 7 H: Below 600px, wrap headers cleanly with no overflow-x: hidden workaround. */
 @media (max-width: 600px) {
-  html, body { max-width: 100%; overflow-x: hidden; }
-  .wrap, header, section, .card { max-width: 100%; }
   .wrap { padding: var(--space-4) var(--space-3) 28px; }
-  h1 { font-size: 22px; }
+  h1 { font-size: 22px; overflow-wrap: break-word; }
   .subtitle, .sec-note { overflow-wrap: break-word; }
-  .meta-bar { gap: var(--space-2) 10px; }
+  .meta-bar { flex-wrap: wrap; gap: var(--space-2) 10px; }
+  .top-nav a.nav-techtide { margin-left: 0; }
   .sec-head { flex-direction: column; align-items: flex-start; gap: 2px; }
   .posting-table thead { display: none; }
   .posting-table, .posting-table tbody { display: block; width: 100%; }

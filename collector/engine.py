@@ -9,6 +9,7 @@ from dataclasses import asdict, dataclass
 from datetime import date, datetime, timezone
 
 from collector.labels import LABELS_VERSION, is_unsolicited, label_posting
+from collector.stack import update_posting_stack
 from collector.readers.base import NormalizedPosting, ReadResult
 from collector.readers.common import (
     extract_apply_deadline,
@@ -114,6 +115,7 @@ def _upsert_labels(
             updated_at,
         ),
     )
+    update_posting_stack(conn, uid, computed.role_family, text)
 
 
 def recompute_stale_labels(conn: sqlite3.Connection, timestamp: str | None = None) -> int:

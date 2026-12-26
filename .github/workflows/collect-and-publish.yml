@@ -139,7 +139,12 @@ jobs:
 
       - name: Build static site
         if: steps.due.outputs.should_publish == 'true'
-        run: python -m collector.publish --db data/watch.sqlite --out site/dist
+        run: |
+          if [ "${{ inputs.publish_only }}" = "true" ]; then
+            python -m collector.publish --db data/watch.sqlite --out site/dist --recompute
+          else
+            python -m collector.publish --db data/watch.sqlite --out site/dist
+          fi
 
       - name: Setup Pages
         if: steps.due.outputs.should_publish == 'true'
