@@ -88,15 +88,16 @@ def _upsert_labels(
     conn.execute(
         """
         INSERT INTO labels (
-            uid, role_family, level, danish, security_clearance,
+            uid, role_family, level, danish, security_clearance, degree,
             is_unsolicited, labels_version, updated_at
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON CONFLICT(uid) DO UPDATE SET
             role_family = excluded.role_family,
             level = excluded.level,
             danish = excluded.danish,
             security_clearance = excluded.security_clearance,
+            degree = excluded.degree,
             is_unsolicited = excluded.is_unsolicited,
             labels_version = excluded.labels_version,
             updated_at = excluded.updated_at
@@ -107,6 +108,7 @@ def _upsert_labels(
             computed.level,
             computed.danish,
             computed.security_clearance,
+            computed.degree,
             1 if computed.is_unsolicited else 0,
             LABELS_VERSION,
             updated_at,

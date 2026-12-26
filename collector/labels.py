@@ -12,12 +12,12 @@ from dataclasses import dataclass
 
 from collector.shared.title_norm import _GENDER_SUFFIX_RE
 
-LABELS_VERSION = "labels-v1.2.0"
+LABELS_VERSION = "labels-v1.3.0"
 
 
 @dataclass(frozen=True)
 class PostingLabels:
-    """Computed Data Contract v2 labels for a single posting."""
+    """Computed Data Contract v5 labels for a single posting."""
 
     role_family: str
     level: str
@@ -27,6 +27,7 @@ class PostingLabels:
     work_mode: str
     work_mode_source: str | None
     ad_language: str
+    degree: str = "not mentioned"
 
 
 # ---------------------------------------------------------------------------
@@ -808,6 +809,157 @@ def detect_role_family(title: str, text: str | None) -> str:
     return "non-IT"
 
 
+_DEGREE_OPT_TAIL_RE = re.compile(
+    r"(?:\bis\s+(?:an?\s+)?(?:advantage|plus|bonus|asset|merit)\b|"
+    r"\bwould\s+be\s+(?:an?\s+)?(?:advantage|plus|bonus|asset|merit)\b|"
+    r"\b(?:is|are)\s+not\s+required\b|"
+    r"\bnot\s+a\s+requirement\b|"
+    r"\ber\s+en\s+fordel\b|"
+    r"\ber\s+et\s+plus\b|"
+    r"\ber\s+ikke\s+afgørende\b|"
+    r"\b(?:har|med)\s+eventuelt\b|"
+    r"\bikke\s+et\s+krav\b|"
+    r"\bnice\s+to\s+have\b)",
+    re.IGNORECASE,
+)
+
+_DEGREE_CONTEXT_RE = re.compile(
+    r"\b(?:"
+    r"degree|degrees|bachelor(?:'s)?|master(?:'s)?|b\.?sc\.?|m\.?sc\.?|bs\b|ms\b|phd|ph\.d\.?|doctorate|"
+    r"diploma|education|educational|academic|university|graduat(?:e|ed|ing)|study(?:ing)?|studies|"
+    r"enrolled|pursuing|qualification(?:s)?|background\s+in|trained\s+as|certified|"
+    r"uddannelse|uddannet|kandidat|bacheloruddannelse|civilingeniør|diplomingeniør|ingeniør|"
+    r"professionsbachelor|erhvervsuddannelse|akademiuddannelse|maskinmester|datamatiker|"
+    r"elektroniktekniker|elektronikfagtekniker|produktionsteknolog|automationsteknolog|"
+    r"automationstekniker|it[- ]supporter|studerende|studerer|cand\.|hd\b|mba\b|"
+    r"faglært|svendebrev|industritekniker|industrimaler|overfladebehandler|"
+    r"or\s+equivalent|tilsvarende"
+    r")\b",
+    re.IGNORECASE,
+)
+
+_DEGREE_BOTH_DIRECT_RE = re.compile(
+    r"\b(?:"
+    r"computer\s+engineering|"
+    r"computer\s+and\s+electrical\s+engineering|"
+    r"electrical\s+and\s+computer\s+engineering|"
+    r"computer\s+&\s+electrical\s+engineering|"
+    r"electrical\s+&\s+computer\s+engineering"
+    r")\b",
+    re.IGNORECASE,
+)
+
+_DEGREE_CS_RE = re.compile(
+    r"\b(?:"
+    r"computer\s+science|datalogi|datateknologi|datamatiker|"
+    r"software\s+engineering|software\s+development|softwareudvikl(?:ing|er)|"
+    r"information\s+technology|informatics|informatik|"
+    r"data\s+science|artificial\s+intelligence|machine\s+learning|"
+    r"cyber\s*security|information\s+security|"
+    r"it[- ]uddannelse|it[- ]faglig|it[- ]supporter|it[- ]teknolog|it[- ]engineering|"
+    r"computer[- ]related|software[- ]related|"
+    r"(?:degree|bachelor|master|b\.?sc\.?|m\.?sc\.?|education|background)\s+(?:in|within)\s+(?:[a-z\s,/&()-]{0,40}\b)?it\b"
+    r")\b",
+    re.IGNORECASE,
+)
+
+_DEGREE_MASK_CS_ENG_RE = re.compile(
+    r"\b(?:software|data|it|computer|security|cyber\s*security|information)\s+engineering\b",
+    re.IGNORECASE,
+)
+
+_DEGREE_ENG_RE = re.compile(
+    r"\b(?:"
+    r"electrical(?:\s+engineering)?|electronics?(?:\s+engineering)?|elektronik(?:ingeniør|tekniker|fagtekniker|teknolog)?|"
+    r"mechanical(?:\s+engineering)?|maskiningeniør|maskinteknik|mechatronics?|mekatronik|"
+    r"systems\s+engineering|automation(?:\s+engineering|\s+technology|stekniker|steknolog)|"
+    r"robotics?\s+engineering|aerospace\s+engineering|materials?\s+(?:science|engineering)|materialeteknik|"
+    r"production\s+(?:engineering|technology)|produktionsteknik|produktionsteknolog|"
+    r"manufacturing\s+engineering|industrial\s+engineering|"
+    r"biomedical\s+engineering|chemical\s+engineering|energy\s+engineering|"
+    r"civilingeniør|diplomingeniør|ingeniør(?:uddannelse|baggrund)?|"
+    r"maskinmester|elektriker|stærkstrøm|svagstrøm|teknolog|"
+    r"engineering\s+(?:degree|background|education|discipline|field|graduate|diploma)|"
+    r"(?:degree|bachelor|master|b\.?sc\.?|m\.?sc\.?|phd|education|background|diploma)\s+(?:in|within)\s+(?:[a-z\s,/&()-]{0,60}\b)?engineering\b|"
+    r"engineering\s+or\s+(?:a\s+)?(?:related|similar|business|economics|finance|science|computer|physics|mathematics)|"
+    r"(?:science|business|economics|finance|physics|mathematics|computer)\s+or\s+engineering\b"
+    r")\b",
+    re.IGNORECASE,
+)
+
+_DEGREE_OTHER_RE = re.compile(
+    r"\b(?:"
+    r"business(?:\s+administration|\s+studies|\s+management)?|economics|finance|accounting|auditing|"
+    r"marketing|sales|commercial|communications?|journalism|supply\s+chain|logistics|"
+    r"human\s+resources|hr\b|psychology|law|legal|jura|cand\.merc|cand\.jur|cand\.polit|cand\.scient|cand\.oecon|"
+    r"hd\b|mba\b|ha\b|biology|biotechnology|chemistry|pharmacy|pharmaceutical|medicine|medical|life\s+science|physics|mathematics|statistics|"
+    r"architecture|design|ux\b|craft|carpenter|plumber|welder|mechanic|machinist|blacksmith|fitter|"
+    r"audiolog(?:y|i)|industritekniker|industrimaler|overfladebehandler|faglært|svendebrev|"
+    r"relevant\s+(?:university\s+)?(?:degree|education|academic\s+background)|"
+    r"university\s+degree|higher\s+education|academic\s+degree|videregående\s+uddannelse|"
+    r"bachelor(?:'s)?\s+degree|master(?:'s)?\s+degree|b\.?sc\.?\b|m\.?sc\.?\b|phd\b|ph\.d\.?\b|"
+    r"erhvervsuddannelse|handelsuddannelse|kontoruddannelse|økonom|finans"
+    r")\b",
+    re.IGNORECASE,
+)
+
+_DEGREE_DEPT_NOISE_RE = re.compile(
+    r"\b(?:software\s+|mechanical\s+|electrical\s+|systems\s+|hardware\s+|product\s+|platform\s+|quality\s+|test\s+)?"
+    r"engineering\s+(?:team|department|dept|organization|organisation|org|division|group|unit|function|community|culture|mindset|principles|practices|processes|lifecycle|standards|tools|excellence|leadership|lead|manager|director|vp|head|support|services|environment|hub|center|centre|chapter|guild|teams)\b",
+    re.IGNORECASE,
+)
+
+
+def detect_degree(text: str | None, *, title: str | None = None) -> str:
+    """Classify the field of education accepted by the posting (Data Contract v5)."""
+    if not text or not text.strip():
+        return "no text"
+
+    has_cs = False
+    has_eng = False
+    has_other = False
+
+    # Split into sentences/lines so "advantage"/"plus" qualifiers apply locally.
+    chunks = re.split(r"(?:\r?\n+|(?<=[.!?])\s+)", text)
+    for raw_chunk in chunks:
+        chunk = raw_chunk.strip()
+        if not chunk or len(chunk) < 4:
+            continue
+        if not _DEGREE_CONTEXT_RE.search(chunk):
+            continue
+        # Ignore chunks that only state a degree is optional / an advantage / not required.
+        if _DEGREE_OPT_TAIL_RE.search(chunk):
+            # If the chunk says "is an advantage" without also stating a required degree, skip it.
+            continue
+
+        cleaned = _DEGREE_DEPT_NOISE_RE.sub(" ", chunk)
+        # Skip boilerplate like "Join our engineering team" that merely contained "graduate"/"studies".
+        if _DEGREE_BOTH_DIRECT_RE.search(cleaned):
+            has_cs = True
+            has_eng = True
+            continue
+        if _DEGREE_CS_RE.search(cleaned):
+            has_cs = True
+        eng_cleaned = _DEGREE_MASK_CS_ENG_RE.sub(" ", cleaned)
+        if _DEGREE_ENG_RE.search(eng_cleaned):
+            has_eng = True
+        if not has_cs and not has_eng and _DEGREE_OTHER_RE.search(cleaned):
+            has_other = True
+        elif _DEGREE_OTHER_RE.search(cleaned):
+            # Keep track in case chunk only had "other"
+            has_other = True
+
+    if has_cs and has_eng:
+        return "computer science + engineering"
+    if has_cs:
+        return "computer science"
+    if has_eng:
+        return "engineering"
+    if has_other:
+        return "other"
+    return "not mentioned"
+
+
 def label_posting(
     title: str,
     text: str | None,
@@ -816,7 +968,7 @@ def label_posting(
     feed_work_mode_source: str | None = None,
     seniority_hint: str | None = None,
 ) -> PostingLabels:
-    """Compute all Data Contract v2 labels for a posting."""
+    """Compute all Data Contract v5 labels for a posting."""
     unsolicited_flag = is_unsolicited(title, text)
     ad_lang = detect_ad_language(text)
     work_mode, work_mode_source = detect_work_mode(
@@ -826,6 +978,7 @@ def label_posting(
     )
     danish = detect_danish(text, ad_lang)
     clearance = detect_security_clearance(text)
+    degree = detect_degree(text, title=title)
     level = detect_level(
         title,
         text,
@@ -842,4 +995,5 @@ def label_posting(
         work_mode=work_mode,
         work_mode_source=work_mode_source,
         ad_language=ad_lang,
+        degree=degree,
     )

@@ -109,7 +109,27 @@ def _lang_switch_html() -> str:
         '<button type="button" class="lang-btn active" data-mode="all" aria-pressed="true">All</button>'
         '<button type="button" class="lang-btn" data-mode="hide_da" aria-pressed="false">Hide Danish required</button>'
         "</div>"
+        '<select class="degree-filter" aria-label="Degree filter">'
+        '<option value="all">All degrees</option>'
+        '<option value="cs">CS / CS + Eng</option>'
+        '<option value="eng">Engineering / CS + Eng</option>'
+        '<option value="computer science + engineering">CS + Eng only</option>'
+        '<option value="other">Other degree</option>'
+        '<option value="not mentioned">Not mentioned</option>'
+        "</select>"
     )
+
+
+def _degree_badge_html(degree: str | None) -> str:
+    if degree == "computer science":
+        return '<span class="badge">CS</span>'
+    if degree == "engineering":
+        return '<span class="badge">Eng</span>'
+    if degree == "computer science + engineering":
+        return '<span class="badge">CS + Eng</span>'
+    if degree == "other":
+        return '<span class="badge">Other deg</span>'
+    return ""
 
 
 def _label_badges_html(row: Mapping[str, Any]) -> str:
@@ -126,6 +146,9 @@ def _label_badges_html(row: Mapping[str, Any]) -> str:
         badges.append('<span class="badge">Danish plus</span>')
     elif row.get("danish") == "not required":
         badges.append('<span class="badge">No Danish req</span>')
+    deg_badge = _degree_badge_html(row.get("degree"))
+    if deg_badge:
+        badges.append(deg_badge)
     return "".join(badges) if badges else "—"
 
 
@@ -167,7 +190,8 @@ def _posting_row_html(
     badges_html = _label_badges_html(row)
     labels_inner = "" if badges_html == "—" else badges_html
     return (
-        f'<tr class="posting-row" data-danish="{_e(row.get("danish") or "not stated")}">'
+        f'<tr class="posting-row" data-danish="{_e(row.get("danish") or "not stated")}" '
+        f'data-degree="{_e(row.get("degree") or "not mentioned")}">'
         f'<td class="num col-rank">{rank}</td>'
         f'<td class="col-role"><a href="{_e(row["url"])}" target="_blank" rel="noopener">{_e(row["title"])}</a>{deadline_html}{city_html}</td>'
         f"{comp_cell}"
@@ -292,7 +316,7 @@ def publish_site(
 
         open_rows_raw = conn.execute(
             """
-            SELECT p.*, l.role_family, l.level, l.danish, l.security_clearance, l.is_unsolicited,
+            SELECT p.*, l.role_family, l.level, l.danish, l.security_clearance, l.degree, l.is_unsolicited,
                    c.name AS company_name, c.important AS company_important
             FROM postings p
             JOIN labels l ON l.uid = p.uid
@@ -305,7 +329,7 @@ def publish_site(
 
         portal_rows_raw = conn.execute(
             """
-            SELECT p.*, l.role_family, l.level, l.danish, l.security_clearance, l.is_unsolicited,
+            SELECT p.*, l.role_family, l.level, l.danish, l.security_clearance, l.degree, l.is_unsolicited,
                    c.name AS company_name, c.important AS company_important
             FROM postings p
             JOIN labels l ON l.uid = p.uid

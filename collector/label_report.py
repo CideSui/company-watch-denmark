@@ -19,7 +19,7 @@ from collector.shared.sample import load_labels_sample
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 FIXTURES_DIR = REPO_ROOT / "fixtures"
-SAMPLE_CSV = REPO_ROOT / "tests" / "labels_sample.csv"
+SAMPLE_CSV = REPO_ROOT / "tests" / "labels_sample_v2.csv"
 COMPANIES_YAML = REPO_ROOT / "companies.yaml"
 
 TARGET_THRESHOLDS: dict[str, float] = {
@@ -30,6 +30,7 @@ TARGET_THRESHOLDS: dict[str, float] = {
     "work_mode": 0.90,
     "ad_language": 0.90,
     "is_unsolicited": 1.00,
+    "degree": 0.90,
 }
 
 LABEL_FIELDS: tuple[str, ...] = (
@@ -40,6 +41,7 @@ LABEL_FIELDS: tuple[str, ...] = (
     "work_mode",
     "ad_language",
     "is_unsolicited",
+    "degree",
 )
 
 
@@ -155,6 +157,7 @@ def _predicted_dict(labels: PostingLabels) -> dict[str, str]:
         "work_mode": labels.work_mode,
         "ad_language": labels.ad_language,
         "is_unsolicited": "true" if labels.is_unsolicited else "false",
+        "degree": labels.degree,
     }
 
 

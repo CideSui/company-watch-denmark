@@ -253,6 +253,16 @@ details summary {
 
 .empty-msg { padding: var(--space-4); color: var(--muted); font-size: var(--font-size-sm); margin: 0; }
 .hidden-lang { display: none !important; }
+.hidden-degree { display: none !important; }
+.degree-filter {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 4px 8px;
+  font-size: var(--font-size-xs);
+  font-family: inherit;
+}
 
 footer {
   margin-top: 32px;

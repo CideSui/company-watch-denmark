@@ -117,6 +117,16 @@ CREATE TABLE IF NOT EXISTS labels (
         )
     ),
     security_clearance TEXT NOT NULL CHECK (security_clearance IN ('yes', 'no', 'no text')),
+    degree TEXT NOT NULL DEFAULT 'not mentioned' CHECK (
+        degree IN (
+            'not mentioned',
+            'computer science',
+            'engineering',
+            'computer science + engineering',
+            'other',
+            'no text'
+        )
+    ),
     is_unsolicited INTEGER NOT NULL DEFAULT 0 CHECK (is_unsolicited IN (0, 1)),
     labels_version TEXT NOT NULL,
     updated_at TEXT NOT NULL,
@@ -196,6 +206,9 @@ def ensure_schema_migrations(conn: sqlite3.Connection) -> None:
         },
         "snapshots": {
             "pending_postings_json": "TEXT",
+        },
+        "labels": {
+            "degree": "TEXT NOT NULL DEFAULT 'not mentioned'",
         },
     }
     for table, cols in migrations.items():

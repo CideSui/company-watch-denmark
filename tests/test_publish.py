@@ -150,7 +150,7 @@ def test_publish_site_acceptance_weight_links_and_sections(tmp_path: Path) -> No
     build_synthetic_replay_db(db_path)
 
     stats = publish_site(db_path, out_dir)
-    assert stats["companies_count"] == 31
+    assert stats["companies_count"] == 35
     assert stats["main_bundle_bytes"] < 300 * 1024, (
         f"Main page + CSS + JS exceeded 300 KB: {stats['main_bundle_bytes']} bytes"
     )

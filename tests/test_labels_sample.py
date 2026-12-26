@@ -114,7 +114,7 @@ def test_graduate_level_and_no_text_and_unsolicited() -> None:
     unsol = label_posting("Uopfordret ansøgning", None)
     assert unsol.is_unsolicited is True
     assert unsol.level == "n/a"
-    assert LABELS_VERSION == "labels-v1.2.0"
+    assert LABELS_VERSION == "labels-v1.3.0"
 
 
 def test_round4_a2_and_a3_general_rules() -> None:
@@ -187,4 +187,36 @@ def test_round6_d_nato_eu_residence_clearance() -> None:
             "We serve customers across NATO and EU countries with 7 years of cloud experience.",
         ).security_clearance
         == "no"
+    )
+
+
+def test_round7_degree_contract_rules() -> None:
+    assert label_posting("Software Engineer", None).degree == "no text"
+    assert (
+        label_posting(
+            "Backend Engineer",
+            "Join our engineering team to build APIs. A degree in computer science is an advantage.",
+        ).degree
+        == "not mentioned"
+    )
+    assert (
+        label_posting(
+            "Systems Developer",
+            "You hold a BSc or MSc in Computer Science or Software Engineering, or equivalent.",
+        ).degree
+        == "computer science"
+    )
+    assert (
+        label_posting(
+            "Hardware Engineer",
+            "Requirements: Bachelor's degree in Computer Engineering or Electrical Engineering.",
+        ).degree
+        == "computer science + engineering"
+    )
+    assert (
+        label_posting(
+            "Måletekniker",
+            "Din uddannelse er ikke afgørende, så længe du har en teknisk forståelse.",
+        ).degree
+        == "not mentioned"
     )
