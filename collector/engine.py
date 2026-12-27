@@ -322,6 +322,8 @@ def _count_open_regular(conn: sqlite3.Connection, company_id: str) -> int:
 
 def _classify_failure_reason(read_result: ReadResult) -> str:
     err = read_result.error or ""
+    if read_result.status == "incomplete" and err:
+        return err
     if read_result.status == "blocked":
         if err == "no_local_fetch":
             return "no_local_fetch"
@@ -899,7 +901,7 @@ def apply_company_read(
         ).fetchone()
         open_before = _count_open_regular(conn, company.id)
 
-        if read_result.status in ("blocked", "error"):
+        if read_result.status in ("blocked", "error", "incomplete"):
             if prev_snap is not None and prev_snap["pending_postings_json"] is not None:
                 conn.execute(
                     "UPDATE snapshots SET pending_postings_json = NULL WHERE id = ?",

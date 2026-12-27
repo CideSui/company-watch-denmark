@@ -106,7 +106,7 @@ All 4 added companies have `important: false`.
 
 - **Schneider Electric (`careers.se.com`):** Single polite request from the Owner's PC returned **`HTTP 403`** (`383` B, `text/html`, `0.64s`). No retry; stays red and is not moved to the local collector.
 - **Novo Nordisk (`bin/nncorp/careersearch`):** Live API returned `HTTP 200` (`161,678` B) with **`totalMatches = 207`, `jobs_len = 207`, `uniq_ids = 207`, `countries = ['Denmark']`** — all Danish postings arrive in one answer with zero duplicates and zero truncation. The growth from `86` (10 Dec) to `213` open (26 Dec) reflects real mid-December hiring waves (`+30, +67, +45, +39, +14` openings across 13–26 Dec) plus the 2-missed-snapshots closing lag (`6` postings pending closure).
-- **Weibel (`big_drop` on 23 Dec):** `pending_len = 25`, `cur_len = 24`, `id_overlap = 11`, `title_overlap = 10` — 13 previously open postings disappeared and 14 brand-new roles/titles appeared (real turnover, not an ID-only rename). Big-drop rule left unchanged.
+- **Weibel (`big_drop` on 23 Dec — CORRECTED 27 Dec 2026):** The HR-Manager RSS feed defaults to `take=25` postings sorted by title. On 23 Dec the feed returned exactly 25 items ending at `"Senior Field Service Engineer – Instrumentation Radar Systems"`. Of the 13 "missing" postings, **11** came after that title alphabetically (cut off by the default 25-item limit, NOT removed), and the other 2 had passed their deadlines. The earlier "real turnover" note was incorrect. Big-drop rule left unchanged; fix adds `take=100` and a `possibly_truncated` guard (see end of report).
 - **Postings without a city (26 Dec DB, open non-unsolicited):** `deif` (15), `weibel` (15), `portal-robotic-careers` (12), `kk-wind` (8), `skov` (3), `schneider-kolding` (1), `teton` (1). Added `source.single_site_city` fallback in `collector/readers/rss.py` for HR-Manager single-site companies (`weibel`=`Allerød`, `deif`=`Skive`, `skov`=`Glyngøre`) used only when title and text name no Danish city.
 
 ---
@@ -124,3 +124,34 @@ All 4 added companies have `important: false`.
 2. **Deploy now with `publish_only`:** `gh` CLI is not installed on this PC, so please trigger **Actions → Collect and Publish → Run workflow → `publish_only = true`** on GitHub (makes zero company requests and recomputes `degree` + `posting_stack` on stored texts). *(Recommended: run once now, then let the 29 Dec schedule run normally.)*
 3. **`important:` flag on the 4 new companies:** Coloplast, Veo Technologies, Corti, and NVIDIA all start with `important: false`. *(Recommended: review Veo Technologies and Corti for `important: true` in Iteration 2 after January data arrives.)*
 4. **Schneider Electric (`HTTP 403`):** Blocked from both GitHub and the Owner's PC. *(Recommended: leave red through freeze and revisit in Iteration 2.)*
+
+---
+
+## Weibel / HR-Manager Truncation Fix (27 Dec 2026)
+
+- **Fix applied (`companies.yaml`, `collector/readers/rss.py`, `collector/engine.py`, `tests/test_weibel_truncation.py`):**
+  - Appended `&take=100` to the HR-Manager RSS feed URLs for `weibel`, `deif`, and `skov`.
+  - For `vendor == "hr_manager"` only: if `raw_count >= take`, `rss.read()` returns `status="incomplete"`, `error="possibly_truncated"`, and `engine.py` records `incomplete`/`possibly_truncated` without opening or closing anything.
+- **Full test suite:** `pytest -q` -> **`108 passed in 42.69s`** (0 failures, 0 skipped).
+- **Live-DB-copy verification (`watch_2026-12-26.sqlite` copy):** Replaying the 23 Dec pending snapshot (25 items) plus the 11 alphabetically cut-off Weibel postings (`36` total) returned `complete`, `opened=14`, `closed=1` (1 expired role), **`closed_cutoff_count = 0`** (none of the 11 cut-off postings closed).
+- **Zero live requests** were made to HR-Manager or any other company.
+
+### Reader Pagination / Truncation Audit (Point 4 — offline code, fixtures & DB)
+
+| Reader / Vendor | Default page size / limit? | All pages read? | Max `postings_found` in DB | Risk |
+| --- | --- | --- | ---: | --- |
+| `rss` / `hr_manager` | **Yes — default `25`, max `100` (`take`)** | **Now `take=100` + `possibly_truncated` guard** | Weibel `25`, DEIF `18`, SKOV `6` | **Fixed** (Weibel was hitting 25) |
+| `rss` / `teamtailor` | No pagination parameter observed in RSS feed | Single XML feed | WS Audiology `21`, Prevas `6` | Low (all `< 25` in DK) |
+| `rss` / `talentsoft` | `offerRss.ashx` single XML feed | Single XML feed | LINAK `18`, KK Wind `10`, FORCE `4` | Low (all `< 25`) |
+| `sap_xml` / `successfactors_classic` | Single full XML feed | Single XML feed | Terma `74`, B&O `8` | Low |
+| `sap_sitemap` / `successfactors_csb` | Single `sitemap.xml` (up to 50k URLs) | Reads full `<urlset>` | Danfoss `104`, Vestas `77`, Ambu `56`, Demant `33` | Low |
+| `workday` / `workday` | Yes (`limit=20` per POST) | Yes — loops `offset += 20` up to `total`, dedupes `externalPath` | LEGO `68`, Radiometer `11`, GN `9`, MCI `7`, Microchip `2` | Low |
+| `json_api` / `recruitee` | Single `/api/offers/` response | Returns full list | Trackman `23`, SOUNDBOKS `4` | Low |
+| `json_api` / `ashby` | Single job-board JSON response | Returns full list | Teton `22`, Corti `5` (fixture) | Low |
+| `json_api` / `lever` | Single `?mode=json` JSON list | Returns full list | Veo `23` (fixture, 27 total) | Low |
+| `json_api` / `smartrecruiters` | Yes (`limit=100` in URL) | Single request (`14` << `100`) | BEUMER `14` | Low (no paging loop yet if > 100) |
+| `json_api` / `jibe` | Yes (`limit=100` in URL) | Single request (`14` << `100`) | Schneider `14` | Low (currently blocked HTTP 403) |
+| `json_api` / `novonordisk_aem` | No cap observed | Single request (`totalMatches == len(jobs) == 207`) | Novo Nordisk `207` | Low |
+| `schema_page` / `hitalento` | Single listing HTML page | Single page | Gatehouse `1` | Low |
+| `schema_page` / `robotic_careers_html` | Single `/jobs/` HTML page | Single page (all `76` cards on page) | Portal `80` | Low |
+

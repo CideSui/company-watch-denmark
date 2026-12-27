@@ -70,13 +70,13 @@ companies:
      source: {feed: "https://forcetechnology-career.talent-soft.com/handlers/offerRss.ashx?LCID=2057&Rss_JobCountry=68"},
      careers_url: "https://forcetechnology-career.talent-soft.com"}
   - {id: weibel, name: Weibel Scientific, important: false, reader: rss, vendor: hr_manager, robots_exception: true,
-     source: {feed: "https://api.hr-manager.net/JobPortal.svc/weibel/PositionList/rss/?protype=RecruitmentProject&incads=True&uiculture=en", single_site_city: Allerød},
+     source: {feed: "https://api.hr-manager.net/JobPortal.svc/weibel/PositionList/rss/?protype=RecruitmentProject&incads=True&uiculture=en&take=100", single_site_city: Allerød},
      careers_url: "https://weibelscientific.com/careers/"}
   - {id: deif, name: DEIF, important: false, reader: rss, vendor: hr_manager, robots_exception: true,
-     source: {feed: "https://api.hr-manager.net/JobPortal.svc/deif_tr/PositionList/rss/?protype=RecruitmentProject&incads=True&uiculture=en", single_site_city: Skive},
+     source: {feed: "https://api.hr-manager.net/JobPortal.svc/deif_tr/PositionList/rss/?protype=RecruitmentProject&incads=True&uiculture=en&take=100", single_site_city: Skive},
      careers_url: "https://www.deif.com/about-deif/career/"}
   - {id: skov, name: SKOV, important: false, reader: rss, vendor: hr_manager, robots_exception: true,
-     source: {feed: "https://api.hr-manager.net/JobPortal.svc/skov/PositionList/rss/?protype=RecruitmentProject&incads=True&uiculture=en", single_site_city: Glyngøre},
+     source: {feed: "https://api.hr-manager.net/JobPortal.svc/skov/PositionList/rss/?protype=RecruitmentProject&incads=True&uiculture=en&take=100", single_site_city: Glyngøre},
      careers_url: "https://www.skov.com/career/"}
 
   # --- Simple JSON APIs ---

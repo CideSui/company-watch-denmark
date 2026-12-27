@@ -2,6 +2,9 @@
 
 All notable changes to `companies.yaml`, label rules, and the database schema are recorded here.
 
+## 2026-12-27 — Round 7 Fix: HR-Manager `take=100` & Truncation Guard
+- **HR-Manager feed truncation (`companies.yaml`, `collector/readers/rss.py`, `collector/engine.py`):** Appended `take=100` to `weibel`, `deif`, and `skov` feed URLs (HR-Manager defaults to 25 sorted alphabetically, which cut off 11 Weibel postings on 23 Dec). Added guard returning `incomplete` (`failure_reason = possibly_truncated`) when HR-Manager returns `>= take` items, opening/closing nothing.
+
 ## 2026-12-27 — Round 7 (Pre-Freeze: Data Contract v5)
 - **Go-live & run safety (`collector/reset.py`, `collector/run.py`, `.github/workflows/`):** Added scheduled resets on 31 Dec (`19:43` and `21:43` UTC) gated on `meta.is_dryrun = 1` and UTC date `>= 2026-12-31`; added fallback reset in `collect-and-publish.yml` on `>= 2027-01-01`; refused manual reset when `is_dryrun != 1`; refused overwriting existing archive and verified archive integrity & posting count; added 24h guard for `force_run`; added `publish_only` workflow input (with `--recompute` on stored texts).
 - **Local collector & stale data (`collector/local_workday.py`, `collector/publish.py`):** Added rotating log outside Git (`local_workday.log`, last 200 lines), `pending_push` retry inside 72h, pruning to newest 2 files per company, and `"data from <date>"` badge on every posting of a company without a complete snapshot in the latest run.

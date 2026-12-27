@@ -224,10 +224,22 @@ def parse_rss(
     return len(items), postings, warnings
 
 
+def _hrmanager_take_param(feed_url: str) -> int:
+    """Return the 'take' query parameter for an HR-Manager RSS URL (supplier default: 25)."""
+    query = urllib.parse.parse_qs(urllib.parse.urlparse(feed_url).query)
+    raw = (query.get("take") or query.get("Take") or ["25"])[0]
+    try:
+        val = int(raw)
+        return val if val > 0 else 25
+    except (TypeError, ValueError):
+        return 25
+
+
 def read(company: CompanyConfig, fetcher: PoliteFetcher) -> ReadResult:
     """Fetch and parse an RSS feed (1 request)."""
     started = time.monotonic()
-    res = fetcher.get(company.source["feed"])
+    feed_url = company.source["feed"]
+    res = fetcher.get(feed_url)
     elapsed = time.monotonic() - started
 
     if res.status in ("blocked", "error") or res.body is None:
@@ -253,6 +265,23 @@ def read(company: CompanyConfig, fetcher: PoliteFetcher) -> ReadResult:
             primary_raw_body=res.body,
             primary_raw_ext="xml",
         )
+
+    if company.vendor == "hr_manager":
+        take = _hrmanager_take_param(feed_url)
+        if raw_count >= take:
+            return ReadResult(
+                status="incomplete",
+                postings=postings,
+                requests=1,
+                bytes=len(res.body),
+                seconds=elapsed,
+                warnings=warnings,
+                raw_count=raw_count,
+                http_status=res.http_status,
+                error="possibly_truncated",
+                primary_raw_body=res.body,
+                primary_raw_ext="xml",
+            )
 
     return ReadResult(
         status="complete",
