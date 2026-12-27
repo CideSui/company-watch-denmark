@@ -9,11 +9,12 @@ from collections import Counter, defaultdict
 from datetime import date
 from typing import Any, Mapping
 
+from collector.readers.common import DANISH_CITY_TO_REGION
 from collector.shared.config import ConfigLoadResult
 from collector.stack import load_stack_dictionary, recompute_posting_stack
 
-# Owner's public Tech Tide dashboard URL (set once provided by the Owner; do not guess).
-TECH_TIDE_URL: str | None = None
+# Owner's public Tech Tide dashboard URL.
+TECH_TIDE_URL: str | None = "https://cidesui.github.io/nordic-jobs-site/index.html"
 
 ENTRY_LEVELS = frozenset({"student", "intern", "graduate", "junior"})
 IT_CP_FAMILY_ORDER: tuple[str, ...] = (
@@ -102,23 +103,32 @@ def compute_city_rows(open_company_rows: list[dict[str, Any]]) -> list[dict[str,
 
         is_it = r.get("role_family") != "non-IT"
         is_entry_it = is_it and (r.get("level") in ENTRY_LEVELS)
-        region_val = (r.get("region") or "unknown").strip() or "unknown"
+        primary_city = (r.get("city_norm") or "").strip()
+        fallback_region = (r.get("region") or "unknown").strip() or "unknown"
         cid = str(r.get("company_id") or "")
 
         for city in dict.fromkeys(parsed_cities):
+            if city == "City not stated":
+                city_region = "—"
+            elif city in DANISH_CITY_TO_REGION:
+                city_region = DANISH_CITY_TO_REGION[city]
+            elif city == primary_city:
+                city_region = fallback_region
+            else:
+                city_region = "unknown"
             b = buckets.get(city)
             if b is None:
                 b = {
                     "city": city,
-                    "region": "—" if city == "City not stated" else region_val,
+                    "region": city_region,
                     "it_open": 0,
                     "entry_it": 0,
                     "all_open": 0,
                     "companies": set(),
                 }
                 buckets[city] = b
-            elif b["region"] in ("unknown", "—") and region_val != "unknown" and city != "City not stated":
-                b["region"] = region_val
+            elif b["region"] in ("unknown", "—") and city_region not in ("unknown", "—") and city != "City not stated":
+                b["region"] = city_region
             b["all_open"] += 1
             if is_it:
                 b["it_open"] += 1

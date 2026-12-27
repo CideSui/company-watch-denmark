@@ -714,6 +714,7 @@ def publish_site(
     {careers_link}
   </div>
   <div class="meta-bar">
+    {top_nav_html(prefix="../")}
     {_lang_switch_html()}
   </div>
 </header>

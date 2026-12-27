@@ -27,6 +27,7 @@ def test_init_db_creates_contract_tables(tmp_path: Path) -> None:
             "labels",
             "events",
             "posting_texts",
+            "posting_stack",
             "meta",
         }
 

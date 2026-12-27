@@ -201,6 +201,20 @@ def test_publish_site_acceptance_weight_links_and_sections(tmp_path: Path) -> No
     assert "Not collected yet" in sources_html
     assert "Odense Robotics cluster portal" in sources_html
 
+    # G4: Tech Tide link on every page with navigation
+    tech_tide_url = "https://cidesui.github.io/nordic-jobs-site/index.html"
+    for page_name, html_text in (
+        ("index.html", index_html),
+        ("cities.html", cities_html),
+        ("stack.html", stack_html),
+        ("sources.html", sources_html),
+        ("robotics.html", robotics_html),
+        ("about.html", about_html),
+        ("companies/terma.html", terma_html),
+    ):
+        assert tech_tide_url in html_text, f"Missing Tech Tide link on {page_name}"
+        assert "Tech Tide" in html_text, f"Missing Tech Tide label on {page_name}"
+
     # G3: Forbidden internal details must never appear on any public page
     forbidden = (
         "robots_exception",
@@ -218,3 +232,23 @@ def test_publish_site_acceptance_weight_links_and_sections(tmp_path: Path) -> No
         text = html_file.read_text(encoding="utf-8")
         for needle in forbidden:
             assert needle not in text, f"Forbidden string {needle!r} leaked into {html_file}"
+
+
+def test_cities_uses_each_city_own_region() -> None:
+    from collector.publish_v5 import compute_city_rows
+
+    rows = compute_city_rows(
+        [
+            {
+                "company_id": "terma",
+                "city_norm": "Lystrup",
+                "region": "Midtjylland",
+                "cities": '["Lystrup", "Søborg"]',
+                "role_family": "software",
+                "level": "mid",
+            }
+        ]
+    )
+    by_city = {r["city"]: r["region"] for r in rows}
+    assert by_city["Lystrup"] == "Midtjylland"
+    assert by_city["Søborg"] == "Hovedstaden"
