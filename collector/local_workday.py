@@ -25,6 +25,7 @@ DEFAULT_INBOX_DIR = REPO_ROOT / "data" / "workday_inbox"
 _FILE_DATE_RE = re.compile(r"^(.+)_(\d{4}-\d{2}-\d{2})\.json$")
 MAX_LOG_LINES = 200
 MAX_FILES_PER_COMPANY = 2
+LOCAL_FETCH_GUARD_HOURS = 40
 
 
 def default_log_path() -> Path:
@@ -225,7 +226,7 @@ def run_local_workday(
     now_utc: datetime | None = None,
     fetcher: Any | None = None,
 ) -> dict[str, Any]:
-    """Fetch Workday companies locally if >= 72h since last run and optionally push workday-inbox."""
+    """Fetch Workday companies locally if >= 40h since last run and optionally push workday-inbox."""
     now = now_utc or datetime.now(timezone.utc)
     snap_date = snapshot_date or now.date().isoformat()
     active_log = log_path or default_log_path()
@@ -236,7 +237,7 @@ def run_local_workday(
         last_dt = _read_last_fetch(state_path)
         last_snap = state.get("snapshot_date")
 
-        if not force and last_dt is not None and (now - last_dt) < timedelta(hours=72):
+        if not force and last_dt is not None and (now - last_dt) < timedelta(hours=LOCAL_FETCH_GUARD_HOURS):
             age_h = (now - last_dt).total_seconds() / 3600.0
             if push and pending_push and inbox_dir.is_dir():
                 try:
@@ -266,7 +267,7 @@ def run_local_workday(
                 result="skipped",
                 companies_summary=f"age_h={age_h:.1f}",
             )
-            print(f"Skipping local Workday fetch: last fetch was {age_h:.1f}h ago (< 72h).")
+            print(f"Skipping local Workday fetch: last fetch was {age_h:.1f}h ago (< {LOCAL_FETCH_GUARD_HOURS}h).")
             return {"skipped": True, "age_hours": round(age_h, 1)}
 
         cfg = load_config(config_path)
@@ -338,7 +339,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--state", type=Path, default=DEFAULT_STATE_PATH)
     parser.add_argument("--inbox-dir", type=Path, default=DEFAULT_INBOX_DIR)
     parser.add_argument("--log-file", type=Path, default=None, help="Override log path outside Git.")
-    parser.add_argument("--force", action="store_true", help="Ignore 72h guard.")
+    parser.add_argument("--force", action="store_true", help="Ignore 40h guard.")
     parser.add_argument("--no-push", action="store_true", help="Write files without pushing to origin.")
     args = parser.parse_args(argv)
 

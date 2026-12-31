@@ -2,6 +2,9 @@
 
 All notable changes to `companies.yaml`, label rules, and the database schema are recorded here.
 
+## 2026-12-31 — Bug Fix: Local Workday Guard 72h -> 40h
+- **`collector/local_workday.py`:** Lowered the local fetch guard from 72 hours to `LOCAL_FETCH_GUARD_HOURS = 40` so a daily scheduled run never skips into a 4-day gap beyond the 3-day inbox window. The 72-hour robots guard in `collector/run.py` and the 3-day GitHub schedule remain unchanged.
+
 ## 2026-12-27 — Round 7 Fix: HR-Manager `take=100` & Truncation Guard
 - **HR-Manager feed truncation (`companies.yaml`, `collector/readers/rss.py`, `collector/engine.py`):** Appended `take=100` to `weibel`, `deif`, and `skov` feed URLs (HR-Manager defaults to 25 sorted alphabetically, which cut off 11 Weibel postings on 23 Dec). Added guard returning `incomplete` (`failure_reason = possibly_truncated`) when HR-Manager returns `>= take` items, opening/closing nothing.
 

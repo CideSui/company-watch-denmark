@@ -15,7 +15,7 @@ from collector.readers.base import NormalizedPosting, ReadResult
 from collector.run import run_collection
 
 
-def test_local_workday_inbox_fresh_stale_and_72h_guard(tmp_path: Path) -> None:
+def test_local_workday_inbox_fresh_stale_and_40h_guard(tmp_path: Path, monkeypatch) -> None:
     inbox = tmp_path / "inbox"
     inbox.mkdir()
     res = ReadResult(
@@ -67,21 +67,51 @@ def test_local_workday_inbox_fresh_stale_and_72h_guard(tmp_path: Path) -> None:
     assert by_id["gn"].status == "complete" and by_id["gn"].open_count == 1
     assert by_id["lego"].status == "blocked" and by_id["lego"].failure_reason == "no_local_fetch"
 
-    # 72h guard on run_local_workday
+    # 40h guard on run_local_workday: 24h and 39h skip, 41h fetches
+    from collector import local_workday as lw
+
     state = tmp_path / "state.json"
     log_file = tmp_path / "local_workday.log"
     now = datetime(2027, 1, 4, 8, 0, tzinfo=timezone.utc)
     state.write_text(json.dumps({"last_fetch_at": now.strftime("%Y-%m-%dT%H:%M:%SZ")}), encoding="utf-8")
-    skipped = run_local_workday(
+
+    skipped_24 = run_local_workday(
         state_path=state,
         inbox_dir=inbox,
         log_path=log_file,
         push=False,
         now_utc=now + timedelta(hours=24),
     )
-    assert skipped["skipped"] is True
+    assert skipped_24["skipped"] is True
     assert log_file.is_file()
     assert "result=skipped" in log_file.read_text(encoding="utf-8")
+
+    skipped_39 = run_local_workday(
+        state_path=state,
+        inbox_dir=inbox,
+        log_path=log_file,
+        push=False,
+        now_utc=now + timedelta(hours=39),
+    )
+    assert skipped_39["skipped"] is True
+
+    fetch_calls: list[str] = []
+
+    def _fake_read(co, fetcher, max_detail_fetches=40):
+        fetch_calls.append(co.id)
+        return ReadResult(status="complete", http_status=200, requests=1, bytes=10, postings=[])
+
+    monkeypatch.setattr(lw.workday, "read", _fake_read)
+    fetched_41 = run_local_workday(
+        state_path=state,
+        inbox_dir=inbox,
+        log_path=log_file,
+        push=False,
+        now_utc=now + timedelta(hours=41),
+        fetcher=object(),
+    )
+    assert fetched_41["skipped"] is False
+    assert len(fetch_calls) > 0
 
 
 def test_local_workday_prune_log_cap_and_pending_push_retry(tmp_path: Path, monkeypatch) -> None:
@@ -105,7 +135,7 @@ def test_local_workday_prune_log_cap_and_pending_push_retry(tmp_path: Path, monk
     assert "i=214" in lines[-1]
     assert "i=14" not in lines[0]
 
-    # Pending push retry succeeds inside 72h window
+    # Pending push retry succeeds inside 40h window
     state = tmp_path / "state.json"
     state.write_text(
         json.dumps(
