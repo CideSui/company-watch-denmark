@@ -1,0 +1,166 @@
+{
+  "company_id": "gn",
+  "snapshot_date": "2027-01-02",
+  "status": "complete",
+  "http_status": 200,
+  "error": null,
+  "requests": 2,
+  "bytes": 4482,
+  "seconds": 3.382,
+  "raw_count": 6,
+  "warnings": [],
+  "detail_fetches_eligible": 0,
+  "detail_fetches_performed": 0,
+  "postings": [
+    {
+      "source_job_id": "R28822",
+      "title": "Danish Speaking Sales Representative",
+      "url": "https://gn.wd3.myworkdayjobs.com/GN-Careers/job/Ballerup/Danish-Speaking-Sales-Representative_R28822-1",
+      "city": "Ballerup",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Ballerup/Danish-Speaking-Sales-Representative_R28822-1",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "R28822"
+        ],
+        "locationsText": "Ballerup",
+        "postedOn": "Posted 12 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "R31012",
+      "title": "Manager - Salesforce CRM & Pricing, Digital Data & Insights (DDI), Hearing",
+      "url": "https://gn.wd3.myworkdayjobs.com/GN-Careers/job/Ballerup/Manager---Salesforce-CRM---Pricing--Digital-Data---Insights--DDI---Hearing_R31012",
+      "city": "Ballerup",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Ballerup/Manager---Salesforce-CRM---Pricing--Digital-Data---Insights--DDI---Hearing_R31012",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "R31012"
+        ],
+        "locationsText": "Ballerup",
+        "postedOn": "Posted 18 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "R31013",
+      "title": "Manager - Salesforce Service & Platform, Digital Data & Insights (DDI), Hearing",
+      "url": "https://gn.wd3.myworkdayjobs.com/GN-Careers/job/Ballerup/Manager---Salesforce-Service---Platform--Digital-Data---Insights--DDI---Hearing_R31013",
+      "city": "Ballerup",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Ballerup/Manager---Salesforce-Service---Platform--Digital-Data---Insights--DDI---Hearing_R31013",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "R31013"
+        ],
+        "locationsText": "Ballerup",
+        "postedOn": "Posted 18 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "R31116",
+      "title": "Student Assistant, Platform Development & Delivery, GN Hearing",
+      "url": "https://gn.wd3.myworkdayjobs.com/ReSoundCareers/job/Ballerup/Student-Assistant--Platform-Development---Delivery--GN-Hearing_R31116",
+      "city": "Ballerup",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Ballerup/Student-Assistant--Platform-Development---Delivery--GN-Hearing_R31116",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "R31116"
+        ],
+        "locationsText": "Ballerup",
+        "postedOn": "Posted 8 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "student",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "R31071",
+      "title": "Global Lean Transformation Manager, GN Hearing",
+      "url": "https://gn.wd3.myworkdayjobs.com/ReSoundCareers/job/Ballerup/Global-Lean-Transformation-Manager--GN-Hearing_R31071",
+      "city": "Ballerup",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Ballerup/Global-Lean-Transformation-Manager--GN-Hearing_R31071",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "R31071"
+        ],
+        "locationsText": "Ballerup",
+        "postedOn": "Posted 12 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    },
+    {
+      "source_job_id": "R29479",
+      "title": "Radio Frequency Engineer",
+      "url": "https://gn.wd3.myworkdayjobs.com/ReSoundCareers/job/Ballerup/Senior-RF-Engineer_R29479",
+      "city": "Ballerup",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "no text",
+      "work_mode_source": null,
+      "text": null,
+      "external_path": "/job/Ballerup/Senior-RF-Engineer_R29479",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "R29479"
+        ],
+        "locationsText": "Ballerup",
+        "postedOn": "Posted 16 Days Ago"
+      },
+      "apply_deadline": null,
+      "employment_type": "unknown",
+      "cities": null,
+      "employer_name": null
+    }
+  ]
+}

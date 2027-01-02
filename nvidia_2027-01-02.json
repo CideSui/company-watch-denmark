@@ -1,0 +1,45 @@
+{
+  "company_id": "nvidia",
+  "snapshot_date": "2027-01-02",
+  "status": "complete",
+  "http_status": 200,
+  "error": null,
+  "requests": 3,
+  "bytes": 29194,
+  "seconds": 7.017,
+  "raw_count": 1,
+  "warnings": [],
+  "detail_fetches_eligible": 1,
+  "detail_fetches_performed": 1,
+  "postings": [
+    {
+      "source_job_id": "JR2022429",
+      "title": "System Software Architecture Researcher - PhD Program",
+      "url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/Denmark-Roskilde/System-Software-Architecture-Researcher---PhD-Program_JR2022429",
+      "city": "Roskilde",
+      "country": "Denmark",
+      "published_date": null,
+      "work_mode": "not stated",
+      "work_mode_source": null,
+      "text": "NVIDIA is searching for a PhD candidate to join our growing software architecture team in the context of the project SOVEREIGN-6G funded by the European Commission under the Horizon Europe research program. The ideal candidate will be conducting innovative research at the intersection of Networking, Security, and Communications, and working alongside top authorities in these fields. With incredible resources at your disposal, you will be able to impact, contribute and advance these exiting domains. Topics include but are not limited to remote direct memory access, hardware offloading and acceleration, AI for networking and security, storage management, cryptography, and architecture. With its unique open culture, NVIDIA is one of the best industry labs to do Accelerated Computing research.\nDPU Data-Processing Units are the smallest form of a data center, and provide the foundation to implement accelerated computing, where both processing and networking experience a performance boost through the utilization of dedicated processors. DPUs started out as the engine for accelerated networking, but now they can run AI inference and training on-board, deep packet inspection and cryptography accelerations among others thanks to onboard GPUs and acceleration engines. In particular, this doctoral position will look at load balancing on storage servers access through high-capacity network interface cards.\nJoin us to research next-generation accelerated data-center architectures in a unique PhD program with NVIDIA partnership. The program is 36 months long and it includes enrollment in a PhD program at one of our partner Universities.\nWhat you’ll be doing:\nBe at the forefront of modern data center research\nPartner and collaborate with forward-thinking industry leaders and external researchers\nParticipate and speak at conferences and events\nPublish original research\nWork with intelligent networking machines powered by AI systems that can learn, reason and interact with other network components\nWhat we need to see:\nMust hold a Master’s in Electrical Engineering, Computer Science or Computer Engineering\nGeneral computer science background, preferably in algorithm design, system programming, networking, operating system, and computer architecture.\nStrong programming (C/C++/Python) and software development skills\nLow-level Linux\nRemote storage knowledge (e.g. NVMe-oF), RDMA ibverbs and operating systems research are a plus\nGood communications skills\nNVIDIA is widely considered to be one of the technology world’s most desirable employers. We have some of the most forward-thinking and hardworking people in the world working for us. Are you creative and autonomous? Do you love the challenge of crafting the highest performance & lowest power silicon possible? If so, we want to hear from you. Come, join our Networking Research Team and help build the real-time, cost-effective computing platform driving our success in this exciting and quickly growing field.",
+      "external_path": "/job/Denmark-Roskilde/System-Software-Architecture-Researcher---PhD-Program_JR2022429",
+      "text_pending": false,
+      "seniority_hint": null,
+      "source_extra": {
+        "bulletFields": [
+          "JR2022429"
+        ],
+        "locationsText": "Denmark, Roskilde",
+        "postedOn": "Posted 30+ Days Ago",
+        "timeType": "Full time",
+        "jobReqId": "JR2022429",
+        "location": "Denmark, Roskilde",
+        "startDate": "2026-11-02"
+      },
+      "apply_deadline": null,
+      "employment_type": "full-time",
+      "cities": null,
+      "employer_name": null
+    }
+  ]
+}
